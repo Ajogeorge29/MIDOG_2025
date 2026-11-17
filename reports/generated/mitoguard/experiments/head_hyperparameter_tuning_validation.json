@@ -1,0 +1,14 @@
+{
+ "selection_split": "validation only (2 seeds, annotation candidates, DINOv3 ViT-S/16)",
+ "chosen": "standardize=True, dropout=0.3, weight_decay=0.2, lr=5e-4",
+ "grid": [
+  "std=False drop=0.1 wd=0.05 lr=0.001: val subtype AUROC 0.7304  val verif AP 0.7179",
+  "std=False drop=0.3 wd=0.05 lr=0.001: val subtype AUROC 0.7328  val verif AP 0.7216",
+  "std=False drop=0.3 wd=0.2 lr=0.0005: val subtype AUROC 0.7313  val verif AP 0.7259",
+  "std=False drop=0.5 wd=0.1 lr=0.0005: val subtype AUROC 0.7269  val verif AP 0.7220",
+  "std=True drop=0.1 wd=0.05 lr=0.001: val subtype AUROC 0.7279  val verif AP 0.7202",
+  "std=True drop=0.3 wd=0.05 lr=0.001: val subtype AUROC 0.7318  val verif AP 0.7208",
+  "std=True drop=0.3 wd=0.2 lr=0.0005: val subtype AUROC 0.7366  val verif AP 0.7297",
+  "std=True drop=0.5 wd=0.1 lr=0.0005: val subtype AUROC 0.7353  val verif AP 0.7307"
+ ]
+}

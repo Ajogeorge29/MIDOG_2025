@@ -1,0 +1,504 @@
+file_name,image_id,tumor_type,species,scanner,laboratory,domain_id,mpp,width,height,partition
+001.tiff,1,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2274436763494394,7215,5412,calibration
+002.tiff,2,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2269072717527246,7215,5412,validation
+003.tiff,3,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+004.tiff,4,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+005.tiff,5,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,validation
+006.tiff,6,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,test
+007.tiff,7,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2269072717527246,7215,5412,train
+008.tiff,8,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+009.tiff,9,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,validation
+010.tiff,10,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+011.tiff,11,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,test
+012.tiff,12,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,test
+013.tiff,13,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+014.tiff,14,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+015.tiff,15,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,test
+016.tiff,16,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+017.tiff,17,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+018.tiff,18,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2269072717527246,7215,5412,calibration
+019.tiff,19,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2263209480531052,7215,5412,train
+020.tiff,20,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.22631893150748494,7215,5412,calibration
+021.tiff,21,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+022.tiff,22,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,calibration
+023.tiff,23,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,validation
+024.tiff,24,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+025.tiff,25,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+026.tiff,26,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2268606593249555,7215,5412,train
+027.tiff,27,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+028.tiff,28,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+029.tiff,29,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,validation
+030.tiff,30,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,test
+031.tiff,31,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+032.tiff,32,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+033.tiff,33,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,validation
+034.tiff,34,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,test
+035.tiff,35,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2269072717527246,7215,5412,validation
+036.tiff,36,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+037.tiff,37,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+038.tiff,38,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+039.tiff,39,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+040.tiff,40,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+041.tiff,41,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,calibration
+042.tiff,42,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.22744062147328076,7215,5412,train
+043.tiff,43,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+044.tiff,44,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2263209480531052,7215,5412,train
+045.tiff,45,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+046.tiff,46,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+047.tiff,47,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+048.tiff,48,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2274436763494394,7215,5412,train
+049.tiff,49,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,test
+050.tiff,50,human breast cancer,human,Hamamatsu XR,UMC Utrecht,human breast cancer | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+051.tiff,51,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.22985593311808716,7094,5370,validation
+052.tiff,52,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.22985593311808716,7112,5352,train
+053.tiff,53,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.22985593311808716,7124,5303,validation
+054.tiff,54,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7170,5350,train
+055.tiff,55,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7165,5352,test
+056.tiff,56,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7120,5331,train
+057.tiff,57,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7135,5330,test
+058.tiff,58,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7109,5359,validation
+059.tiff,59,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7119,5301,train
+060.tiff,60,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7122,5295,calibration
+061.tiff,61,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.22985593311808716,7113,5386,test
+062.tiff,62,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7112,5361,train
+063.tiff,63,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7116,5320,train
+064.tiff,64,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7119,5289,train
+065.tiff,65,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7105,5377,train
+066.tiff,66,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7126,5342,train
+067.tiff,67,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7117,5351,train
+068.tiff,68,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.22985593311808716,7180,5352,train
+069.tiff,69,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7133,5293,test
+070.tiff,70,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7121,5331,test
+071.tiff,71,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7108,5329,test
+072.tiff,72,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7119,5308,calibration
+073.tiff,73,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7127,5306,train
+074.tiff,74,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7183,5331,train
+075.tiff,75,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7185,5351,train
+076.tiff,76,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7115,5302,validation
+077.tiff,77,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.22985593311808716,7115,5335,calibration
+078.tiff,78,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7117,5296,test
+079.tiff,79,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7106,5373,validation
+080.tiff,80,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7110,5379,calibration
+081.tiff,81,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7092,5340,validation
+082.tiff,82,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7127,5304,train
+083.tiff,83,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7174,5339,train
+084.tiff,84,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7095,5360,train
+085.tiff,85,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7122,5293,validation
+086.tiff,86,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7132,5345,train
+087.tiff,87,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7106,5337,train
+088.tiff,88,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7125,5329,test
+089.tiff,89,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7143,5294,train
+090.tiff,90,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7175,5350,calibration
+091.tiff,91,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7159,5340,train
+092.tiff,92,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7111,5347,train
+093.tiff,93,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7118,5288,train
+094.tiff,94,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7103,5364,train
+095.tiff,95,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7131,5284,validation
+096.tiff,96,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7121,5353,train
+097.tiff,97,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7126,5334,train
+098.tiff,98,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7102,5371,train
+099.tiff,99,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7114,5337,train
+100.tiff,100,human breast cancer,human,Hamamatsu S360,UMC Utrecht,human breast cancer | Hamamatsu S360 | UMC Utrecht,0.22985593311808716,7084,5311,validation
+101.tiff,101,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6475,4840,calibration
+102.tiff,102,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6465,4827,train
+103.tiff,103,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6467,4843,train
+104.tiff,104,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6472,4857,train
+105.tiff,105,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6460,4870,train
+106.tiff,106,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6456,4859,train
+107.tiff,107,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6514,4864,test
+108.tiff,108,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6447,4893,train
+109.tiff,109,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6446,4876,validation
+110.tiff,110,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6469,4805,train
+111.tiff,111,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6469,4825,train
+112.tiff,112,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6446,4883,test
+113.tiff,113,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6548,4817,test
+114.tiff,114,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6500,4856,test
+115.tiff,115,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6525,4841,validation
+116.tiff,116,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6447,4880,train
+117.tiff,117,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6485,4793,train
+118.tiff,118,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6461,4823,train
+119.tiff,119,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6469,4846,train
+120.tiff,120,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6463,4857,test
+121.tiff,121,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6463,4837,calibration
+122.tiff,122,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6462,4869,train
+123.tiff,123,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6476,4828,train
+124.tiff,124,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6480,4797,test
+125.tiff,125,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6525,4845,train
+126.tiff,126,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6439,4844,train
+127.tiff,127,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6509,4858,validation
+128.tiff,128,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6448,4847,train
+129.tiff,129,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2533008895448562,6463,4837,train
+130.tiff,130,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6470,4859,train
+131.tiff,131,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6509,4861,test
+132.tiff,132,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6452,4882,train
+133.tiff,133,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6512,4867,calibration
+134.tiff,134,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6464,4817,train
+135.tiff,135,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6516,4853,validation
+136.tiff,136,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6479,4836,train
+137.tiff,137,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6458,4832,validation
+138.tiff,138,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6448,4885,train
+139.tiff,139,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6467,4816,train
+140.tiff,140,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6510,4861,calibration
+141.tiff,141,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6458,4827,validation
+142.tiff,142,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6497,4776,train
+143.tiff,143,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6521,4852,train
+144.tiff,144,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6446,4889,train
+145.tiff,145,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6472,4808,train
+146.tiff,146,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6464,4865,calibration
+147.tiff,147,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2533008895448562,6504,4866,train
+148.tiff,148,human breast cancer,human,unknown,UMC Utrecht,human breast cancer | unknown | UMC Utrecht,0.2533008895448562,6485,4840,test
+149.tiff,149,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6466,4825,validation
+150.tiff,150,human breast cancer,human,Aperio CS2,UMC Utrecht,human breast cancer | Aperio CS2 | UMC Utrecht,0.2533008895448562,6467,4862,train
+201.tiff,201,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+202.tiff,202,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+203.tiff,203,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+204.tiff,204,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+205.tiff,205,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+206.tiff,206,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+207.tiff,207,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+208.tiff,208,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+209.tiff,209,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+210.tiff,210,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+211.tiff,211,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+212.tiff,212,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+213.tiff,213,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+214.tiff,214,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+215.tiff,215,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+216.tiff,216,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+217.tiff,217,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+218.tiff,218,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+219.tiff,219,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+220.tiff,220,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+221.tiff,221,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+222.tiff,222,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+223.tiff,223,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+224.tiff,224,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+225.tiff,225,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+226.tiff,226,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+227.tiff,227,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+228.tiff,228,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+229.tiff,229,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+230.tiff,230,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+231.tiff,231,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+232.tiff,232,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+233.tiff,233,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+234.tiff,234,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+235.tiff,235,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+236.tiff,236,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+237.tiff,237,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+238.tiff,238,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+239.tiff,239,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+240.tiff,240,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+241.tiff,241,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+242.tiff,242,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+243.tiff,243,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+244.tiff,244,canine lung cancer,canine,3D Histech,VMU Vienna,canine lung cancer | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+245.tiff,245,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+246.tiff,246,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+247.tiff,247,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+248.tiff,248,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+249.tiff,249,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+250.tiff,250,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+251.tiff,251,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+252.tiff,252,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+253.tiff,253,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+254.tiff,254,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+255.tiff,255,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+256.tiff,256,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+257.tiff,257,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+258.tiff,258,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+259.tiff,259,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+260.tiff,260,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+261.tiff,261,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+262.tiff,262,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+263.tiff,263,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+264.tiff,264,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+265.tiff,265,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+266.tiff,266,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+267.tiff,267,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+268.tiff,268,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+269.tiff,269,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+270.tiff,270,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+271.tiff,271,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+272.tiff,272,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+273.tiff,273,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+274.tiff,274,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+275.tiff,275,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+276.tiff,276,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+277.tiff,277,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+278.tiff,278,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+279.tiff,279,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+280.tiff,280,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+281.tiff,281,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+282.tiff,282,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+283.tiff,283,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+284.tiff,284,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+285.tiff,285,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+286.tiff,286,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+287.tiff,287,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+288.tiff,288,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+289.tiff,289,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+290.tiff,290,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+291.tiff,291,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+292.tiff,292,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+293.tiff,293,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+294.tiff,294,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+295.tiff,295,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+296.tiff,296,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+297.tiff,297,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+298.tiff,298,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+299.tiff,299,canine lymphosarcoma,canine,3D Histech,VMU Vienna,canine lymphosarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+300.tiff,300,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+301.tiff,301,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+302.tiff,302,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,calibration
+303.tiff,303,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+304.tiff,304,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+305.tiff,305,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+306.tiff,306,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+307.tiff,307,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+308.tiff,308,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+309.tiff,309,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,validation
+310.tiff,310,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+311.tiff,311,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+312.tiff,312,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,validation
+313.tiff,313,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+314.tiff,314,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,calibration
+315.tiff,315,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+316.tiff,316,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+317.tiff,317,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+318.tiff,318,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,validation
+319.tiff,319,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6445,4835,validation
+320.tiff,320,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,calibration
+321.tiff,321,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+322.tiff,322,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+323.tiff,323,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,validation
+324.tiff,324,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+325.tiff,325,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+326.tiff,326,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+327.tiff,327,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,validation
+328.tiff,328,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+329.tiff,329,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+330.tiff,330,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+331.tiff,331,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+332.tiff,332,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+333.tiff,333,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,validation
+334.tiff,334,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+335.tiff,335,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+336.tiff,336,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+337.tiff,337,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+338.tiff,338,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+339.tiff,339,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+340.tiff,340,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+341.tiff,341,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+342.tiff,342,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,calibration
+343.tiff,343,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,test
+344.tiff,344,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+345.tiff,345,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+346.tiff,346,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+347.tiff,347,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,validation
+348.tiff,348,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+349.tiff,349,canine cutaneous mast cell tumor,canine,Aperio CS2,FU Berlin,canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin,0.2533008895448562,6447,4835,train
+350.tiff,350,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.22744062147328076,7215,5412,train
+351.tiff,351,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+352.tiff,352,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,validation
+353.tiff,353,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+354.tiff,354,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+355.tiff,355,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+356.tiff,356,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+357.tiff,357,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+358.tiff,358,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+359.tiff,359,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+360.tiff,360,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+361.tiff,361,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+362.tiff,362,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.22631893150748494,7215,5412,validation
+363.tiff,363,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,train
+364.tiff,364,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+365.tiff,365,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2269072717527246,7215,5412,train
+366.tiff,366,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,calibration
+367.tiff,367,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,test
+368.tiff,368,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+369.tiff,369,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,validation
+370.tiff,370,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,validation
+371.tiff,371,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268343216403515,7215,5412,calibration
+372.tiff,372,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+373.tiff,373,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268343216403515,7215,5412,test
+374.tiff,374,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,calibration
+375.tiff,375,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2272462938276686,7215,5412,test
+376.tiff,376,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+377.tiff,377,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268991641573499,7215,5412,train
+378.tiff,378,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2272462938276686,7215,5412,train
+379.tiff,379,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2262947355291644,7215,5412,test
+380.tiff,380,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263471666503293,7215,5412,test
+381.tiff,381,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+382.tiff,382,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,validation
+383.tiff,383,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,test
+384.tiff,384,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2271020349772898,7215,5412,train
+385.tiff,385,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268343216403515,7215,5412,validation
+386.tiff,386,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+387.tiff,387,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,test
+388.tiff,388,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,validation
+389.tiff,389,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263471666503293,7215,5412,train
+390.tiff,390,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263471666503293,7215,5412,calibration
+391.tiff,391,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,validation
+392.tiff,392,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+393.tiff,393,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,calibration
+394.tiff,394,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268343216403515,7215,5412,train
+395.tiff,395,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+396.tiff,396,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+397.tiff,397,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268343216403515,7215,5412,train
+398.tiff,398,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2274436763494394,7215,5412,test
+399.tiff,399,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2266400171318438,7215,5412,train
+400.tiff,400,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+401.tiff,401,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,calibration
+402.tiff,402,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+403.tiff,403,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2268606593249555,7215,5412,train
+404.tiff,404,human neuroendocrine tumor,human,Hamamatsu XR,UMC Utrecht,human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht,0.2263209480531052,7215,5412,train
+405.tiff,405,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+406.tiff,406,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+407.tiff,407,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+408.tiff,408,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+409.tiff,409,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+410.tiff,410,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+411.tiff,411,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+412.tiff,412,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+413.tiff,413,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+414.tiff,414,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+415.tiff,415,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+416.tiff,416,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+417.tiff,417,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+418.tiff,418,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+419.tiff,419,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+420.tiff,420,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+421.tiff,421,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+422.tiff,422,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+423.tiff,423,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+424.tiff,424,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+425.tiff,425,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+426.tiff,426,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+427.tiff,427,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+428.tiff,428,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+429.tiff,429,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+430.tiff,430,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+431.tiff,431,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+432.tiff,432,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+433.tiff,433,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+434.tiff,434,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+435.tiff,435,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+436.tiff,436,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+437.tiff,437,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+438.tiff,438,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+439.tiff,439,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+440.tiff,440,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+441.tiff,441,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+442.tiff,442,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+443.tiff,443,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+444.tiff,444,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+445.tiff,445,canine soft tissue sarcoma,canine,3D Histech,unknown,canine soft tissue sarcoma | 3D Histech | unknown,0.24865490303139737,6577,4933,train
+446.tiff,446,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+447.tiff,447,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+448.tiff,448,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+449.tiff,449,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+450.tiff,450,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+451.tiff,451,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+452.tiff,452,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+453.tiff,453,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+454.tiff,454,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+455.tiff,455,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+456.tiff,456,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+457.tiff,457,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+458.tiff,458,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+459.tiff,459,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+460.tiff,460,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+461.tiff,461,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+462.tiff,462,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+463.tiff,463,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+464.tiff,464,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+465.tiff,465,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+466.tiff,466,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+467.tiff,467,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+468.tiff,468,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,validation
+469.tiff,469,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+470.tiff,470,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+471.tiff,471,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+472.tiff,472,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+473.tiff,473,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+474.tiff,474,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+475.tiff,475,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+476.tiff,476,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+477.tiff,477,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+478.tiff,478,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+479.tiff,479,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+480.tiff,480,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+481.tiff,481,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,test
+482.tiff,482,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,calibration
+483.tiff,483,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+484.tiff,484,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+485.tiff,485,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+486.tiff,486,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+487.tiff,487,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+488.tiff,488,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+489.tiff,489,canine soft tissue sarcoma,canine,3D Histech,AMC New York,canine soft tissue sarcoma | 3D Histech | AMC New York,0.24865490303139737,6577,4933,train
+490.tiff,490,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+491.tiff,491,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,calibration
+492.tiff,492,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+493.tiff,493,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,validation
+494.tiff,494,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+495.tiff,495,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+496.tiff,496,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+497.tiff,497,canine soft tissue sarcoma,canine,3D Histech,unknown,canine soft tissue sarcoma | 3D Histech | unknown,0.24865490303139737,6577,4933,train
+498.tiff,498,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+499.tiff,499,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+500.tiff,500,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+501.tiff,501,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+502.tiff,502,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+503.tiff,503,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,test
+504.tiff,504,canine soft tissue sarcoma,canine,3D Histech,VMU Vienna,canine soft tissue sarcoma | 3D Histech | VMU Vienna,0.24865490303139737,6577,4933,train
+505.tiff,505,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,validation
+506.tiff,506,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,calibration
+507.tiff,507,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,validation
+508.tiff,508,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2269051038257091,7215,5412,validation
+509.tiff,509,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2269051038257091,7215,5412,train
+510.tiff,510,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2269051038257091,7215,5412,train
+511.tiff,511,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train
+512.tiff,512,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,validation
+513.tiff,513,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train
+514.tiff,514,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,train
+515.tiff,515,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train
+516.tiff,516,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268969547531793,7215,5412,train
+517.tiff,517,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,validation
+518.tiff,518,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,train
+519.tiff,519,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,train
+520.tiff,520,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,test
+521.tiff,521,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,train
+522.tiff,522,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train
+523.tiff,523,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2269051038257091,7215,5412,train
+524.tiff,524,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2269051038257091,7215,5412,test
+525.tiff,525,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,validation
+526.tiff,526,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,calibration
+527.tiff,527,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,calibration
+528.tiff,528,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268329263261595,7215,5412,train
+529.tiff,529,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268329263261595,7215,5412,train
+530.tiff,530,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train
+531.tiff,531,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2262927592327568,7215,5412,train
+532.tiff,532,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2262927592327568,7215,5412,train
+533.tiff,533,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,train
+534.tiff,534,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2262927592327568,7215,5412,train
+535.tiff,535,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2262927592327568,7215,5412,test
+536.tiff,536,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2265651710858952,7215,5412,train
+537.tiff,537,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2265651710858952,7215,5412,train
+538.tiff,538,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268329263261595,7215,5412,test
+539.tiff,539,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268329263261595,7215,5412,calibration
+540.tiff,540,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,validation
+541.tiff,541,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,train
+542.tiff,542,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train
+543.tiff,543,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,train
+544.tiff,544,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,train
+545.tiff,545,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,calibration
+546.tiff,546,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,test
+547.tiff,547,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,train
+548.tiff,548,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,validation
+549.tiff,549,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train
+550.tiff,550,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,test
+551.tiff,551,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2268585376969674,7215,5412,test
+552.tiff,552,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2274429426126747,7215,5412,train
+553.tiff,553,human melanoma,human,Hamamatsu XR,UMC Utrecht,human melanoma | Hamamatsu XR | UMC Utrecht,0.2263206989100018,7215,5412,train

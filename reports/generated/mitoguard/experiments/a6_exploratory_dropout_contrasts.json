@@ -1,0 +1,34 @@
+{
+ "ctx_gate_drop25_vs_gate_detF1": {
+  "estimate": 0.0027921485453655803,
+  "ci95": [
+   -0.0024971692287651002,
+   0.008298391239389686
+  ],
+  "p_one_sided": 0.1535
+ },
+ "ctx_gate_drop25_vs_gate_FP_at_matched_recall": {
+  "estimate": -36.0,
+  "ci95": [
+   -112.00833333333334,
+   37.674999999999805
+  ],
+  "p_one_sided": 0.824
+ },
+ "ctx_gate_drop50_vs_gate_detF1": {
+  "estimate": 0.005101462945865998,
+  "ci95": [
+   -0.0028418730205494154,
+   0.012574747481845967
+  ],
+  "p_one_sided": 0.11
+ },
+ "ctx_gate_drop50_vs_gate_FP_at_matched_recall": {
+  "estimate": 196.00000000000023,
+  "ci95": [
+   86.65833333333342,
+   317.33333333333303
+  ],
+  "p_one_sided": 0.0
+ }
+}

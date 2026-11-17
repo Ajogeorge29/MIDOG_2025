@@ -38,3 +38,5 @@ reports/generated/*
 !reports/generated/data_quality_issues.csv
 !reports/generated/track2_duplicate_image_ids.csv
 !reports/generated/track2_recommended_split.csv
+!reports/generated/mitoguard/
+.venv*/

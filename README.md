@@ -4,11 +4,12 @@ MitoGuard is a research pipeline for joint mitotic-figure detection, rejection
 of mitotic mimics, and normal-versus-atypical mitosis classification under
 scanner, laboratory, tissue, stain, and tumor-domain shift.
 
-The repository currently provides reproducible dataset acquisition, a deep data
-audit, specimen-disjoint splits, a resource-bounded candidate-level pilot, and a
-Google Colab setup notebook. The proposed YOLO-family detector and LoRA-adapted
-DINOv3 joint model remain planned research components; they are not represented
-as trained or validated results.
+The repository provides reproducible dataset acquisition, a deep data audit,
+specimen-disjoint splits, and a laptop-scale execution of the full methodology:
+heatmap proposal detector, frozen/LoRA ViT-S joint verifier–subtyper, ablations
+A0–A12, leave-one-tumour-out evaluation, calibration, and selective review. See
+[`MitoGuard_Execution_Report.md`](MitoGuard_Execution_Report.md) for results.
+The large-encoder (DINOv3-H+) and GPU configurations of the plan were not run.
 
 ## Research tasks
 
@@ -213,6 +214,28 @@ default. Set `DOWNLOAD_TRACK1_IMAGES = True` only after checking Drive quota and
 accepting the dataset terms. The notebook reports a clear stop condition until
 the proposed GPU training modules are implemented; it does not fabricate a deep
 training result.
+
+## MitoGuard execution (CPU, laptop scale)
+
+`src/midog2025/mitoguard/` implements Gates A–F of the methodology. Install
+with `python -m pip install -e ".[dev,mitoguard]"`, then follow the command
+sequence in section 9 of
+[`MitoGuard_Execution_Report.md`](MitoGuard_Execution_Report.md).
+
+| Module | Purpose |
+|---|---|
+| `registry.py` | Object registry, Track 1/Track 2 reconciliation, frozen split (`splits/mitoguard_split_v1.csv`) |
+| `detector.py` | CenterNet-style heatmap proposal detector at 0.5 µm/px |
+| `features.py` | Candidate table and frozen DINOv3 / Lunit ViT-S embeddings (32 µm local, 96 µm context) |
+| `heads.py` | Residual context gate, score-aware verifier, hierarchical / flat / cascade losses |
+| `experiments.py` | Ablations A1–A12, leave-one-tumour-out, bootstrap + Holm, calibration, review, export |
+| `finetune.py` | LoRA adaptation of the encoder with the hierarchical objective |
+| `report.py` | Results tables and figures in `reports/generated/mitoguard/` |
+
+Headline: joint hierarchical learning matched but did not beat an
+equal-capacity cascade. The pathology-pretrained encoder and encoder adaptation
+were the largest effects. Context helps verification but introduces a
+measurable shortcut that context dropout reduces.
 
 ## Local quick start
 

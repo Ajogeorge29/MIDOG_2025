@@ -21,6 +21,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mitoguard = [
+  "scipy>=1.11",
+  "tifffile>=2024.1",
+  "timm>=1.0.20",
+  "torch>=2.4",
+  "torchvision>=0.19",
+]
 dev = [
   "pytest>=8.0",
   "ruff>=0.8",
@@ -30,6 +37,11 @@ dev = [
 midog-audit = "midog2025.audit:main"
 midog-download = "midog2025.download:main"
 midog-pilot = "midog2025.pilot:main"
+mitoguard-registry = "midog2025.mitoguard.registry:main"
+mitoguard-detector = "midog2025.mitoguard.detector:main"
+mitoguard-features = "midog2025.mitoguard.features:main"
+mitoguard-experiments = "midog2025.mitoguard.experiments:main"
+mitoguard-finetune = "midog2025.mitoguard.finetune:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/midog2025"]
