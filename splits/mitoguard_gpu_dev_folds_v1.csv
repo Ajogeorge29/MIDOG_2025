@@ -1,0 +1,504 @@
+file_name,partition,tumor_type,scanner,fold
+001.tiff,calibration,human breast cancer,unknown,0
+002.tiff,validation,human breast cancer,Hamamatsu XR,2
+003.tiff,train,human breast cancer,Hamamatsu XR,3
+004.tiff,train,human breast cancer,Hamamatsu XR,2
+005.tiff,validation,human breast cancer,Hamamatsu XR,0
+006.tiff,test,human breast cancer,Hamamatsu XR,-1
+007.tiff,train,human breast cancer,Hamamatsu XR,1
+008.tiff,train,human breast cancer,Hamamatsu XR,4
+009.tiff,validation,human breast cancer,Hamamatsu XR,2
+010.tiff,train,human breast cancer,Hamamatsu XR,3
+011.tiff,test,human breast cancer,Hamamatsu XR,-1
+012.tiff,test,human breast cancer,Hamamatsu XR,-1
+013.tiff,train,human breast cancer,Hamamatsu XR,4
+014.tiff,train,human breast cancer,Hamamatsu XR,3
+015.tiff,test,human breast cancer,Hamamatsu XR,-1
+016.tiff,train,human breast cancer,Hamamatsu XR,2
+017.tiff,train,human breast cancer,Hamamatsu XR,0
+018.tiff,calibration,human breast cancer,Hamamatsu XR,0
+019.tiff,train,human breast cancer,unknown,3
+020.tiff,calibration,human breast cancer,Hamamatsu XR,1
+021.tiff,train,human breast cancer,Hamamatsu XR,4
+022.tiff,calibration,human breast cancer,Hamamatsu XR,1
+023.tiff,validation,human breast cancer,Hamamatsu XR,2
+024.tiff,train,human breast cancer,Hamamatsu XR,1
+025.tiff,train,human breast cancer,Hamamatsu XR,0
+026.tiff,train,human breast cancer,unknown,3
+027.tiff,train,human breast cancer,Hamamatsu XR,4
+028.tiff,train,human breast cancer,Hamamatsu XR,2
+029.tiff,validation,human breast cancer,Hamamatsu XR,0
+030.tiff,test,human breast cancer,Hamamatsu XR,-1
+031.tiff,train,human breast cancer,Hamamatsu XR,3
+032.tiff,train,human breast cancer,Hamamatsu XR,0
+033.tiff,validation,human breast cancer,Hamamatsu XR,3
+034.tiff,test,human breast cancer,Hamamatsu XR,-1
+035.tiff,validation,human breast cancer,Hamamatsu XR,1
+036.tiff,train,human breast cancer,Hamamatsu XR,4
+037.tiff,train,human breast cancer,Hamamatsu XR,3
+038.tiff,train,human breast cancer,Hamamatsu XR,4
+039.tiff,train,human breast cancer,Hamamatsu XR,1
+040.tiff,train,human breast cancer,Hamamatsu XR,0
+041.tiff,calibration,human breast cancer,Hamamatsu XR,4
+042.tiff,train,human breast cancer,unknown,1
+043.tiff,train,human breast cancer,Hamamatsu XR,2
+044.tiff,train,human breast cancer,unknown,2
+045.tiff,train,human breast cancer,Hamamatsu XR,4
+046.tiff,train,human breast cancer,Hamamatsu XR,3
+047.tiff,train,human breast cancer,Hamamatsu XR,3
+048.tiff,train,human breast cancer,unknown,2
+049.tiff,test,human breast cancer,Hamamatsu XR,-1
+050.tiff,train,human breast cancer,Hamamatsu XR,1
+051.tiff,validation,human breast cancer,unknown,1
+052.tiff,train,human breast cancer,unknown,2
+053.tiff,validation,human breast cancer,unknown,4
+054.tiff,train,human breast cancer,Hamamatsu S360,1
+055.tiff,test,human breast cancer,Hamamatsu S360,-1
+056.tiff,train,human breast cancer,Hamamatsu S360,2
+057.tiff,test,human breast cancer,Hamamatsu S360,-1
+058.tiff,validation,human breast cancer,Hamamatsu S360,4
+059.tiff,train,human breast cancer,Hamamatsu S360,1
+060.tiff,calibration,human breast cancer,Hamamatsu S360,0
+061.tiff,test,human breast cancer,unknown,-1
+062.tiff,train,human breast cancer,Hamamatsu S360,0
+063.tiff,train,human breast cancer,Hamamatsu S360,0
+064.tiff,train,human breast cancer,Hamamatsu S360,3
+065.tiff,train,human breast cancer,Hamamatsu S360,0
+066.tiff,train,human breast cancer,Hamamatsu S360,2
+067.tiff,train,human breast cancer,Hamamatsu S360,1
+068.tiff,train,human breast cancer,unknown,4
+069.tiff,test,human breast cancer,Hamamatsu S360,-1
+070.tiff,test,human breast cancer,Hamamatsu S360,-1
+071.tiff,test,human breast cancer,Hamamatsu S360,-1
+072.tiff,calibration,human breast cancer,Hamamatsu S360,1
+073.tiff,train,human breast cancer,Hamamatsu S360,2
+074.tiff,train,human breast cancer,Hamamatsu S360,4
+075.tiff,train,human breast cancer,Hamamatsu S360,0
+076.tiff,validation,human breast cancer,Hamamatsu S360,3
+077.tiff,calibration,human breast cancer,unknown,0
+078.tiff,test,human breast cancer,Hamamatsu S360,-1
+079.tiff,validation,human breast cancer,Hamamatsu S360,1
+080.tiff,calibration,human breast cancer,Hamamatsu S360,2
+081.tiff,validation,human breast cancer,Hamamatsu S360,3
+082.tiff,train,human breast cancer,Hamamatsu S360,4
+083.tiff,train,human breast cancer,Hamamatsu S360,1
+084.tiff,train,human breast cancer,Hamamatsu S360,3
+085.tiff,validation,human breast cancer,Hamamatsu S360,2
+086.tiff,train,human breast cancer,Hamamatsu S360,4
+087.tiff,train,human breast cancer,Hamamatsu S360,1
+088.tiff,test,human breast cancer,Hamamatsu S360,-1
+089.tiff,train,human breast cancer,Hamamatsu S360,3
+090.tiff,calibration,human breast cancer,Hamamatsu S360,0
+091.tiff,train,human breast cancer,Hamamatsu S360,2
+092.tiff,train,human breast cancer,Hamamatsu S360,0
+093.tiff,train,human breast cancer,Hamamatsu S360,3
+094.tiff,train,human breast cancer,Hamamatsu S360,3
+095.tiff,validation,human breast cancer,Hamamatsu S360,2
+096.tiff,train,human breast cancer,Hamamatsu S360,2
+097.tiff,train,human breast cancer,Hamamatsu S360,1
+098.tiff,train,human breast cancer,Hamamatsu S360,4
+099.tiff,train,human breast cancer,Hamamatsu S360,4
+100.tiff,validation,human breast cancer,Hamamatsu S360,4
+101.tiff,calibration,human breast cancer,Aperio CS2,1
+102.tiff,train,human breast cancer,Aperio CS2,3
+103.tiff,train,human breast cancer,Aperio CS2,2
+104.tiff,train,human breast cancer,Aperio CS2,2
+105.tiff,train,human breast cancer,Aperio CS2,0
+106.tiff,train,human breast cancer,Aperio CS2,3
+107.tiff,test,human breast cancer,Aperio CS2,-1
+108.tiff,train,human breast cancer,Aperio CS2,0
+109.tiff,validation,human breast cancer,Aperio CS2,4
+110.tiff,train,human breast cancer,Aperio CS2,1
+111.tiff,train,human breast cancer,Aperio CS2,0
+112.tiff,test,human breast cancer,Aperio CS2,-1
+113.tiff,test,human breast cancer,Aperio CS2,-1
+114.tiff,test,human breast cancer,Aperio CS2,-1
+115.tiff,validation,human breast cancer,Aperio CS2,4
+116.tiff,train,human breast cancer,Aperio CS2,3
+117.tiff,train,human breast cancer,Aperio CS2,3
+118.tiff,train,human breast cancer,Aperio CS2,1
+119.tiff,train,human breast cancer,Aperio CS2,2
+120.tiff,test,human breast cancer,Aperio CS2,-1
+121.tiff,calibration,human breast cancer,Aperio CS2,2
+122.tiff,train,human breast cancer,Aperio CS2,4
+123.tiff,train,human breast cancer,Aperio CS2,3
+124.tiff,test,human breast cancer,Aperio CS2,-1
+125.tiff,train,human breast cancer,Aperio CS2,4
+126.tiff,train,human breast cancer,Aperio CS2,1
+127.tiff,validation,human breast cancer,Aperio CS2,4
+128.tiff,train,human breast cancer,Aperio CS2,3
+129.tiff,train,human breast cancer,unknown,0
+130.tiff,train,human breast cancer,Aperio CS2,2
+131.tiff,test,human breast cancer,Aperio CS2,-1
+132.tiff,train,human breast cancer,Aperio CS2,2
+133.tiff,calibration,human breast cancer,Aperio CS2,2
+134.tiff,train,human breast cancer,Aperio CS2,0
+135.tiff,validation,human breast cancer,Aperio CS2,4
+136.tiff,train,human breast cancer,Aperio CS2,0
+137.tiff,validation,human breast cancer,Aperio CS2,1
+138.tiff,train,human breast cancer,Aperio CS2,2
+139.tiff,train,human breast cancer,Aperio CS2,0
+140.tiff,calibration,human breast cancer,Aperio CS2,0
+141.tiff,validation,human breast cancer,Aperio CS2,0
+142.tiff,train,human breast cancer,Aperio CS2,4
+143.tiff,train,human breast cancer,Aperio CS2,3
+144.tiff,train,human breast cancer,Aperio CS2,3
+145.tiff,train,human breast cancer,Aperio CS2,1
+146.tiff,calibration,human breast cancer,Aperio CS2,1
+147.tiff,train,human breast cancer,unknown,1
+148.tiff,test,human breast cancer,unknown,-1
+149.tiff,validation,human breast cancer,Aperio CS2,1
+150.tiff,train,human breast cancer,Aperio CS2,4
+201.tiff,test,canine lung cancer,3D Histech,-1
+202.tiff,calibration,canine lung cancer,3D Histech,3
+203.tiff,validation,canine lung cancer,3D Histech,3
+204.tiff,train,canine lung cancer,3D Histech,3
+205.tiff,train,canine lung cancer,3D Histech,3
+206.tiff,train,canine lung cancer,3D Histech,1
+207.tiff,calibration,canine lung cancer,3D Histech,4
+208.tiff,train,canine lung cancer,3D Histech,1
+209.tiff,train,canine lung cancer,3D Histech,2
+210.tiff,train,canine lung cancer,3D Histech,3
+211.tiff,test,canine lung cancer,3D Histech,-1
+212.tiff,train,canine lung cancer,3D Histech,1
+213.tiff,validation,canine lung cancer,3D Histech,1
+214.tiff,train,canine lung cancer,3D Histech,2
+215.tiff,train,canine lung cancer,3D Histech,2
+216.tiff,train,canine lung cancer,3D Histech,4
+217.tiff,train,canine lung cancer,3D Histech,2
+218.tiff,validation,canine lung cancer,3D Histech,2
+219.tiff,validation,canine lung cancer,3D Histech,0
+220.tiff,test,canine lung cancer,3D Histech,-1
+221.tiff,train,canine lung cancer,3D Histech,0
+222.tiff,train,canine lung cancer,3D Histech,2
+223.tiff,train,canine lung cancer,3D Histech,4
+224.tiff,train,canine lung cancer,3D Histech,2
+225.tiff,train,canine lung cancer,3D Histech,1
+226.tiff,validation,canine lung cancer,3D Histech,3
+227.tiff,test,canine lung cancer,3D Histech,-1
+228.tiff,calibration,canine lung cancer,3D Histech,2
+229.tiff,test,canine lung cancer,3D Histech,-1
+230.tiff,validation,canine lung cancer,3D Histech,4
+231.tiff,train,canine lung cancer,3D Histech,3
+232.tiff,train,canine lung cancer,3D Histech,1
+233.tiff,calibration,canine lung cancer,3D Histech,3
+234.tiff,train,canine lung cancer,3D Histech,4
+235.tiff,train,canine lung cancer,3D Histech,0
+236.tiff,train,canine lung cancer,3D Histech,0
+237.tiff,train,canine lung cancer,3D Histech,4
+238.tiff,train,canine lung cancer,3D Histech,0
+239.tiff,train,canine lung cancer,3D Histech,0
+240.tiff,validation,canine lung cancer,3D Histech,4
+241.tiff,train,canine lung cancer,3D Histech,0
+242.tiff,train,canine lung cancer,3D Histech,1
+243.tiff,test,canine lung cancer,3D Histech,-1
+244.tiff,test,canine lung cancer,3D Histech,-1
+245.tiff,validation,canine lymphosarcoma,3D Histech,4
+246.tiff,train,canine lymphosarcoma,3D Histech,4
+247.tiff,test,canine lymphosarcoma,3D Histech,-1
+248.tiff,train,canine lymphosarcoma,3D Histech,1
+249.tiff,validation,canine lymphosarcoma,3D Histech,0
+250.tiff,train,canine lymphosarcoma,3D Histech,0
+251.tiff,calibration,canine lymphosarcoma,3D Histech,1
+252.tiff,train,canine lymphosarcoma,3D Histech,4
+253.tiff,train,canine lymphosarcoma,3D Histech,0
+254.tiff,train,canine lymphosarcoma,3D Histech,2
+255.tiff,train,canine lymphosarcoma,3D Histech,1
+256.tiff,train,canine lymphosarcoma,3D Histech,4
+257.tiff,test,canine lymphosarcoma,3D Histech,-1
+258.tiff,train,canine lymphosarcoma,3D Histech,3
+259.tiff,validation,canine lymphosarcoma,3D Histech,4
+260.tiff,calibration,canine lymphosarcoma,3D Histech,2
+261.tiff,train,canine lymphosarcoma,3D Histech,4
+262.tiff,train,canine lymphosarcoma,3D Histech,1
+263.tiff,train,canine lymphosarcoma,3D Histech,4
+264.tiff,test,canine lymphosarcoma,3D Histech,-1
+265.tiff,calibration,canine lymphosarcoma,3D Histech,3
+266.tiff,calibration,canine lymphosarcoma,3D Histech,1
+267.tiff,train,canine lymphosarcoma,3D Histech,1
+268.tiff,calibration,canine lymphosarcoma,3D Histech,3
+269.tiff,train,canine lymphosarcoma,3D Histech,0
+270.tiff,validation,canine lymphosarcoma,3D Histech,0
+271.tiff,train,canine lymphosarcoma,3D Histech,4
+272.tiff,train,canine lymphosarcoma,3D Histech,3
+273.tiff,test,canine lymphosarcoma,3D Histech,-1
+274.tiff,train,canine lymphosarcoma,3D Histech,3
+275.tiff,train,canine lymphosarcoma,3D Histech,1
+276.tiff,validation,canine lymphosarcoma,3D Histech,2
+277.tiff,train,canine lymphosarcoma,3D Histech,0
+278.tiff,test,canine lymphosarcoma,3D Histech,-1
+279.tiff,train,canine lymphosarcoma,3D Histech,3
+280.tiff,validation,canine lymphosarcoma,3D Histech,0
+281.tiff,train,canine lymphosarcoma,3D Histech,4
+282.tiff,train,canine lymphosarcoma,3D Histech,0
+283.tiff,train,canine lymphosarcoma,3D Histech,3
+284.tiff,train,canine lymphosarcoma,3D Histech,3
+285.tiff,test,canine lymphosarcoma,3D Histech,-1
+286.tiff,train,canine lymphosarcoma,3D Histech,2
+287.tiff,validation,canine lymphosarcoma,3D Histech,2
+288.tiff,train,canine lymphosarcoma,3D Histech,4
+289.tiff,train,canine lymphosarcoma,3D Histech,2
+290.tiff,train,canine lymphosarcoma,3D Histech,2
+291.tiff,test,canine lymphosarcoma,3D Histech,-1
+292.tiff,calibration,canine lymphosarcoma,3D Histech,2
+293.tiff,train,canine lymphosarcoma,3D Histech,1
+294.tiff,train,canine lymphosarcoma,3D Histech,1
+295.tiff,train,canine lymphosarcoma,3D Histech,3
+296.tiff,train,canine lymphosarcoma,3D Histech,0
+297.tiff,test,canine lymphosarcoma,3D Histech,-1
+298.tiff,validation,canine lymphosarcoma,3D Histech,2
+299.tiff,train,canine lymphosarcoma,3D Histech,0
+300.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+301.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,0
+302.tiff,calibration,canine cutaneous mast cell tumor,Aperio CS2,2
+303.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+304.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+305.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,3
+306.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,2
+307.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,1
+308.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,0
+309.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,1
+310.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,1
+311.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,3
+312.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,3
+313.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,0
+314.tiff,calibration,canine cutaneous mast cell tumor,Aperio CS2,3
+315.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+316.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,2
+317.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+318.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,1
+319.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,0
+320.tiff,calibration,canine cutaneous mast cell tumor,Aperio CS2,1
+321.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,0
+322.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,3
+323.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,0
+324.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+325.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+326.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+327.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,2
+328.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+329.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,2
+330.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+331.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,1
+332.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+333.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,1
+334.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,0
+335.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,2
+336.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,1
+337.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,3
+338.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+339.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+340.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,1
+341.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,0
+342.tiff,calibration,canine cutaneous mast cell tumor,Aperio CS2,2
+343.tiff,test,canine cutaneous mast cell tumor,Aperio CS2,-1
+344.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,2
+345.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,3
+346.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,3
+347.tiff,validation,canine cutaneous mast cell tumor,Aperio CS2,0
+348.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+349.tiff,train,canine cutaneous mast cell tumor,Aperio CS2,4
+350.tiff,train,human neuroendocrine tumor,Hamamatsu XR,1
+351.tiff,train,human neuroendocrine tumor,Hamamatsu XR,3
+352.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,1
+353.tiff,train,human neuroendocrine tumor,Hamamatsu XR,4
+354.tiff,train,human neuroendocrine tumor,Hamamatsu XR,4
+355.tiff,train,human neuroendocrine tumor,Hamamatsu XR,0
+356.tiff,train,human neuroendocrine tumor,Hamamatsu XR,2
+357.tiff,train,human neuroendocrine tumor,Hamamatsu XR,0
+358.tiff,train,human neuroendocrine tumor,Hamamatsu XR,1
+359.tiff,train,human neuroendocrine tumor,Hamamatsu XR,0
+360.tiff,train,human neuroendocrine tumor,Hamamatsu XR,3
+361.tiff,train,human neuroendocrine tumor,Hamamatsu XR,1
+362.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,2
+363.tiff,train,human neuroendocrine tumor,Hamamatsu XR,1
+364.tiff,train,human neuroendocrine tumor,Hamamatsu XR,4
+365.tiff,train,human neuroendocrine tumor,Hamamatsu XR,0
+366.tiff,calibration,human neuroendocrine tumor,Hamamatsu XR,0
+367.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+368.tiff,train,human neuroendocrine tumor,Hamamatsu XR,2
+369.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,0
+370.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,2
+371.tiff,calibration,human neuroendocrine tumor,Hamamatsu XR,1
+372.tiff,train,human neuroendocrine tumor,Hamamatsu XR,2
+373.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+374.tiff,calibration,human neuroendocrine tumor,Hamamatsu XR,4
+375.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+376.tiff,train,human neuroendocrine tumor,Hamamatsu XR,4
+377.tiff,train,human neuroendocrine tumor,Hamamatsu XR,3
+378.tiff,train,human neuroendocrine tumor,Hamamatsu XR,3
+379.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+380.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+381.tiff,train,human neuroendocrine tumor,Hamamatsu XR,3
+382.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,2
+383.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+384.tiff,train,human neuroendocrine tumor,Hamamatsu XR,4
+385.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,3
+386.tiff,train,human neuroendocrine tumor,Hamamatsu XR,1
+387.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+388.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,2
+389.tiff,train,human neuroendocrine tumor,Hamamatsu XR,2
+390.tiff,calibration,human neuroendocrine tumor,Hamamatsu XR,1
+391.tiff,validation,human neuroendocrine tumor,Hamamatsu XR,0
+392.tiff,train,human neuroendocrine tumor,Hamamatsu XR,2
+393.tiff,calibration,human neuroendocrine tumor,Hamamatsu XR,4
+394.tiff,train,human neuroendocrine tumor,Hamamatsu XR,0
+395.tiff,train,human neuroendocrine tumor,Hamamatsu XR,3
+396.tiff,train,human neuroendocrine tumor,Hamamatsu XR,0
+397.tiff,train,human neuroendocrine tumor,Hamamatsu XR,4
+398.tiff,test,human neuroendocrine tumor,Hamamatsu XR,-1
+399.tiff,train,human neuroendocrine tumor,Hamamatsu XR,3
+400.tiff,train,human neuroendocrine tumor,Hamamatsu XR,0
+401.tiff,calibration,human neuroendocrine tumor,Hamamatsu XR,3
+402.tiff,train,human neuroendocrine tumor,Hamamatsu XR,4
+403.tiff,train,human neuroendocrine tumor,Hamamatsu XR,1
+404.tiff,train,human neuroendocrine tumor,Hamamatsu XR,1
+405.tiff,validation,canine soft tissue sarcoma,3D Histech,2
+406.tiff,train,canine soft tissue sarcoma,3D Histech,1
+407.tiff,train,canine soft tissue sarcoma,3D Histech,1
+408.tiff,train,canine soft tissue sarcoma,3D Histech,3
+409.tiff,train,canine soft tissue sarcoma,3D Histech,1
+410.tiff,train,canine soft tissue sarcoma,3D Histech,4
+411.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+412.tiff,train,canine soft tissue sarcoma,3D Histech,0
+413.tiff,train,canine soft tissue sarcoma,3D Histech,0
+414.tiff,train,canine soft tissue sarcoma,3D Histech,4
+415.tiff,calibration,canine soft tissue sarcoma,3D Histech,2
+416.tiff,validation,canine soft tissue sarcoma,3D Histech,1
+417.tiff,train,canine soft tissue sarcoma,3D Histech,2
+418.tiff,calibration,canine soft tissue sarcoma,3D Histech,4
+419.tiff,train,canine soft tissue sarcoma,3D Histech,2
+420.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+421.tiff,train,canine soft tissue sarcoma,3D Histech,4
+422.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+423.tiff,train,canine soft tissue sarcoma,3D Histech,4
+424.tiff,validation,canine soft tissue sarcoma,3D Histech,2
+425.tiff,calibration,canine soft tissue sarcoma,3D Histech,4
+426.tiff,train,canine soft tissue sarcoma,3D Histech,3
+427.tiff,validation,canine soft tissue sarcoma,3D Histech,3
+428.tiff,train,canine soft tissue sarcoma,3D Histech,3
+429.tiff,train,canine soft tissue sarcoma,3D Histech,0
+430.tiff,calibration,canine soft tissue sarcoma,3D Histech,2
+431.tiff,train,canine soft tissue sarcoma,3D Histech,4
+432.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+433.tiff,validation,canine soft tissue sarcoma,3D Histech,4
+434.tiff,calibration,canine soft tissue sarcoma,3D Histech,0
+435.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+436.tiff,train,canine soft tissue sarcoma,3D Histech,1
+437.tiff,validation,canine soft tissue sarcoma,3D Histech,2
+438.tiff,train,canine soft tissue sarcoma,3D Histech,1
+439.tiff,train,canine soft tissue sarcoma,3D Histech,0
+440.tiff,train,canine soft tissue sarcoma,3D Histech,1
+441.tiff,validation,canine soft tissue sarcoma,3D Histech,1
+442.tiff,train,canine soft tissue sarcoma,3D Histech,3
+443.tiff,train,canine soft tissue sarcoma,3D Histech,1
+444.tiff,train,canine soft tissue sarcoma,3D Histech,2
+445.tiff,train,canine soft tissue sarcoma,3D Histech,2
+446.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+447.tiff,train,canine soft tissue sarcoma,3D Histech,0
+448.tiff,validation,canine soft tissue sarcoma,3D Histech,4
+449.tiff,train,canine soft tissue sarcoma,3D Histech,1
+450.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+451.tiff,train,canine soft tissue sarcoma,3D Histech,0
+452.tiff,train,canine soft tissue sarcoma,3D Histech,0
+453.tiff,train,canine soft tissue sarcoma,3D Histech,4
+454.tiff,validation,canine soft tissue sarcoma,3D Histech,1
+455.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+456.tiff,validation,canine soft tissue sarcoma,3D Histech,0
+457.tiff,calibration,canine soft tissue sarcoma,3D Histech,0
+458.tiff,validation,canine soft tissue sarcoma,3D Histech,4
+459.tiff,validation,canine soft tissue sarcoma,3D Histech,1
+460.tiff,train,canine soft tissue sarcoma,3D Histech,2
+461.tiff,train,canine soft tissue sarcoma,3D Histech,2
+462.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+463.tiff,train,canine soft tissue sarcoma,3D Histech,3
+464.tiff,train,canine soft tissue sarcoma,3D Histech,3
+465.tiff,calibration,canine soft tissue sarcoma,3D Histech,3
+466.tiff,validation,canine soft tissue sarcoma,3D Histech,0
+467.tiff,train,canine soft tissue sarcoma,3D Histech,2
+468.tiff,validation,canine soft tissue sarcoma,3D Histech,0
+469.tiff,train,canine soft tissue sarcoma,3D Histech,3
+470.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+471.tiff,train,canine soft tissue sarcoma,3D Histech,2
+472.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+473.tiff,calibration,canine soft tissue sarcoma,3D Histech,4
+474.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+475.tiff,train,canine soft tissue sarcoma,3D Histech,4
+476.tiff,train,canine soft tissue sarcoma,3D Histech,3
+477.tiff,train,canine soft tissue sarcoma,3D Histech,3
+478.tiff,train,canine soft tissue sarcoma,3D Histech,0
+479.tiff,train,canine soft tissue sarcoma,3D Histech,0
+480.tiff,train,canine soft tissue sarcoma,3D Histech,3
+481.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+482.tiff,calibration,canine soft tissue sarcoma,3D Histech,3
+483.tiff,train,canine soft tissue sarcoma,3D Histech,0
+484.tiff,train,canine soft tissue sarcoma,3D Histech,1
+485.tiff,train,canine soft tissue sarcoma,3D Histech,1
+486.tiff,train,canine soft tissue sarcoma,3D Histech,3
+487.tiff,train,canine soft tissue sarcoma,3D Histech,2
+488.tiff,train,canine soft tissue sarcoma,3D Histech,1
+489.tiff,train,canine soft tissue sarcoma,3D Histech,2
+490.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+491.tiff,calibration,canine soft tissue sarcoma,3D Histech,3
+492.tiff,train,canine soft tissue sarcoma,3D Histech,3
+493.tiff,validation,canine soft tissue sarcoma,3D Histech,0
+494.tiff,train,canine soft tissue sarcoma,3D Histech,4
+495.tiff,train,canine soft tissue sarcoma,3D Histech,4
+496.tiff,train,canine soft tissue sarcoma,3D Histech,1
+497.tiff,train,canine soft tissue sarcoma,3D Histech,3
+498.tiff,train,canine soft tissue sarcoma,3D Histech,4
+499.tiff,train,canine soft tissue sarcoma,3D Histech,0
+500.tiff,train,canine soft tissue sarcoma,3D Histech,2
+501.tiff,train,canine soft tissue sarcoma,3D Histech,2
+502.tiff,train,canine soft tissue sarcoma,3D Histech,1
+503.tiff,test,canine soft tissue sarcoma,3D Histech,-1
+504.tiff,train,canine soft tissue sarcoma,3D Histech,4
+505.tiff,validation,human melanoma,Hamamatsu XR,4
+506.tiff,calibration,human melanoma,Hamamatsu XR,0
+507.tiff,validation,human melanoma,Hamamatsu XR,1
+508.tiff,validation,human melanoma,Hamamatsu XR,2
+509.tiff,train,human melanoma,Hamamatsu XR,0
+510.tiff,train,human melanoma,Hamamatsu XR,4
+511.tiff,train,human melanoma,Hamamatsu XR,3
+512.tiff,validation,human melanoma,Hamamatsu XR,2
+513.tiff,train,human melanoma,Hamamatsu XR,3
+514.tiff,train,human melanoma,Hamamatsu XR,1
+515.tiff,train,human melanoma,Hamamatsu XR,2
+516.tiff,train,human melanoma,Hamamatsu XR,4
+517.tiff,validation,human melanoma,Hamamatsu XR,3
+518.tiff,train,human melanoma,Hamamatsu XR,1
+519.tiff,train,human melanoma,Hamamatsu XR,0
+520.tiff,test,human melanoma,Hamamatsu XR,-1
+521.tiff,train,human melanoma,Hamamatsu XR,1
+522.tiff,train,human melanoma,Hamamatsu XR,0
+523.tiff,train,human melanoma,Hamamatsu XR,0
+524.tiff,test,human melanoma,Hamamatsu XR,-1
+525.tiff,validation,human melanoma,Hamamatsu XR,1
+526.tiff,calibration,human melanoma,Hamamatsu XR,2
+527.tiff,calibration,human melanoma,Hamamatsu XR,4
+528.tiff,train,human melanoma,Hamamatsu XR,3
+529.tiff,train,human melanoma,Hamamatsu XR,4
+530.tiff,train,human melanoma,Hamamatsu XR,4
+531.tiff,train,human melanoma,Hamamatsu XR,4
+532.tiff,train,human melanoma,Hamamatsu XR,3
+533.tiff,train,human melanoma,Hamamatsu XR,3
+534.tiff,train,human melanoma,Hamamatsu XR,2
+535.tiff,test,human melanoma,Hamamatsu XR,-1
+536.tiff,train,human melanoma,Hamamatsu XR,0
+537.tiff,train,human melanoma,Hamamatsu XR,0
+538.tiff,test,human melanoma,Hamamatsu XR,-1
+539.tiff,calibration,human melanoma,Hamamatsu XR,2
+540.tiff,validation,human melanoma,Hamamatsu XR,3
+541.tiff,train,human melanoma,Hamamatsu XR,3
+542.tiff,train,human melanoma,Hamamatsu XR,4
+543.tiff,train,human melanoma,Hamamatsu XR,1
+544.tiff,train,human melanoma,Hamamatsu XR,2
+545.tiff,calibration,human melanoma,Hamamatsu XR,2
+546.tiff,test,human melanoma,Hamamatsu XR,-1
+547.tiff,train,human melanoma,Hamamatsu XR,4
+548.tiff,validation,human melanoma,Hamamatsu XR,1
+549.tiff,train,human melanoma,Hamamatsu XR,3
+550.tiff,test,human melanoma,Hamamatsu XR,-1
+551.tiff,test,human melanoma,Hamamatsu XR,-1
+552.tiff,train,human melanoma,Hamamatsu XR,1
+553.tiff,train,human melanoma,Hamamatsu XR,0

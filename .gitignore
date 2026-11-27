@@ -40,3 +40,8 @@ reports/generated/*
 !reports/generated/track2_recommended_split.csv
 !reports/generated/mitoguard/
 .venv*/
+!reports/generated/mitoguard_gpu/
+
+# Local download helpers and logs
+.local-download/
+download-*.log

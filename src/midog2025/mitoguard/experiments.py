@@ -644,6 +644,8 @@ def main(argv=None) -> int:
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--stage", default="all",
                         choices=["all", "core", "followups", "sparsity", "annotation-only"])
+    parser.add_argument("--backbone", default="dinov3_vits16",
+                        help="frozen encoder whose cached embeddings feed the heads")
     args = parser.parse_args(argv)
     torch.set_num_threads(args.threads)
     out_dir = OUT_ROOT / "experiments"
@@ -667,7 +669,7 @@ def main(argv=None) -> int:
         print("done", flush=True)
         return 0
 
-    bank = Bank("dinov3_vits16")
+    bank = Bank(args.backbone)
     ev = Evaluator(bank)
     results_path = out_dir / "ablation_results.json"
     results = json.loads(results_path.read_text()) if results_path.exists() else {}

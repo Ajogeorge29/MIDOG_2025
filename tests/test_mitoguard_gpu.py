@@ -1,0 +1,54 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+
+def test_dev_folds_are_roi_grouped_and_exclude_test() -> None:
+    pytest.importorskip("torch")
+    from midog2025.mitoguard.gpu_detector import N_FOLDS, dev_folds
+
+    rows = []
+    for t in ("a", "b"):
+        for i in range(23):
+            part = "test" if i < 4 else ("validation" if i < 8 else "train")
+            rows.append({"file_name": f"{t}{i:03d}.tiff", "tumor_type": t, "scanner": "s", "partition": part})
+    images = pd.DataFrame(rows)
+    folds = dev_folds(images)
+    assert (folds.loc[folds["partition"] == "test", "fold"] == -1).all()
+    dev = folds[folds["partition"] != "test"]
+    assert set(dev["fold"]) == set(range(N_FOLDS))
+    counts = dev.groupby("fold").size()
+    assert counts.max() - counts.min() <= 1  # balanced across folds
+    assert dev_folds(images).equals(folds)  # deterministic
+
+
+def test_heatmap_peak_and_point_nms() -> None:
+    torch = pytest.importorskip("torch")
+    from midog2025.mitoguard.gpu_detector import STRIDE, draw_heatmap, heatmap_peaks, point_nms
+
+    heat = draw_heatmap(np.array([[101.0, 57.0]]), 256)
+    assert heat.max() == 1.0
+    iy, ix = np.unravel_index(int(heat.argmax()), heat.shape)
+    assert abs((ix + 0.5) * STRIDE - 101) <= STRIDE and abs((iy + 0.5) * STRIDE - 57) <= STRIDE
+    peaks = heatmap_peaks(torch.from_numpy(heat), 1.0, 256, 256, min_score=0.5)
+    assert len(peaks) == 1
+    frame = pd.DataFrame({"x": [0.0, 5.0, 50.0], "y": [0.0, 0.0, 0.0], "score": [0.9, 0.8, 0.7]})
+    kept = point_nms(frame, 10.0)
+    assert kept["score"].tolist() == [0.9, 0.7]
+
+
+def test_lora_injection_preserves_function_at_init() -> None:
+    torch = pytest.importorskip("torch")
+    timm = pytest.importorskip("timm")
+    from midog2025.mitoguard.gpu_lora import add_lora
+
+    model = timm.create_model("vit_tiny_patch16_224", pretrained=False, num_classes=0).eval()
+    x = torch.randn(2, 3, 224, 224)
+    with torch.no_grad():
+        before = model(x)
+    params = add_lora(model, rank=4, alpha=8.0)
+    with torch.no_grad():
+        after = model(x)
+    assert torch.allclose(before, after, atol=1e-5)  # B = 0 at initialisation
+    trainable = [p for p in model.parameters() if p.requires_grad]
+    assert len(trainable) == len(params) == 4 * 2 * len(model.blocks)  # qkv, proj, fc1, fc2

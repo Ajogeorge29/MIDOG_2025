@@ -17,9 +17,26 @@ from ..paths import DATA_ROOT, REPO_ROOT, REPORT_ROOT
 TRACK1_IMAGES = DATA_ROOT / "track1" / "images"
 WORK_ROOT = Path(os.getenv("MITOGUARD_WORK", REPO_ROOT / "data" / "processed" / "mitoguard"))
 MODEL_ROOT = Path(os.getenv("MITOGUARD_MODELS", REPO_ROOT / "models" / "mitoguard"))
-OUT_ROOT = REPORT_ROOT / "mitoguard"
+# Every output location is overridable so a GPU-scale run can live beside the
+# laptop-scale results without overwriting them (see scripts/run_gpu_pipeline.sh).
+OUT_ROOT = Path(os.getenv("MITOGUARD_OUT", REPORT_ROOT / "mitoguard"))
 SPLIT_DIR = REPO_ROOT / "splits"
-DECODED_ROOT = REPO_ROOT / "data" / "interim" / "decoded_rgb"
+# Decoded RGB arrays are memory-mapped for random crops. Point this at fast local
+# storage (NVMe); the default lives inside the repository's ignored data folder.
+DECODED_ROOT = Path(os.getenv("MITOGUARD_DECODED", REPO_ROOT / "data" / "interim" / "decoded_rgb"))
+
+
+def _decode_one(path: Path) -> str:
+    target = DECODED_ROOT / f"{path.name}.npy"
+    if target.exists():
+        return "cached"
+    Image.MAX_IMAGE_PIXELS = None
+    with Image.open(path) as pil_image:  # Pillow decodes raw strips and tiled LZW alike
+        array = np.ascontiguousarray(np.asarray(pil_image.convert("RGB")))
+    partial = target.with_suffix(".partial.npy")
+    np.save(partial, array)
+    partial.replace(target)
+    return "decoded"
 
 
 def decode_compressed_tiffs() -> int:
@@ -30,19 +47,28 @@ def decode_compressed_tiffs() -> int:
     DECODED_ROOT.mkdir(parents=True, exist_ok=True)
     count = 0
     for path in sorted(TRACK1_IMAGES.glob("*.tiff")):
-        target = DECODED_ROOT / f"{path.name}.npy"
-        if target.exists():
-            continue
         with tifffile.TiffFile(path) as tif:
             page = tif.pages[0]
             if page.compression == 1 and not page.is_tiled:
                 continue
-        Image.MAX_IMAGE_PIXELS = None
-        with Image.open(path) as pil_image:  # Pillow/libtiff decodes tiled LZW
-            array = np.asarray(pil_image.convert("RGB"))
-        np.save(target, np.ascontiguousarray(array))
-        count += 1
+        count += _decode_one(path) == "decoded"
     return count
+
+
+def decode_all_tiffs(workers: int = 3) -> int:
+    """Decode every ROI (raw RGBA strips and LZW pyramids) to RGB .npy.
+
+    Random crops from a spinning disk starve the GPU; decoded arrays on NVMe are
+    read at memory-map speed by every data-loader worker.
+    """
+
+    from concurrent.futures import ProcessPoolExecutor
+
+    DECODED_ROOT.mkdir(parents=True, exist_ok=True)
+    paths = sorted(TRACK1_IMAGES.glob("*.tiff"))
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        states = list(pool.map(_decode_one, paths))
+    return sum(state == "decoded" for state in states)
 
 # Physical fields of view (micrometres). 7.5 um is the MIDOG matching radius
 # (30 px at 0.25 um/px); local/context FOVs follow the methodology (sec. 5).

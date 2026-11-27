@@ -16,11 +16,13 @@ Each candidate receives a 32 um local crop and a 96 um context crop (both
 from __future__ import annotations
 
 import argparse
+import os
 import time
 
 import numpy as np
 import pandas as pd
 import torch
+import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset
 
 from .common import (
@@ -35,11 +37,43 @@ from .common import (
 )
 from .detector import stain_jitter
 
-CROP_PX = 128
+# The laptop run used 128 px crops; the GPU run sets MITOGUARD_CROP_PX=224 (the native
+# pre-training resolution of the large encoders).
+CROP_PX = int(os.getenv("MITOGUARD_CROP_PX", "128"))
 BACKBONES = {
     "dinov3_vits16": "vit_small_patch16_dinov3.lvd1689m",
     "lunit_vits16": "hf-hub:1aurent/vit_small_patch16_224.lunit_dino",
+    # GPU-scale encoders (natural-image DINOv3 and pathology foundation models).
+    "dinov3_vitl16": "vit_large_patch16_dinov3.lvd1689m",
+    "dinov3_vith16plus": "vit_huge_plus_patch16_dinov3.lvd1689m",
+    "phikon_v2": "hf-transformers:owkin/phikon-v2",
+    "midnight": "hf-transformers:kaiko-ai/midnight",
 }
+# Input normalisation published with each Hugging Face checkpoint.
+HF_NORMALISATION = {
+    "owkin/phikon-v2": ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)),
+    "kaiko-ai/midnight": ((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+}
+
+
+class HFDinov2Encoder(nn.Module):
+    """Expose a transformers Dinov2Model with the timm ``forward_features`` contract."""
+
+    def __init__(self, repo: str) -> None:
+        super().__init__()
+        from transformers import AutoModel
+
+        self.model = AutoModel.from_pretrained(repo)
+        self.num_prefix_tokens = 1 + int(getattr(self.model.config, "num_register_tokens", 0) or 0)
+        self.embed_dim = int(self.model.config.hidden_size)
+        mean, std = HF_NORMALISATION[repo]
+        self.pretrained_cfg = {"mean": mean, "std": std}
+
+    def forward_features(self, x: torch.Tensor) -> torch.Tensor:
+        return self.model(pixel_values=x).last_hidden_state
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:  # pragma: no cover - parity helper
+        return self.forward_features(x)
 FEATURE_DIR = WORK_ROOT / "features"
 FEATURE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -151,8 +185,11 @@ def load_encoder(backbone: str):
     import timm
 
     name = BACKBONES[backbone]
-    kwargs = {} if "dinov3" in name else {"img_size": CROP_PX}
-    model = timm.create_model(name, pretrained=True, num_classes=0, **kwargs).eval()
+    if name.startswith("hf-transformers:"):
+        model = HFDinov2Encoder(name.split(":", 1)[1]).eval()
+    else:
+        kwargs = {} if "dinov3" in name else {"img_size": CROP_PX}
+        model = timm.create_model(name, pretrained=True, num_classes=0, **kwargs).eval()
     cfg = model.pretrained_cfg
     return model, cfg.get("mean", (0.485, 0.456, 0.406)), cfg.get("std", (0.229, 0.224, 0.225))
 
@@ -166,15 +203,20 @@ def embed_tokens(model, x: torch.Tensor) -> torch.Tensor:
 @torch.inference_mode()
 def extract(cand: pd.DataFrame, backbone: str, view: str, workers: int, batch: int) -> np.ndarray:
     model, mean, std = load_encoder(backbone)
+    device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+    model = model.to(device)
     fov = LOCAL_FOV_UM if view.startswith("local") else CONTEXT_FOV_UM
     augment_seed = 17 if view == "local_aug" else None
     ordered = cand.sort_values(["file_name", "cand_id"])
     loader = DataLoader(CropDataset(ordered, fov, mean, std, augment_seed), batch_size=batch,
-                        num_workers=workers, persistent_workers=False)
+                        num_workers=workers, persistent_workers=False, pin_memory=device.type == "cuda")
     out = []
     started = time.perf_counter()
     for i, x in enumerate(loader):
-        out.append(embed_tokens(model, x).to(torch.float16).numpy())
+        x = x.to(device, non_blocking=True)
+        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+            z = embed_tokens(model, x)
+        out.append(z.float().to(torch.float16).cpu().numpy())
         if i % 50 == 0:
             done = (i + 1) * batch
             print(f"{backbone}/{view}: {done}/{len(ordered)} "
