@@ -204,7 +204,8 @@ def embed_tokens(model, x: torch.Tensor) -> torch.Tensor:
 def extract(cand: pd.DataFrame, backbone: str, view: str, workers: int, batch: int) -> np.ndarray:
     model, mean, std = load_encoder(backbone)
     device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
-    model = model.to(device)
+    # bf16 weights on GPU: halves memory so large encoders can share the GPU with training.
+    model = model.to(device, dtype=torch.bfloat16) if device.type == "cuda" else model
     fov = LOCAL_FOV_UM if view.startswith("local") else CONTEXT_FOV_UM
     augment_seed = 17 if view == "local_aug" else None
     ordered = cand.sort_values(["file_name", "cand_id"])

@@ -1,0 +1,211 @@
+{
+  "dinov3_vits16": {
+    "crop_px": 224,
+    "embedding_dim": 768,
+    "verification": {
+      "C": 0.1,
+      "validation": {
+        "auroc": 0.7760625239089064,
+        "ap": 0.7744871501556319
+      },
+      "test": {
+        "auroc": 0.7476442593747137,
+        "ap": 0.6879139926347154
+      }
+    },
+    "subtype": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.7225848765432099,
+        "ap": 0.3960930899430626,
+        "balanced_accuracy": 0.6675925925925926,
+        "sensitivity": 0.55,
+        "specificity": 0.7851851851851852
+      },
+      "test": {
+        "auroc": 0.7339759068925877,
+        "ap": 0.3483862421784041,
+        "balanced_accuracy": 0.6690428737594634,
+        "sensitivity": 0.5663716814159292,
+        "specificity": 0.7717140661029976
+      }
+    },
+    "validation_composite": 1.4986474004521164
+  },
+  "lunit_vits16": {
+    "crop_px": 224,
+    "embedding_dim": 768,
+    "verification": {
+      "C": 0.1,
+      "validation": {
+        "auroc": 0.8008323931181088,
+        "ap": 0.7994493974775523
+      },
+      "test": {
+        "auroc": 0.806718244675663,
+        "ap": 0.7611679487315096
+      }
+    },
+    "subtype": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.7192496141975309,
+        "ap": 0.3705798537568808,
+        "balanced_accuracy": 0.6613233024691358,
+        "sensitivity": 0.634375,
+        "specificity": 0.6882716049382716
+      },
+      "test": {
+        "auroc": 0.6822151782495425,
+        "ap": 0.32943411708582426,
+        "balanced_accuracy": 0.6436046472080701,
+        "sensitivity": 0.6061946902654868,
+        "specificity": 0.6810146041506533
+      }
+    },
+    "validation_composite": 1.5200820073156396
+  },
+  "dinov3_vitl16": {
+    "crop_px": 224,
+    "embedding_dim": 2048,
+    "verification": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.8158145007820331,
+        "ap": 0.8246214067184227
+      },
+      "test": {
+        "auroc": 0.8002830001574199,
+        "ap": 0.7527420948576038
+      }
+    },
+    "subtype": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.7365779320987654,
+        "ap": 0.37471437839323973,
+        "balanced_accuracy": 0.6808449074074074,
+        "sensitivity": 0.646875,
+        "specificity": 0.7148148148148148
+      },
+      "test": {
+        "auroc": 0.7247182221980368,
+        "ap": 0.32199015715122314,
+        "balanced_accuracy": 0.6604943100270044,
+        "sensitivity": 0.5707964601769911,
+        "specificity": 0.7501921598770177
+      }
+    },
+    "validation_composite": 1.5523924328807985
+  },
+  "phikon_v2": {
+    "crop_px": 224,
+    "embedding_dim": 2048,
+    "verification": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.8722731740858929,
+        "ap": 0.8653606765938187
+      },
+      "test": {
+        "auroc": 0.8684879354358829,
+        "ap": 0.8319713018256067
+      }
+    },
+    "subtype": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.7227295524691358,
+        "ap": 0.4067060126098863,
+        "balanced_accuracy": 0.6719907407407407,
+        "sensitivity": 0.6625,
+        "specificity": 0.6814814814814815
+      },
+      "test": {
+        "auroc": 0.7416589009135246,
+        "ap": 0.38798558178983983,
+        "balanced_accuracy": 0.6769673430240863,
+        "sensitivity": 0.6460176991150443,
+        "specificity": 0.7079169869331283
+      }
+    },
+    "validation_composite": 1.5950027265550286
+  },
+  "dinov3_vith16plus": {
+    "crop_px": 224,
+    "embedding_dim": 2560,
+    "verification": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.8471524795049222,
+        "ap": 0.8525553142074906
+      },
+      "test": {
+        "auroc": 0.8438210298229276,
+        "ap": 0.8066064424284902
+      }
+    },
+    "subtype": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.753623649691358,
+        "ap": 0.44373392737412637,
+        "balanced_accuracy": 0.6994020061728395,
+        "sensitivity": 0.603125,
+        "specificity": 0.7956790123456791
+      },
+      "test": {
+        "auroc": 0.7432403937066789,
+        "ap": 0.3922290545122073,
+        "balanced_accuracy": 0.659487596335018,
+        "sensitivity": 0.4911504424778761,
+        "specificity": 0.8278247501921598
+      }
+    },
+    "validation_composite": 1.60077612919628
+  },
+  "midnight": {
+    "crop_px": 224,
+    "embedding_dim": 3072,
+    "verification": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.9147058538687638,
+        "ap": 0.9049497563031742
+      },
+      "test": {
+        "auroc": 0.9155831816202279,
+        "ap": 0.8859079374222867
+      }
+    },
+    "subtype": {
+      "C": 0.01,
+      "validation": {
+        "auroc": 0.7256095679012345,
+        "ap": 0.37530443148212894,
+        "balanced_accuracy": 0.6698688271604938,
+        "sensitivity": 0.66875,
+        "specificity": 0.6709876543209876
+      },
+      "test": {
+        "auroc": 0.7222082400876113,
+        "ap": 0.3385730114140694,
+        "balanced_accuracy": 0.6783702801793039,
+        "sensitivity": 0.5796460176991151,
+        "specificity": 0.7770945426594927
+      }
+    },
+    "validation_composite": 1.6403154217699982
+  },
+  "_selection": {
+    "rule": "max validation (verification AUROC + subtype AUROC)",
+    "ranking": [
+      "midnight",
+      "dinov3_vith16plus",
+      "phikon_v2",
+      "dinov3_vitl16",
+      "lunit_vits16",
+      "dinov3_vits16"
+    ]
+  }
+}

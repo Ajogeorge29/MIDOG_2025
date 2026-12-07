@@ -53,9 +53,23 @@ from .experiments import (
 from .features import CROP_PX, embed_tokens, load_encoder
 from .heads import HeadConfig, MitoGuardHead, objective
 
-RUN_DIR = OUT_ROOT / "experiments" / "lora_runs"
-RAW_DIR = WORK_ROOT / "lora_raw"
-LOGIT_DIR = WORK_ROOT / "lora_logits"
+# Per-encoder namespaces (set by configure()) so several encoders can be run side by side.
+BASE = OUT_ROOT / "experiments" / "lora"
+RUN_DIR = BASE / "runs"
+RAW_DIR = WORK_ROOT / "lora" / "raw"
+LOGIT_DIR = WORK_ROOT / "lora" / "logits"
+TAG = "lora"
+
+
+def configure(backbone: str) -> None:
+    global BASE, RUN_DIR, RAW_DIR, LOGIT_DIR, TAG
+    TAG = f"lora_{backbone}"
+    BASE = OUT_ROOT / "experiments" / TAG
+    RUN_DIR = BASE / "runs"
+    RAW_DIR = WORK_ROOT / TAG / "raw"
+    LOGIT_DIR = WORK_ROOT / TAG / "logits"
+    for d in (RUN_DIR, RAW_DIR, LOGIT_DIR):
+        d.mkdir(parents=True, exist_ok=True)
 PRIMARY = ("cascade_local", "joint_hier_local", "flat3_local", "ctx_gate", "ctx_gate_drop25",
            "ctx_gate_drop50", "joint_wide_local")
 LORA_TARGETS = (
@@ -293,13 +307,13 @@ def fit_and_evaluate(bank: Bank, ev: Evaluator, name: str, spec: dict, seed: int
         predictor = LoRAPredictor(bank, ver, z_v, pos, sub, z_s)
         info = {"verifier": i1, "subtyper": i2}
         best_val = i1["best_val"] + i2["best_val"]
-        torch.save({"verifier": ver.state(), "subtyper": sub.state()}, MODEL_ROOT / f"lora_{name}_seed{seed}.pt")
+        torch.save({"verifier": ver.state(), "subtyper": sub.state()}, MODEL_ROOT / f"{TAG}_{name}_seed{seed}.pt")
     else:
         model, info = train_model(bank, cfg, "joint", train_idx, seed, val_rows, args, f"{name}/s{seed}")
         z = encode(model, bank.cand, rows, args)
         predictor = LoRAPredictor(bank, model, z, pos)
         best_val = info["best_val"]
-        torch.save(model.state(), MODEL_ROOT / f"lora_{name}_seed{seed}.pt")
+        torch.save(model.state(), MODEL_ROOT / f"{TAG}_{name}_seed{seed}.pt")
     res, raw = ev.run(predictor)
     res["val_composite"] = best_val
     res["train_info"] = info
@@ -376,7 +390,7 @@ def statistics(seeds, final_name: str) -> dict:
 def run_loto(bank: Bank, seeds, args) -> dict:
     """Leave-one-tumour-out oracle subtype generalisation with a LoRA-adapted encoder."""
 
-    path = OUT_ROOT / "experiments" / "lora_loto.json"
+    path = BASE / "loto.json"
     out = json.loads(path.read_text()) if path.exists() else {}
     c = bank.cand
     ann_mit = ((c["source"] == "annotation") & (c["is_mitosis"] == 1)).to_numpy() & bank.has_local
@@ -390,6 +404,8 @@ def run_loto(bank: Bank, seeds, args) -> dict:
             tr = np.flatnonzero(ann_mit & ~held & (c["partition"] == "train").to_numpy())
             va = np.flatnonzero(ann_mit & ~held & (c["partition"] == "validation").to_numpy())
             te = np.flatnonzero(ann_mit & held)
+            if args.limit_train:  # smoke tests only
+                tr = np.random.default_rng(seed).choice(tr, size=min(args.limit_train, len(tr)), replace=False)
             model, info = train_model(bank, cfg, "subtype", tr, seed, {"subtype": va}, args,
                                       f"LOTO {tumor}/s{seed}")
             _, la_va = head_logits(model, bank, encode(model, c, va, args), va)
@@ -423,7 +439,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
-    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    configure(args.backbone)
     seeds = [int(s) for s in args.seeds.split(",")]
     bank = Bank(args.backbone)
     if args.limit_train:
@@ -435,7 +451,7 @@ def main(argv=None) -> int:
 
         bank.train_rows = capped
     ev = Evaluator(bank)
-    write_json(OUT_ROOT / "experiments" / "lora_config.json",
+    write_json(BASE / "config.json",
                {**vars(args), "crop_px": CROP_PX, "local_fov_um": LOCAL_FOV_UM,
                 "train_rows_seed0": int(len(bank.train_rows("ordinary", 0)))})
     if args.stage == "loto":
@@ -457,7 +473,7 @@ def main(argv=None) -> int:
                                    "validation_composite": drop}
         if all((RUN_DIR / f"{n}__seed{s}.json").exists() for n in PRIMARY for s in seeds):
             results["_statistics"] = statistics(seeds, final_name)
-    write_json(OUT_ROOT / "experiments" / "lora_ablation_results.json", results)
+    write_json(BASE / "ablation_results.json", results)
     if args.stage == "finalise" and drop:
         finalise(bank, ev, results, seeds, args)
     return 0
@@ -471,7 +487,7 @@ def finalise(bank: Bank, ev: Evaluator, results: dict, seeds, args) -> None:
     spec = variant_specs()[final_name]
     seed = seeds[0]
     model = Adapted(args.backbone, spec["cfg"], args.rank, args.alpha).cuda()
-    model.load(torch.load(MODEL_ROOT / f"lora_{final_name}_seed{seed}.pt"))
+    model.load(torch.load(MODEL_ROOT / f"{TAG}_{final_name}_seed{seed}.pt"))
     rows = needed_rows(bank, ev)
     pos = {int(r): i for i, r in enumerate(rows)}
     predictor = LoRAPredictor(bank, model, encode(model, bank.cand, rows, args), pos)
@@ -494,7 +510,7 @@ def finalise(bank: Bank, ev: Evaluator, results: dict, seeds, args) -> None:
     ens, _ = ev.run(Fixed())
     out = {"final_model": final_name, "calibration_review_seed0": cal, "seed_ensemble": ens,
            "ensemble_seeds": len(logits)}
-    write_json(OUT_ROOT / "experiments" / "lora_final.json", out)
+    write_json(BASE / "final.json", out)
     print(json.dumps({"ensemble_test": ens["test"], "ensemble_oracle": ens["oracle_subtype_test"]},
                      default=str)[:1500], flush=True)
 

@@ -80,7 +80,7 @@ def _bars(ax, labels, series: list[tuple[str, list, str]], fmt="{:.2f}", label_l
                 if np.isfinite(v):
                     ax.text(b.get_x() + b.get_width() / 2, v + 0.01, fmt.format(v), ha="center",
                             va="bottom", fontsize=8, color=INK)
-    ax.set_xticks(x, labels, rotation=0)
+    ax.set_xticks(x, [lab.replace(" ", "\n", 1) for lab in labels], rotation=0)
     return ax
 
 
@@ -124,20 +124,21 @@ def detector_section(lines: list[str]) -> None:
     ax.set_ylim(0, 1)
     ax.set_ylabel("Detection F1 (test)")
     ax.set_title("Detector F1 by tumour type on the 76 test ROIs")
-    ax.legend(loc="upper left", ncols=2)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
     fig.savefig(FIG / "detector_f1_by_tumor.png")
     plt.close(fig)
     # Figure: validation sweep.
     sweep = pd.DataFrame(gpu["validation_sweep"])
+    sweep = sweep[(sweep["tp"] + sweep["fp"]) > 0]
     fig, ax = plt.subplots(figsize=(6, 3.6))
     for col, color, name in (("precision", BLUE, "Precision"), ("recall", ORANGE, "Recall"), ("f1", AQUA, "F1")):
         ax.plot(sweep["threshold"], sweep[col], color=color, lw=2, label=name)
-    ax.axvline(gpu["f1_threshold"], color=INK2, lw=1, ls="--")
-    ax.axvline(gpu["proposal_threshold"], color=INK2, lw=1, ls=":")
+    ax.axvline(gpu["f1_threshold"], color=INK2, lw=1, ls="--", label="F1-optimal threshold")
+    ax.axvline(gpu["proposal_threshold"], color=INK2, lw=1, ls=":", label="Proposal floor (recall ≥ 0.95)")
     ax.set_xlabel("Heatmap score threshold")
     ax.set_ylim(0, 1)
     ax.set_title("GPU detector on validation ROIs (out-of-fold)")
-    ax.legend(loc="lower left")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
     fig.savefig(FIG / "detector_validation_sweep.png")
     plt.close(fig)
 
@@ -168,7 +169,8 @@ def probe_section(lines: list[str]) -> None:
         for yy, v in zip(y, vals, strict=True):
             ax.text(v + 0.005, yy, f"{v:.3f}", va="center", fontsize=8, color=INK)
         ax.set_yticks(y, names)
-        ax.invert_yaxis()
+        if task == "verification":  # shared y-axis: invert once so the best encoder is on top
+            ax.invert_yaxis()
         ax.set_xlim(0.5, 1.0)
         ax.set_xlabel("Test AUROC (linear probe, frozen)")
         ax.set_title(title)
@@ -285,7 +287,7 @@ def loto_section(lines: list[str], lora: dict | None) -> None:
     ax.set_ylim(0.4, 1.0)
     ax.set_ylabel("Balanced accuracy on held-out tumour")
     ax.set_title("Leave-one-tumour-out atypical-vs-normal classification")
-    ax.legend(loc="upper left", ncols=2)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
     fig.savefig(FIG / "loto_subtype_ba.png")
     plt.close(fig)
 

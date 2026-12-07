@@ -251,9 +251,9 @@ def train_fold(fold: int, folds: pd.DataFrame, objects: pd.DataFrame, args) -> d
         optim.step()
         ema.update(model, step=step)
         history.append(float(loss))
-        if step % 200 == 0 or step == args.steps - 1:
+        if step % 100 == 0 or step == args.steps - 1:
             elapsed = time.perf_counter() - started
-            print(f"fold {fold} step {step}/{args.steps} loss {np.mean(history[-200:]):.4f} "
+            print(f"fold {fold} step {step}/{args.steps} loss {np.mean(history[-100:]):.4f} "
                   f"{args.batch * (step + 1) / elapsed:.1f} tiles/s "
                   f"mem {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB", flush=True)
     torch.save(ema.module.state_dict(), model_path(fold, args.trunk))

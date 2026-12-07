@@ -1,0 +1,259 @@
+{
+  "images_available": 503,
+  "images_excluded_unreleased": [
+    "151.tiff",
+    "152.tiff",
+    "153.tiff",
+    "154.tiff",
+    "155.tiff",
+    "156.tiff",
+    "157.tiff",
+    "158.tiff",
+    "159.tiff",
+    "160.tiff",
+    "161.tiff",
+    "162.tiff",
+    "163.tiff",
+    "164.tiff",
+    "165.tiff",
+    "166.tiff",
+    "167.tiff",
+    "168.tiff",
+    "169.tiff",
+    "170.tiff",
+    "171.tiff",
+    "172.tiff",
+    "173.tiff",
+    "174.tiff",
+    "175.tiff",
+    "176.tiff",
+    "177.tiff",
+    "178.tiff",
+    "179.tiff",
+    "180.tiff",
+    "181.tiff",
+    "182.tiff",
+    "183.tiff",
+    "184.tiff",
+    "185.tiff",
+    "186.tiff",
+    "187.tiff",
+    "188.tiff",
+    "189.tiff",
+    "190.tiff",
+    "191.tiff",
+    "192.tiff",
+    "193.tiff",
+    "194.tiff",
+    "195.tiff",
+    "196.tiff",
+    "197.tiff",
+    "198.tiff",
+    "199.tiff",
+    "200.tiff"
+  ],
+  "objects": 26286,
+  "mitoses": 11937,
+  "imposters": 14349,
+  "track2_rows": 11937,
+  "track2_rows_matched_to_track1_objects": 11937,
+  "track2_rows_unmatched": [],
+  "track2_unmatched_count": 0,
+  "track1_mitoses_without_subtype": 0,
+  "match_types": {
+    "none": 14349,
+    "exact": 11594,
+    "near<=2px": 343
+  },
+  "imposters_with_subtype_label": 0,
+  "coordinate_qc_mean_abs_error": {
+    "interior_exact": {
+      "n": 1410,
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "boundary": {
+      "n": 50,
+      "mean": 81.59355916341147,
+      "max": 153.83402506510416
+    },
+    "half_pixel_centre": {
+      "n": 40,
+      "mean": 8.891515604654947,
+      "max": 17.501241048177082
+    }
+  },
+  "perceptual_duplicate_pairs_crossing_partitions": [
+    {
+      "a": "1569.png",
+      "b": "2540.png",
+      "partition_a": "train",
+      "partition_b": "validation"
+    },
+    {
+      "a": "1506.png",
+      "b": "3158.png",
+      "partition_a": "train",
+      "partition_b": "test"
+    },
+    {
+      "a": "1478.png",
+      "b": "2540.png",
+      "partition_a": "train",
+      "partition_b": "validation"
+    },
+    {
+      "a": "1569.png",
+      "b": "5791.png",
+      "partition_a": "train",
+      "partition_b": "calibration"
+    },
+    {
+      "a": "10116.png",
+      "b": "2540.png",
+      "partition_a": "train",
+      "partition_b": "validation"
+    },
+    {
+      "a": "868.png",
+      "b": "5791.png",
+      "partition_a": "train",
+      "partition_b": "calibration"
+    },
+    {
+      "a": "2540.png",
+      "b": "10508.png",
+      "partition_a": "validation",
+      "partition_b": "train"
+    },
+    {
+      "a": "1506.png",
+      "b": "2102.png",
+      "partition_a": "train",
+      "partition_b": "validation"
+    },
+    {
+      "a": "9939.png",
+      "b": "5776.png",
+      "partition_a": "test",
+      "partition_b": "train"
+    },
+    {
+      "a": "865.png",
+      "b": "5791.png",
+      "partition_a": "train",
+      "partition_b": "calibration"
+    },
+    {
+      "a": "1506.png",
+      "b": "10423.png",
+      "partition_a": "train",
+      "partition_b": "test"
+    }
+  ],
+  "partition_images": {
+    "train": 300,
+    "validation": 77,
+    "test": 76,
+    "calibration": 50
+  },
+  "partition_by_tumor": {
+    "canine cutaneous mast cell tumor": {
+      "calibration": 4,
+      "test": 8,
+      "train": 30,
+      "validation": 8
+    },
+    "canine lung cancer": {
+      "calibration": 4,
+      "test": 7,
+      "train": 26,
+      "validation": 7
+    },
+    "canine lymphosarcoma": {
+      "calibration": 6,
+      "test": 8,
+      "train": 33,
+      "validation": 8
+    },
+    "canine soft tissue sarcoma": {
+      "calibration": 10,
+      "test": 15,
+      "train": 60,
+      "validation": 15
+    },
+    "human breast cancer": {
+      "calibration": 15,
+      "test": 23,
+      "train": 89,
+      "validation": 23
+    },
+    "human melanoma": {
+      "calibration": 5,
+      "test": 7,
+      "train": 29,
+      "validation": 8
+    },
+    "human neuroendocrine tumor": {
+      "calibration": 6,
+      "test": 8,
+      "train": 33,
+      "validation": 8
+    }
+  },
+  "partition_objects": {
+    "calibration": {
+      "0": 1163,
+      "1": 948
+    },
+    "test": {
+      "0": 2209,
+      "1": 1527
+    },
+    "train": {
+      "0": 8848,
+      "1": 7522
+    },
+    "validation": {
+      "0": 2129,
+      "1": 1940
+    }
+  },
+  "partition_amf": {
+    "calibration": {
+      "sum": 149,
+      "count": 948
+    },
+    "test": {
+      "sum": 226,
+      "count": 1527
+    },
+    "train": {
+      "sum": 1053,
+      "count": 7522
+    },
+    "validation": {
+      "sum": 320,
+      "count": 1940
+    }
+  },
+  "mpp_range": [
+    0.22629275923275685,
+    0.2533008895448562
+  ],
+  "domains": {
+    "canine soft tissue sarcoma | 3D Histech | AMC New York": 84,
+    "canine lymphosarcoma | 3D Histech | VMU Vienna": 55,
+    "human neuroendocrine tumor | Hamamatsu XR | UMC Utrecht": 55,
+    "canine cutaneous mast cell tumor | Aperio CS2 | FU Berlin": 50,
+    "human melanoma | Hamamatsu XR | UMC Utrecht": 49,
+    "human breast cancer | Aperio CS2 | UMC Utrecht": 47,
+    "human breast cancer | Hamamatsu XR | UMC Utrecht": 44,
+    "human breast cancer | Hamamatsu S360 | UMC Utrecht": 44,
+    "canine lung cancer | 3D Histech | VMU Vienna": 44,
+    "human breast cancer | unknown | UMC Utrecht": 15,
+    "canine soft tissue sarcoma | 3D Histech | VMU Vienna": 14,
+    "canine soft tissue sarcoma | 3D Histech | unknown": 2
+  },
+  "duplicate_source": "/media/george/Data-1/MIDOG_2025/reports/generated/track2_duplicate_image_ids.csv"
+}
