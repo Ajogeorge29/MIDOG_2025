@@ -8,6 +8,7 @@ and ``figures/*.png`` into ``MITOGUARD_OUT``. Sections whose inputs are missing 
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import matplotlib
@@ -22,6 +23,8 @@ from .common import OUT_ROOT, WORK_ROOT, physical_crop
 
 LAPTOP = REPORT_ROOT / "mitoguard"
 FIG = OUT_ROOT / "figures"
+LORA_BACKBONE = os.getenv("MITOGUARD_LORA_BACKBONE", "phikon_v2")
+LORA = OUT_ROOT / "experiments" / f"lora_{LORA_BACKBONE}"
 # Reference categorical palette (fixed order) and text inks.
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED = (
     "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")
@@ -180,12 +183,12 @@ def probe_section(lines: list[str]) -> None:
 
 # --------------------------------------------------------------------------- LoRA ablations
 def lora_section(lines: list[str]) -> dict | None:
-    res = load(OUT_ROOT / "experiments" / "lora_ablation_results.json")
+    res = load(LORA / "ablation_results.json")
     lap = load(LAPTOP / "experiments" / "ablation_results.json")
     if not res:
         return None
     variants = [v for v in VARIANT_LABEL if v in res]
-    cfg = load(OUT_ROOT / "experiments" / "lora_config.json") or {}
+    cfg = load(LORA / "config.json") or {}
     lines += [f"## Gates C–F with an adapted encoder (LoRA, `{cfg.get('backbone', '?')}`), end to end on detector proposals", "",
               "Mean ± SD over seeds on the 76 test ROIs. Thresholds from validation; FP @ matched recall uses the "
               "largest τ_M with validation recall ≥ 0.80 (preregistered).", "",
@@ -235,7 +238,8 @@ def lora_section(lines: list[str]) -> dict | None:
         lines.append("")
     # Figure: laptop frozen ViT-S vs GPU LoRA per variant.
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
-    labels = [VARIANT_LABEL[v].split(" ", 1)[0] for v in variants]
+    short = {"ctx_gate_drop25": "A6 (0.25)", "ctx_gate_drop50": "A6 (0.5)"}
+    labels = [short.get(v, VARIANT_LABEL[v].split(" ", 1)[0]) for v in variants]
     for ax, key, title in ((axes[0], "det_f1", "Detection F1"), (axes[1], "amf_f1", "Joint atypical-mitosis F1")):
         series = []
         if lap:
@@ -244,15 +248,71 @@ def lora_section(lines: list[str]) -> dict | None:
         _bars(ax, labels, series)
         ax.set_ylim(0, 1)
         ax.set_title(f"{title} (test, mean over seeds)")
-    axes[0].legend(loc="upper left")
+    axes[1].legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
     fig.savefig(FIG / "ablation_laptop_vs_gpu.png")
     plt.close(fig)
     return res
 
 
+# --------------------------------------------------------------------------- scale vs adaptation
+def scaling_section(lines: list[str]) -> None:
+    """Same pipeline and test set; only the encoder and whether it is adapted change."""
+
+    systems = [("Laptop: DINOv3 ViT-S/16, frozen", LAPTOP / "experiments" / "ablation_results.json"),
+               ("Midnight ViT-g/14 (pathology), frozen", OUT_ROOT / "frozen_midnight" / "experiments" / "ablation_results.json"),
+               ("Phikon-v2 ViT-L/16 (pathology), frozen", OUT_ROOT / "frozen_phikon_v2" / "experiments" / "ablation_results.json"),
+               ("Phikon-v2 ViT-L/16, LoRA end to end", LORA / "ablation_results.json"),
+               ("Midnight ViT-g/14, LoRA (exploratory, 1 seed)", OUT_ROOT / "experiments" / "lora_midnight" / "ablation_results.json")]
+    rows = []
+    for label, path in systems:
+        r = load(path)
+        if not r:
+            continue
+        for variant in ("cascade_local", (r.get("_final_model") or {}).get("name")):
+            if variant and variant in r:
+                rows.append((label, variant, r[variant]))
+    if not rows:
+        return
+    lines += ["## Encoder scale versus encoder adaptation", "",
+              "Same detector proposals (except the laptop row), split, evaluator and threshold rules. "
+              "`final` is the validation-selected context-gated model of each run.", "",
+              "| Encoder | Variant | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |",
+              "|---|---|---|---|---|---|---:|"]
+    for label, variant, v in rows:
+        lines.append(f"| {label} | {VARIANT_LABEL.get(variant, variant)} | {ms(v['test']['det_f1'])} | {ms(v['test']['amf_f1'])} | "
+                     f"{ms(v['oracle_subtype_test']['balanced_accuracy'])} | {ms(v['oracle_subtype_test']['auroc'])} | "
+                     f"{mean(v['oracle_verification_test']['auroc']):.3f} |")
+    lines.append("")
+    casc = [(label, v) for label, variant, v in rows if variant == "cascade_local"]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    names = [label.replace("Laptop: ", "").replace(" (pathology)", "").replace(" end to end", "")
+             .replace(" (exploratory, 1 seed)", " (1 seed)").replace(", ", " ") for label, _ in casc]
+    for ax, (key, getter, title) in zip(axes, (
+            ("amf", lambda v: mean(v["test"]["amf_f1"]), "Joint atypical-mitosis F1 (test)"),
+            ("ba", lambda v: mean(v["oracle_subtype_test"]["balanced_accuracy"]), "Oracle subtype balanced accuracy (test)")), strict=True):
+        vals = [getter(v) for _, v in casc]
+        colors = [ORANGE if "LoRA" in label else BLUE for label, _ in casc]
+        y = np.arange(len(vals))
+        ax.barh(y, vals, color=colors, height=0.6)
+        for yy, val in zip(y, vals, strict=True):
+            ax.text(val + 0.01, yy, f"{val:.3f}", va="center", fontsize=8, color=INK)
+        ax.set_yticks(y, names if key == "amf" else [""] * len(names))
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1)
+        ax.set_title(title)
+    from matplotlib.patches import Patch
+
+    axes[1].legend(handles=[Patch(color=BLUE, label="Frozen encoder"), Patch(color=ORANGE, label="LoRA-adapted encoder")],
+                   loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    fig.suptitle("A1 cascade on identical proposals: what changes when the encoder is scaled vs adapted",
+                 fontsize=10, x=0.02, ha="left")
+    fig.savefig(FIG / "scale_vs_adaptation.png")
+    plt.close(fig)
+
+
 # --------------------------------------------------------------------------- LOTO
 def loto_section(lines: list[str], lora: dict | None) -> None:
-    loto = load(OUT_ROOT / "experiments" / "lora_loto.json")
+    loto = load(LORA / "loto.json")
     lap = load(LAPTOP / "experiments" / "loto_backbone_results.json")
     if not loto:
         return
@@ -294,7 +354,7 @@ def loto_section(lines: list[str], lora: dict | None) -> None:
 
 # --------------------------------------------------------------------------- calibration
 def calibration_section(lines: list[str]) -> None:
-    final = load(OUT_ROOT / "experiments" / "lora_final.json")
+    final = load(LORA / "final.json")
     if not final:
         return
     cal = final["calibration_review_seed0"]
@@ -373,6 +433,7 @@ def main() -> int:
     detector_section(lines)
     probe_section(lines)
     lora = lora_section(lines)
+    scaling_section(lines)
     loto_section(lines, lora)
     calibration_section(lines)
     gallery()

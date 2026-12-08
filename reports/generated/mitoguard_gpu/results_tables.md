@@ -36,3 +36,67 @@ Point-NMS radius selected on validation: 0.0 µm (0.0 µm → F1 0.842, 3.0 µm 
 
 Selection rule: max validation (verification AUROC + subtype AUROC); ranking: `midnight`, `dinov3_vith16plus`, `phikon_v2`, `dinov3_vitl16`, `lunit_vits16`, `dinov3_vits16`.
 
+## Gates C–F with an adapted encoder (LoRA, `phikon_v2`), end to end on detector proposals
+
+Mean ± SD over seeds on the 76 test ROIs. Thresholds from validation; FP @ matched recall uses the largest τ_M with validation recall ≥ 0.80 (preregistered).
+
+| Variant | Seeds | Det F1 | Joint AMF F1 | AMF P | AMF R | Oracle subtype BA | Oracle AUROC | Verification AUROC (oracle) | FP @ matched recall | Laptop AMF F1 |
+|---|---:|---|---|---:|---:|---|---|---:|---:|---:|
+| A1 cascade | 2 | 0.842 ± 0.001 | 0.509 ± 0.000 | 0.499 | 0.520 | 0.829 ± 0.013 | 0.904 ± 0.003 | 0.954 | 126 | 0.228 ± 0.017 |
+| A2 joint hierarchy | 2 | 0.832 ± 0.003 | 0.504 ± 0.017 | 0.546 | 0.469 | 0.813 ± 0.030 | 0.902 ± 0.007 | 0.952 | 162 | 0.219 ± 0.024 |
+| A3 flat 3-class | 2 | 0.836 ± 0.004 | 0.513 ± 0.008 | 0.488 | 0.540 | 0.803 ± 0.009 | 0.888 ± 0.012 | 0.952 | 158 | 0.210 ± 0.030 |
+| A5 residual gate | 2 | 0.823 ± 0.000 | 0.519 ± 0.025 | 0.507 | 0.533 | 0.827 ± 0.004 | 0.902 ± 0.002 | 0.947 | 146 | 0.239 ± 0.015 |
+| A6 gate + drop 0.25 | 2 | 0.823 ± 0.001 | 0.506 ± 0.019 | 0.520 | 0.493 | 0.823 ± 0.006 | 0.901 ± 0.003 | 0.948 | 140 | 0.221 ± 0.007 |
+| A6 gate + drop 0.5 | 2 | 0.829 ± 0.001 | 0.510 ± 0.009 | 0.523 | 0.498 | 0.819 ± 0.010 | 0.903 ± 0.007 | 0.949 | 144 | 0.229 ± 0.020 |
+| A12 joint, wide head | 2 | 0.832 ± 0.005 | 0.504 ± 0.001 | 0.529 | 0.482 | 0.818 ± 0.021 | 0.898 ± 0.005 | 0.952 | 164 | 0.228 ± 0.014 |
+
+### Primary hypotheses (specimen-level paired bootstrap, 2,000 resamples, Holm)
+
+| Contrast | Estimate | 95% CI | one-sided p | Holm p |
+|---|---:|---|---:|---:|
+| A2_joint_vs_cascade | -0.0050 | [-0.0328, +0.0208] | 0.675 | 1.000 |
+| A3_hier_vs_flat | -0.0090 | [-0.0465, +0.0259] | 0.713 | 1.000 |
+| A5_gate_vs_local | +16.5000 | [-3.5000, +36.5000] | 0.059 | 0.238 |
+| A6_dropout_vs_gate | +0.0061 | [-0.0013, +0.0133] | 0.046 | 0.232 |
+| A12_matched_capacity | -0.0046 | [-0.0345, +0.0190] | 0.661 | 1.000 |
+| final_vs_cascade_amfF1 (secondary) | +0.0011 | [-0.0212, +0.0258] | 0.469 | – |
+| final_vs_cascade_detF1 (secondary) | -0.0123 | [-0.0222, -0.0036] | 0.996 | – |
+| drop50_vs_gate_FP_at_matched_recall (secondary) | +1.5000 | [-12.0000, +16.0000] | 0.417 | – |
+
+Final model (validation rule): `ctx_gate_drop50` (context dropout 0.5); validation composites {"0.0": 1.8397725278294348, "0.25": 1.840597099199836, "0.5": 1.8420472282478753}.
+
+### Final model by tumour (test)
+
+| Tumour | Det F1 | Joint AMF F1 | Oracle subtype BA | GT mitoses | GT AMF |
+|---|---|---|---|---:|---:|
+| canine cutaneous mast cell tumor | 0.849 ± 0.005 | 0.530 ± 0.059 | 0.793 ± 0.051 | 88 | 25 |
+| canine lung cancer | 0.740 ± 0.000 | 0.381 ± 0.051 | 0.810 ± 0.038 | 223 | 18 |
+| canine lymphosarcoma | 0.874 ± 0.005 | 0.383 ± 0.115 | 0.744 ± 0.063 | 391 | 33 |
+| canine soft tissue sarcoma | 0.812 ± 0.006 | 0.340 ± 0.024 | 0.787 ± 0.040 | 183 | 16 |
+| human breast cancer | 0.824 ± 0.007 | 0.520 ± 0.012 | 0.822 ± 0.015 | 338 | 72 |
+| human melanoma | 0.885 ± 0.001 | 0.615 ± 0.001 | 0.821 ± 0.005 | 268 | 59 |
+| human neuroendocrine tumor | 0.388 ± 0.039 | 0.500 | 0.735 ± 0.096 | 36 | 3 |
+
+### Context-swap diagnostic (seed 0, test annotations)
+
+| Model | Mean ΔpM, mitoses given background context | Mitoses flipped to reject | Imposters flipped to accept |
+|---|---:|---:|---:|
+| A5 residual gate | -0.056 | 9.0% | 1.3% |
+| A6 gate + drop 0.25 | -0.037 | 6.5% | 0.9% |
+| A6 gate + drop 0.5 | -0.020 | 3.7% | 0.6% |
+
+## Encoder scale versus encoder adaptation
+
+Same detector proposals (except the laptop row), split, evaluator and threshold rules. `final` is the validation-selected context-gated model of each run.
+
+| Encoder | Variant | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |
+|---|---|---|---|---|---|---:|
+| Laptop: DINOv3 ViT-S/16, frozen | A1 cascade | 0.628 ± 0.008 | 0.228 ± 0.017 | 0.627 ± 0.011 | 0.680 ± 0.005 | 0.832 |
+| Laptop: DINOv3 ViT-S/16, frozen | A5 residual gate | 0.624 ± 0.004 | 0.239 ± 0.015 | 0.641 ± 0.004 | 0.682 ± 0.006 | 0.834 |
+| Midnight ViT-g/14 (pathology), frozen | A1 cascade | 0.836 ± 0.004 | 0.300 ± 0.012 | 0.623 ± 0.021 | 0.678 ± 0.010 | 0.954 |
+| Midnight ViT-g/14 (pathology), frozen | A6 gate + drop 0.5 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.620 ± 0.009 | 0.674 ± 0.002 | 0.948 |
+| Phikon-v2 ViT-L/16 (pathology), frozen | A1 cascade | 0.830 ± 0.002 | 0.301 ± 0.038 | 0.656 ± 0.020 | 0.725 ± 0.014 | 0.950 |
+| Phikon-v2 ViT-L/16 (pathology), frozen | A6 gate + drop 0.5 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.649 ± 0.007 | 0.728 ± 0.017 | 0.946 |
+| Phikon-v2 ViT-L/16, LoRA end to end | A1 cascade | 0.842 ± 0.001 | 0.509 ± 0.000 | 0.829 ± 0.013 | 0.904 ± 0.003 | 0.954 |
+| Phikon-v2 ViT-L/16, LoRA end to end | A6 gate + drop 0.5 | 0.829 ± 0.001 | 0.510 ± 0.009 | 0.819 ± 0.010 | 0.903 ± 0.007 | 0.949 |
+
