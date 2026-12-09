@@ -1,0 +1,20 @@
+{
+  "backbone": "phikon_v2",
+  "variants": "ctx_gate_drop50",
+  "seeds": "0,1,2",
+  "epochs": 6,
+  "batch": 64,
+  "eval_batch": 256,
+  "workers": 10,
+  "rank": 16,
+  "alpha": 32.0,
+  "lora_scope": "all",
+  "grad_checkpoint": false,
+  "lr_lora": 0.00015,
+  "lr_head": 0.0005,
+  "stage": "variants",
+  "limit_train": 0,
+  "crop_px": 224,
+  "local_fov_um": 32.0,
+  "train_rows_seed0": 28838
+}

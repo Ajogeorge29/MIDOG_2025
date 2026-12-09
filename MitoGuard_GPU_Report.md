@@ -32,7 +32,7 @@ Under decision rule §14 the outcome is unchanged with the large adapted encoder
 - encoder adaptation, not scale, drives atypia recognition;
 - a measurable, dropout-controllable context shortcut.
 
-**Disclosure.** The adapters in the reported family sit on the MLP projections only, not on attention (§5). An attention + MLP check and a Midnight-scale adapted run are in §3.5.
+**Disclosure.** The adapters in the reported family sit on the MLP projections only, not on attention (§5). I re-ran the final configuration with adapters on attention as well (3 seeds). Subtype AUROC rose by 0.016 (95% CI 0.010–0.025), and no conclusion changed (§3.5). A Midnight-scale adapted run is in progress.
 
 ## 2. What changed relative to the laptop run
 
@@ -137,20 +137,36 @@ All seven variants lie within 0.007 joint AMF F1 of each other, and the seed SDs
 
 The detector proposals, split, evaluator and threshold rules are identical across rows. The laptop row is the exception: it uses the laptop detector. Only the encoder changes, and whether it is adapted.
 
-| Encoder | Adapted? | Variant | Detection F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC |
-|---|---|---|---|---|---|---|
-| DINOv3 ViT-S/16 (laptop) | frozen | final (gate + dropout 0.5) | 0.629 ± 0.003 | 0.229 ± 0.020 | 0.640 ± 0.014 | 0.673 ± 0.008 |
-| Midnight ViT-g/14, 1.1 B | frozen | final | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.620 ± 0.009 | 0.674 ± 0.002 |
-| Phikon-v2 ViT-L/16, 0.3 B | frozen | final | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.649 ± 0.007 | 0.728 ± 0.017 |
-| Phikon-v2 ViT-L/16, 0.3 B | **LoRA (MLP)** | final | 0.828 ± 0.003 | **0.512 ± 0.007** | **0.823 ± 0.011** | **0.904 ± 0.005** |
+All rows use the validation-selected final configuration (context gate, dropout 0.5).
 
-Frozen rows are three head seeds on one fixed encoder; the LoRA row is three seeds of the whole adapted model.
+| Encoder | Adaptation | Seeds | Detection F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC |
+|---|---|---:|---|---|---|---|
+| DINOv3 ViT-S/16 (laptop) | frozen | 3 | 0.629 ± 0.003 | 0.229 ± 0.020 | 0.640 ± 0.014 | 0.673 ± 0.008 |
+| Midnight ViT-g/14, 1.1 B | frozen | 3 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.620 ± 0.009 | 0.674 ± 0.002 |
+| Phikon-v2 ViT-L/16, 0.3 B | frozen | 3 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.649 ± 0.007 | 0.728 ± 0.017 |
+| Phikon-v2 ViT-L/16, 0.3 B | **LoRA, MLP (primary family)** | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.823 ± 0.011 | 0.904 ± 0.005 |
+| Phikon-v2 ViT-L/16, 0.3 B | **LoRA, attention + MLP** | 3 | 0.829 ± 0.003 | **0.521 ± 0.014** | **0.834 ± 0.007** | **0.921 ± 0.001** |
+| Midnight ViT-g/14, 1.1 B | LoRA, MLP | 1 | *running* | | | |
 
-Scaling a frozen encoder 50-fold changes subtype balanced accuracy by less than 0.03. Adapting a mid-sized encoder raises it by 0.17 and roughly doubles end-to-end atypical F1. Detection F1 is set mostly by the detector: it is about the same with or without adaptation.
+Frozen rows are three head seeds on one fixed encoder; LoRA rows are seeds of the whole adapted model.
 
-**Follow-ups (running at the time of writing; this table will be completed).** Both use the validation-selected final configuration:
-- **Adapter placement:** Phikon-v2 with LoRA on attention and MLP, 3 seeds.
-- **Scale under adaptation:** Midnight ViT-g/14 with the same MLP LoRA, 1 seed, exploratory.
+Scaling a frozen encoder 50-fold changes subtype balanced accuracy by less than 0.03. Adapting a mid-sized encoder raises it by 0.17–0.19 and roughly doubles end-to-end atypical F1. Detection F1 is set mostly by the detector: it is about the same with or without adaptation.
+
+Paired contrasts use the specimen-level bootstrap of §3.3 (seeds averaged within each resample). They are sensitivity analyses, not preregistered, and unadjusted.
+
+| Contrast (final configuration) | Seeds | Δ joint AMF F1 | Δ detection F1 | Δ oracle subtype BA | Δ oracle subtype AUROC |
+|---|---|---|---|---|---|
+| Phikon-v2: attention + MLP vs MLP-only | 3 vs 3 | +0.009 [−0.005, +0.027] | +0.001 [−0.003, +0.007] | +0.011 [+0.000, +0.024] | **+0.016 [+0.010, +0.025]** |
+
+**Adapter placement.** Adding adapters on the attention projections covers all 144 linear layers, with 8.5 M trainable parameters instead of 5.4 M. It improves atypia ranking slightly but consistently across specimens:
+- AUROC +0.016 (95% CI +0.010 to +0.025; no bootstrap resample ≤ 0)
+- balanced accuracy +0.011 (CI +0.000 to +0.024)
+
+End-to-end joint AMF F1 (+0.009) and detection F1 (+0.001) do not change significantly. The MLP-only family therefore slightly understates what adaptation achieves, but no conclusion changes:
+- every contrast in §3.3–§3.4 compares variants with identical adapters;
+- the placement effect is about a tenth of the adaptation effect.
+
+**Scale under adaptation (running; expected around 14:30).** Midnight ViT-g/14 with the same MLP LoRA, 1 seed, exploratory. Gradient checkpointing keeps batch 64 within 24 GB.
 
 ![Scale vs adaptation](reports/generated/mitoguard_gpu/figures/scale_vs_adaptation.png)
 
@@ -265,7 +281,12 @@ The exported predictions are in `final_test_predictions.csv` (one row per test p
   - *What ran:* the installed `transformers` (5.x) names the Dinov2 attention projections `q_proj/k_proj/v_proj/o_proj`. The target list only knew the older `query/key/value/dense` names, so the adapters attached to the MLP projections only. That is fc1 and fc2 in all 24 blocks: 48 of 144 linear layers, 5.36 M trainable parameters including the head. All 21 family models and the 21 LOTO models share this configuration, so every contrast in §3.3–§3.4 is internally consistent.
   - *How it surfaced:* the Midnight run found no target layers and stopped.
   - *Fix:* placement is now an explicit option. `--lora-scope mlp` is the default and reproduces the reported models exactly; `--lora-scope all` adds attention. Unit tests cover both naming schemes.
-  - *Check:* the attention + MLP sensitivity run is in §3.5.
+  - *Check:* I re-ran the final configuration with attention + MLP adapters (3 seeds). Results (§3.5):
+    - subtype AUROC +0.016 [+0.010, +0.025]
+    - balanced accuracy +0.011 [+0.000, +0.024]
+    - joint AMF F1 +0.009 [−0.005, +0.027]
+
+    This small gain leaves every between-variant contrast untouched.
 - **The detector uses all development ROIs.** Train, validation and calibration ROIs enter the 5-fold detector CV. Every development ROI's proposals and scores come from a model that never saw it, so stage-2 training and threshold selection see realistic out-of-sample scores. This removes the laptop run's caveat about in-sample detector scores. Test ROIs were never used for training or selection.
 - **Context branch.** The context branch uses the frozen encoder's 96 µm embedding. Only the local branch is adapted, as the methodology's "lightweight context branch" specifies.
 - **LOTO scope.** LOTO covers the adapted subtype pathway; the detector was not retrained per held-out tumour.
@@ -286,7 +307,7 @@ The exported predictions are in `final_test_predictions.csv` (one row per test p
 
 ## 6. Recommended next steps (in priority order)
 
-1. **Lock adaptation as the method's core.** The A10/LoRA axis is the only one with large, reproducible effects. Decide the adapter placement from §3.5 and keep the cascade or the final model as the reference system.
+1. **Lock adaptation as the method's core.** The A10/LoRA axis is the only one with large, reproducible effects. Use adapters on attention + MLP in future runs (§3.5), and keep the cascade or the final model as the reference system.
 2. **Fix subtype calibration** with Platt scaling or prior correction before reporting review-workload numbers for p_A.
 3. **Target the failure domains:**
    - human neuroendocrine detection (F1 0.39; recall 0.31)

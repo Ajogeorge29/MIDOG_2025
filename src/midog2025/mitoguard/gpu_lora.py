@@ -403,6 +403,56 @@ def statistics(seeds, final_name: str) -> dict:
     return {"primary": primary, "secondary_unadjusted": secondary}
 
 
+def compare_namespaces(ev: Evaluator, name: str, seeds, other_tag: str, other_seeds) -> dict:
+    """Specimen-level paired bootstrap of configuration ``name`` in this namespace against the
+    same configuration in ``other_tag`` (adapter placement, encoder). Seeds are averaged within
+    each resample, as in ``statistics``; positive estimates favour this namespace."""
+
+    mine = load_raw(name, seeds)
+    theirs = [pd.read_pickle(WORK_ROOT / other_tag / "raw" / f"{name}__seed{s}.pkl") for s in other_seeds]
+    y = np.asarray(mine[0]["oracle_y"])
+    if any(not np.array_equal(y, np.asarray(r["oracle_y"])) for r in mine + theirs):
+        raise RuntimeError("oracle test objects differ between namespaces")
+    rows = ev.oracle_sub["test"]
+    n_img = len(mine[0]["counts"]["det_tp"])
+    members = [np.flatnonzero(ev.test_sub_img == k) for k in range(n_img)]
+
+    def oracle_logits(directory, seed):
+        z = np.load(directory / f"{name}__seed{seed}.npz")
+        pos = {int(r): i for i, r in enumerate(z["rows"])}
+        return z["logit_a"][[pos[int(r)] for r in rows]]
+
+    la_mine = [oracle_logits(LOGIT_DIR, s) for s in seeds]
+    la_theirs = [oracle_logits(WORK_ROOT / other_tag / "logits", s) for s in other_seeds]
+
+    def pick(idx):
+        return np.concatenate([members[k] for k in idx])
+
+    def ba(raws, idx):
+        sel = pick(idx)
+        yy = y[sel] > 0.5
+        return float(np.mean([0.5 * (np.asarray(r["oracle_pred"])[sel][yy].mean()
+                                     + (~np.asarray(r["oracle_pred"])[sel][~yy]).mean()) for r in raws]))
+
+    def auroc(logit_list, idx):
+        sel = pick(idx)
+        return float(np.mean([roc_auc_score(y[sel], la[sel]) for la in logit_list]))
+
+    tests = {
+        "joint_amf_f1": lambda i: amf_f1_stat(mine, i) - amf_f1_stat(theirs, i),
+        "detection_f1": lambda i: det_f1_stat(mine, i) - det_f1_stat(theirs, i),
+        "fp_at_matched_recall_reduction": lambda i: fp_mr_stat(theirs, i) - fp_mr_stat(mine, i),
+        "oracle_subtype_ba": lambda i: ba(mine, i) - ba(theirs, i),
+        "oracle_subtype_auroc": lambda i: auroc(la_mine, i) - auroc(la_theirs, i),
+    }
+    out = {k: bootstrap_diff(fn, n_img) for k, fn in tests.items()}
+    out["_meta"] = {"name": name, "namespace": TAG, "seeds": list(seeds), "against": other_tag,
+                    "against_seeds": list(other_seeds), "n_images": n_img, "n_oracle_objects": int(len(y)),
+                    "note": "sensitivity analysis; unadjusted; one-sided p for estimate > 0"}
+    write_json(BASE / f"contrast_vs_{other_tag}.json", out)
+    return out
+
+
 def run_loto(bank: Bank, seeds, args) -> dict:
     """Leave-one-tumour-out oracle subtype generalisation with a LoRA-adapted encoder."""
 
@@ -454,7 +504,10 @@ def main(argv=None) -> int:
                         help="recompute block activations (memory for very large encoders)")
     parser.add_argument("--lr-lora", type=float, default=1.5e-4)
     parser.add_argument("--lr-head", type=float, default=5e-4)
-    parser.add_argument("--stage", default="variants", choices=["variants", "finalise", "loto"])
+    parser.add_argument("--stage", default="variants", choices=["variants", "finalise", "loto", "compare"])
+    parser.add_argument("--against", default=None,
+                        help="compare stage: reference namespace (default: this backbone's MLP-scope family)")
+    parser.add_argument("--against-seeds", default="0,1,2")
     parser.add_argument("--limit-train", type=int, default=0, help="smoke test: cap training rows")
     args = parser.parse_args(argv)
     torch.backends.cuda.matmul.allow_tf32 = True
@@ -471,6 +524,12 @@ def main(argv=None) -> int:
 
         bank.train_rows = capped
     ev = Evaluator(bank)
+    if args.stage == "compare":
+        other = args.against or f"lora_{args.backbone}"
+        res = compare_namespaces(ev, args.variants, seeds, other,
+                                 [int(s) for s in args.against_seeds.split(",")])
+        print(json.dumps({k: v for k, v in res.items() if k != "_meta"}, indent=1), flush=True)
+        return 0
     write_json(BASE / "config.json",
                {**vars(args), "crop_px": CROP_PX, "local_fov_um": LOCAL_FOV_UM,
                 "train_rows_seed0": int(len(bank.train_rows("ordinary", 0)))})

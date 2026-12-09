@@ -289,6 +289,30 @@ def scaling_section(lines: list[str]) -> None:
                      f"{ms(v['test']['amf_f1'])} | {ms(v['oracle_subtype_test']['balanced_accuracy'])} | "
                      f"{ms(v['oracle_subtype_test']['auroc'])} | {mean(v['oracle_verification_test']['auroc']):.3f} |")
     lines.append("")
+    contrasts = [("Phikon-v2: LoRA on attention + MLP vs MLP only",
+                  exp / f"lora_{LORA_BACKBONE}_all" / f"contrast_vs_lora_{LORA_BACKBONE}.json"),
+                 ("MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16",
+                  exp / "lora_midnight" / f"contrast_vs_lora_{LORA_BACKBONE}.json")]
+    found = [(label, load(path)) for label, path in contrasts if load(path)]
+    if found:
+        def cell(d: dict, digits: int = 3) -> str:
+            p = d["p_one_sided"]
+            p_txt = "< 0.0005" if p == 0 else f"{p:.3f}"
+            return (f"{d['estimate']:+.{digits}f} [{d['ci95'][0]:+.{digits}f}, {d['ci95'][1]:+.{digits}f}], "
+                    f"p {p_txt}")
+
+        lines += [f"### Paired contrasts of the final configuration (`{final}`)", "",
+                  "Specimen-level paired bootstrap over the 76 test ROIs (2,000 resamples; seeds averaged within "
+                  "each resample). Sensitivity analyses, not preregistered: unadjusted, one-sided p for a "
+                  "difference > 0.", "",
+                  "| Contrast | Seeds | Δ Joint AMF F1 | Δ Det F1 | Δ Oracle subtype BA | Δ Oracle subtype AUROC | FPs removed @ matched recall |",
+                  "|---|---|---|---|---|---|---|"]
+        for label, c in found:
+            m = c["_meta"]
+            lines.append(f"| {label} | {len(m['seeds'])} vs {len(m['against_seeds'])} | {cell(c['joint_amf_f1'])} | "
+                         f"{cell(c['detection_f1'])} | {cell(c['oracle_subtype_ba'])} | {cell(c['oracle_subtype_auroc'])} | "
+                         f"{cell(c['fp_at_matched_recall_reduction'], 1)} |")
+        lines.append("")
     sel = [(label, v) for label, variant, v in rows if variant == final]
     fig, axes = plt.subplots(1, 2, figsize=(11, 0.55 * len(sel) + 1.6))
     names = [label.replace("Laptop: ", "").replace(" (pathology)", "").replace(" (primary)", "")

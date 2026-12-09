@@ -55,6 +55,9 @@ FINAL="$("$PY" -c "import json,os; print(json.load(open(os.environ['MITOGUARD_OU
 "$PY" -m midog2025.mitoguard.features --subset annotation --backbone midnight --views context --workers 12 --batch 64
 "$PY" -m midog2025.mitoguard.features --subset proposal --backbone midnight --views local,context --workers 12 --batch 64
 "$PY" -m midog2025.mitoguard.gpu_lora --backbone midnight --lora-scope mlp --grad-checkpoint --variants "$FINAL" --seeds 0 --stage variants
+# Paired specimen-level contrasts of the follow-ups against the primary family (CPU).
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --lora-scope all --stage compare --variants "$FINAL" --seeds 0,1,2
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone midnight --lora-scope mlp --stage compare --variants "$FINAL" --seeds 0 --against "lora_$BACKBONE"
 
 # Frozen large-encoder suite with the laptop run's own experiment code (cheap heads).
 "$PY" -m midog2025.mitoguard.experiments --backbone "$BACKBONE" --stage core
