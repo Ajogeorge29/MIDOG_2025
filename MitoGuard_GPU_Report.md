@@ -1,8 +1,11 @@
 # MitoGuard: GPU-scale execution report
 
 **Executes:** `MitoGuard_Final_Research_Methodology.md` v2.0, Gates A–F, with the preregistered primary ablations (A1–A6, A12) re-run on a large, adapted encoder. Follows up the laptop-scale run in `MitoGuard_Execution_Report.md`.
+
 **Run dates:** 27 November – 9 December 2026 · **Hardware:** 1 × NVIDIA RTX A5000 (24 GB), 16 CPU cores, 62 GB RAM
+
 **Data:** MIDOG++ (503 released ROIs) + MIDOG 2025 Atypical Training Set. Same frozen split as the laptop run (300 train / 77 validation / 50 calibration / 76 test ROIs).
+
 **Status:** Research results on an internal, specimen-disjoint test partition. These are not MIDOG 2025 leaderboard numbers, are not comparable to them, and support no clinical claim.
 
 ---
