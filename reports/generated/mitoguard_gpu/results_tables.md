@@ -100,6 +100,7 @@ Same detector proposals (except the laptop row, which uses the laptop detector),
 | Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A1 cascade | 3 | 0.840 ± 0.003 | 0.505 ± 0.006 | 0.824 ± 0.013 | 0.903 ± 0.003 | 0.953 |
 | Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A6 gate + drop 0.5 | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.823 ± 0.011 | 0.904 ± 0.005 | 0.949 |
 | Phikon-v2 ViT-L/16, LoRA on attention + MLP | A6 gate + drop 0.5 | 3 | 0.829 ± 0.003 | 0.521 ± 0.014 | 0.834 ± 0.007 | 0.921 ± 0.001 | 0.951 |
+| Midnight ViT-g/14, LoRA on MLP | A6 gate + drop 0.5 | 1 | 0.826 | 0.582 | 0.846 | 0.927 | 0.951 |
 
 ### Paired contrasts of the final configuration (`ctx_gate_drop50`)
 
@@ -108,6 +109,7 @@ Specimen-level paired bootstrap over the 76 test ROIs (2,000 resamples; seeds av
 | Contrast | Seeds | Δ Joint AMF F1 | Δ Det F1 | Δ Oracle subtype BA | Δ Oracle subtype AUROC | FPs removed @ matched recall |
 |---|---|---|---|---|---|---|
 | Phikon-v2: LoRA on attention + MLP vs MLP only | 3 vs 3 | +0.009 [-0.005, +0.027], p 0.119 | +0.001 [-0.003, +0.007], p 0.290 | +0.011 [+0.000, +0.024], p 0.021 | +0.016 [+0.010, +0.025], p < 0.0005 | +3.3 [-8.7, +14.3], p 0.320 |
+| MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 1 vs 3 | +0.070 [+0.033, +0.115], p < 0.0005 | -0.001 [-0.010, +0.008], p 0.607 | +0.023 [-0.002, +0.050], p 0.039 | +0.022 [+0.009, +0.037], p < 0.0005 | -18.3 [-35.0, -2.7], p 0.989 |
 
 ## Leave-one-tumour-out subtype generalisation (oracle crops)
 
