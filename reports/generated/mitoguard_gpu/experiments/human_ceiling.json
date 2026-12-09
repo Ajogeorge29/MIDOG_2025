@@ -1,0 +1,86 @@
+{
+  "n": 1527,
+  "n_atypical": 226,
+  "expert3_labelled": 754,
+  "experts_vs_majority": {
+    "expert1": {
+      "balanced_accuracy": 0.8651479801106026,
+      "kappa": 0.7894672017383088,
+      "sensitivity": 0.7433628318584071,
+      "specificity": 0.9869331283627979
+    },
+    "expert2": {
+      "balanced_accuracy": 0.9195326263663757,
+      "kappa": 0.7308461963452803,
+      "sensitivity": 0.915929203539823,
+      "specificity": 0.9231360491929286
+    }
+  },
+  "expert1_vs_expert2": {
+    "ref_expert1": {
+      "balanced_accuracy": 0.8499859024449188,
+      "kappa": 0.5450325704805126,
+      "sensitivity": 0.8162162162162162,
+      "specificity": 0.8837555886736215
+    },
+    "ref_expert2": {
+      "balanced_accuracy": 0.7319939125327068,
+      "kappa": 0.5450325704805126,
+      "sensitivity": 0.49185667752442996,
+      "specificity": 0.9721311475409836
+    }
+  },
+  "models": {
+    "lora_midnight/ctx_gate_drop50__seed0": {
+      "vs_majority": {
+        "balanced_accuracy": 0.8460969438076904,
+        "kappa": 0.5130549536979268,
+        "sensitivity": 0.8628318584070797,
+        "specificity": 0.8293620292083013
+      },
+      "vs_expert1": {
+        "balanced_accuracy": 0.8428303862730093,
+        "kappa": 0.4450640814469701,
+        "sensitivity": 0.8756756756756757,
+        "specificity": 0.8099850968703428
+      },
+      "vs_expert2": {
+        "balanced_accuracy": 0.7959149890532387,
+        "kappa": 0.5218631917222869,
+        "sensitivity": 0.745928338762215,
+        "specificity": 0.8459016393442623
+      },
+      "auroc_vs_majority": 0.926537108963153,
+      "auroc_vs_expert1": 0.917074153139727,
+      "auroc_vs_expert2": 0.8757889678005021,
+      "auroc_unanimous_only": 0.9595562218890554,
+      "ba_unanimous_only": 0.8951724137931034
+    },
+    "ensembles/midnight_mlp_x3": {
+      "vs_majority": {
+        "balanced_accuracy": 0.8664658907715644,
+        "kappa": 0.5852808656141619,
+        "sensitivity": 0.8628318584070797,
+        "specificity": 0.8700999231360492
+      },
+      "vs_expert1": {
+        "balanced_accuracy": 0.8564264711805696,
+        "kappa": 0.5030391832221738,
+        "sensitivity": 0.8648648648648649,
+        "specificity": 0.8479880774962743
+      },
+      "vs_expert2": {
+        "balanced_accuracy": 0.803366796603834,
+        "kappa": 0.5673200427900404,
+        "sensitivity": 0.7231270358306189,
+        "specificity": 0.8836065573770492
+      },
+      "auroc_vs_majority": 0.9378320284600682,
+      "auroc_vs_expert1": 0.9280621903572723,
+      "auroc_vs_expert2": 0.8935867998077642,
+      "auroc_unanimous_only": 0.9697151424287856,
+      "ba_unanimous_only": 0.9074062968515741
+    }
+  },
+  "unanimous_fraction": 0.8480681074001309
+}

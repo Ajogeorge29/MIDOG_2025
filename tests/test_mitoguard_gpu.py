@@ -69,3 +69,27 @@ def test_lora_scopes_match_transformers_dinov2_names(swiglu: bool) -> None:
     for scope, per_block in (("mlp", mlp_per_block), ("all", mlp_per_block + 4)):
         model = transformers.Dinov2Model(cfg)
         assert len(add_lora(model, rank=2, alpha=4.0, scope=scope)) == 2 * per_block * 2
+
+
+def test_tta_covers_the_eight_dihedral_transforms() -> None:
+    torch = pytest.importorskip("torch")
+    from midog2025.mitoguard.gpu_tta import dihedral
+
+    x = torch.arange(2 * 3 * 4 * 4, dtype=torch.float32).reshape(2, 3, 4, 4)
+    views = [dihedral(x, k) for k in range(8)]
+    assert torch.equal(views[0], x)
+    assert len({tuple(v[0, 0].flatten().tolist()) for v in views}) == 8  # all distinct
+    for v in views:  # spatial permutations only: same values per channel, shape preserved
+        assert v.shape == x.shape
+        assert torch.equal(v.flatten(2).sort(-1).values, x.flatten(2).sort(-1).values)
+
+
+def test_fixed_predictor_returns_logits_in_request_order() -> None:
+    from midog2025.mitoguard.gpu_ensemble import Fixed
+
+    rows = np.array([10, 3, 7])
+    pred = Fixed(rows, np.array([1.0, 2.0, 3.0]), np.array([-1.0, -2.0, -3.0]))
+    lm, la = pred(None, np.array([7, 10]))
+    assert lm.tolist() == [3.0, 1.0] and la.tolist() == [-3.0, -1.0]
+    with pytest.raises(RuntimeError):
+        pred(None, np.array([3]), context_override=np.zeros(1))
