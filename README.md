@@ -9,7 +9,13 @@ specimen-disjoint splits, and a laptop-scale execution of the full methodology:
 heatmap proposal detector, frozen/LoRA ViT-S joint verifier–subtyper, ablations
 A0–A12, leave-one-tumour-out evaluation, calibration, and selective review. See
 [`MitoGuard_Execution_Report.md`](MitoGuard_Execution_Report.md) for results.
-The large-encoder (DINOv3-H+) and GPU configurations of the plan were not run.
+
+A GPU-scale execution (single RTX A5000) re-runs the primary ablations with a
+full-resolution 5-fold detector and a LoRA-adapted pathology ViT-L (3 seeds), adds a
+six-encoder scale comparison, and adds adapted leave-one-tumour-out evaluation. See
+[`MitoGuard_GPU_Report.md`](MitoGuard_GPU_Report.md), the reproducible sequence in
+[`scripts/run_gpu_pipeline.sh`](scripts/run_gpu_pipeline.sh), and the dated log in
+[`reports/GPU_RUN_LOG.md`](reports/GPU_RUN_LOG.md).
 
 ## Research tasks
 
