@@ -19,7 +19,7 @@
    - subtype AUROC: 0.67 → **0.90**
 
    Frozen encoders, including the 1.1-billion-parameter Midnight, stay at balanced accuracy 0.62–0.65 inside the same pipeline. Frozen pretraining scale buys mitosis-versus-mimic discrimination, not atypia.
-3. **Once adapted, the larger encoder helps atypia (provisional, one seed).** Adapted the same way, Midnight raises joint AMF F1 to **0.58**: +0.070 over Phikon-v2, paired 95% CI +0.033 to +0.115. Detection F1 is unchanged. A replication with two more seeds is running.
+3. **Once adapted, the larger encoder helps atypia further.** Adapted the same way (3 seeds), Midnight raises joint AMF F1 to **0.56**, which is +0.052 over Phikon-v2 (paired 95% CI +0.026 to +0.084). Subtype balanced accuracy rises to **0.85** (+0.030), and detection F1 is unchanged. Midnight also beats Phikon-v2 with the better adapter placement: +0.043 (CI +0.015 to +0.075).
 4. **No preregistered primary hypothesis is supported after Holm correction.**
    - Joint hierarchical learning equals the cascade: Δ joint AMF F1 +0.000, 95% CI ±0.022.
    - The residual context gate removes 9% of false positives versus local-only, against a 15% target (Holm p = 0.26).
@@ -30,12 +30,12 @@
 7. **Verification probabilities are calibrated without post-hoc scaling** (ECE 0.028). Subtype probabilities are not, and temperature scaling does not fix them (ECE 0.072 → 0.087).
 
 Under decision rule §14 the outcome is unchanged with the large adapted encoder: there is no "superior multitask learning" claim. The defensible thesis is a provenance-audited, specimen-disjoint benchmark with two findings:
-- encoder adaptation, not frozen scale, drives atypia recognition, and a larger encoder adds to it only once adapted (provisional);
+- encoder adaptation, not frozen scale, drives atypia recognition, and a larger encoder adds to it only once adapted;
 - a measurable, dropout-controllable context shortcut.
 
 **Disclosures.**
 - The adapters in the reported family sit on the MLP projections only, not on attention (§5). I re-ran the final configuration with adapters on attention as well (3 seeds). Subtype AUROC rose by 0.016 (95% CI 0.010–0.025), and no conclusion changed (§3.5).
-- The adapted-Midnight result (§3.5) rests on one seed, which was the planned scope. Seeds 1–2 were launched after seed 0 finished, because one seed cannot carry a scale claim. All seeds will be reported, whatever they show.
+- The adapted-Midnight run was planned as one seed. Seeds 1–2 were added after seed 0 finished, because one seed cannot carry a claim about scale; all three are reported. The gain shrank from +0.070 (seed 0 alone) to +0.052 (3 seeds), but held (§3.5).
 
 ## 2. What changed relative to the laptop run
 
@@ -47,7 +47,7 @@ Under decision rule §14 the outcome is unchanged with the large adapted encoder
 | Seeds | 3 (heads only) | 3 (adapters and heads) → 21 adapted models |
 | Encoder comparison (A10) | 2 ViT-S encoders | 6 encoders from 21 M to 1.1 B parameters (linear probes), plus the full frozen-feature suite on Midnight and Phikon-v2 |
 | LOTO | Frozen DINOv3 heads | One adapted encoder per held-out tumour and seed (21 models) |
-| Follow-ups of the final configuration | – | Phikon-v2 with adapters on attention + MLP (3 seeds); Midnight ViT-g/14 with the primary MLP adapters (1 seed; 2 more running) |
+| Follow-ups of the final configuration | – | Phikon-v2 with adapters on attention + MLP (3 seeds); Midnight ViT-g/14 with the primary MLP adapters (3 seeds) |
 
 **Unchanged, so numbers are directly comparable:**
 - split, matching radius (7.5 µm) and evaluator
@@ -143,16 +143,16 @@ The detector proposals, split, evaluator and threshold rules are identical acros
 
 All rows use the validation-selected final configuration (context gate, dropout 0.5).
 
-| Encoder | Adaptation | Seeds | Detection F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC |
-|---|---|---:|---|---|---|---|
-| DINOv3 ViT-S/16 (laptop) | frozen | 3 | 0.629 ± 0.003 | 0.229 ± 0.020 | 0.640 ± 0.014 | 0.673 ± 0.008 |
-| Midnight ViT-g/14, 1.1 B | frozen | 3 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.620 ± 0.009 | 0.674 ± 0.002 |
-| Phikon-v2 ViT-L/16, 0.3 B | frozen | 3 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.649 ± 0.007 | 0.728 ± 0.017 |
-| Phikon-v2 ViT-L/16, 0.3 B | **LoRA, MLP (primary family)** | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.823 ± 0.011 | 0.904 ± 0.005 |
-| Phikon-v2 ViT-L/16, 0.3 B | **LoRA, attention + MLP** | 3 | 0.829 ± 0.003 | 0.521 ± 0.014 | 0.834 ± 0.007 | 0.921 ± 0.001 |
-| Midnight ViT-g/14, 1.1 B | **LoRA, MLP** | 1 | 0.826 | **0.582** | **0.846** | **0.927** |
+| Encoder | Adaptation | Seeds | Detection F1 | Joint AMF F1 | Joint AMF AP | Oracle subtype BA | Oracle subtype AUROC |
+|---|---|---:|---|---|---|---|---|
+| DINOv3 ViT-S/16 (laptop) | frozen | 3 | 0.629 ± 0.003 | 0.229 ± 0.020 | 0.141 ± 0.005 | 0.640 ± 0.014 | 0.673 ± 0.008 |
+| Midnight ViT-g/14, 1.1 B | frozen | 3 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.227 ± 0.008 | 0.620 ± 0.009 | 0.674 ± 0.002 |
+| Phikon-v2 ViT-L/16, 0.3 B | frozen | 3 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.281 ± 0.009 | 0.649 ± 0.007 | 0.728 ± 0.017 |
+| Phikon-v2 ViT-L/16, 0.3 B | **LoRA, MLP (primary family)** | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.506 ± 0.009 | 0.823 ± 0.011 | 0.904 ± 0.005 |
+| Phikon-v2 ViT-L/16, 0.3 B | **LoRA, attention + MLP** | 3 | 0.829 ± 0.003 | 0.521 ± 0.014 | 0.533 ± 0.005 | 0.834 ± 0.007 | 0.921 ± 0.001 |
+| Midnight ViT-g/14, 1.1 B | **LoRA, MLP** | 3 | 0.827 ± 0.003 | **0.564 ± 0.021** | **0.584 ± 0.019** | **0.854 ± 0.009** | **0.928 ± 0.002** |
 
-Frozen rows are three head seeds on one fixed encoder; LoRA rows are seeds of the whole adapted model.
+Frozen rows are three head seeds on one fixed encoder; LoRA rows are seeds of the whole adapted model. Joint AMF AP is the threshold-free counterpart of joint AMF F1.
 
 Scaling a frozen encoder 50-fold changes subtype balanced accuracy by less than 0.03. Adapting a mid-sized encoder raises it by 0.17–0.19 and roughly doubles end-to-end atypical F1. Detection F1 is set mostly by the detector: it is about the same with or without adaptation.
 
@@ -160,8 +160,11 @@ Paired contrasts use the specimen-level bootstrap of §3.3 (seeds averaged withi
 
 | Contrast (final configuration) | Seeds | Δ joint AMF F1 | Δ detection F1 | Δ oracle subtype BA | Δ oracle subtype AUROC | FPs removed at matched recall |
 |---|---|---|---|---|---|---|
-| Phikon-v2: attention + MLP vs MLP-only | 3 vs 3 | +0.009 [−0.005, +0.027] | +0.001 [−0.003, +0.007] | +0.011 [+0.000, +0.024] | **+0.016 [+0.010, +0.025]** | +3 [−9, +14] |
-| MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 1 vs 3 | **+0.070 [+0.033, +0.115]** | −0.001 [−0.010, +0.008] | +0.023 [−0.002, +0.050] | **+0.022 [+0.009, +0.037]** | −18 [−35, −3] |
+| Phikon-v2: attention + MLP vs MLP-only | 3 vs 3 | +0.009 [−0.005, +0.027] | +0.001 [−0.003, +0.007] | **+0.011 [+0.0004, +0.024]** | **+0.016 [+0.010, +0.025]** | +3 [−9, +14] |
+| MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 3 vs 3 | **+0.052 [+0.026, +0.084]** | −0.001 [−0.008, +0.007] | **+0.030 [+0.009, +0.052]** | **+0.023 [+0.011, +0.038]** | −7 [−21, +6] |
+| Midnight ViT-g/14 (MLP LoRA) vs Phikon-v2 (attention + MLP LoRA) | 3 vs 3 | **+0.043 [+0.015, +0.075]** | −0.002 [−0.009, +0.005] | +0.019 [−0.001, +0.039] | +0.007 [−0.003, +0.017] | −10 [−26, +6] |
+
+Bold marks a 95% CI that excludes zero. A negative "FPs removed" means more false positives.
 
 **Adapter placement.** Adding adapters on the attention projections covers all 144 linear layers, with 8.5 M trainable parameters instead of 5.4 M. It improves atypia ranking slightly but consistently across specimens:
 - AUROC +0.016 (95% CI +0.010 to +0.025; no bootstrap resample ≤ 0)
@@ -171,14 +174,18 @@ End-to-end joint AMF F1 (+0.009) and detection F1 (+0.001) do not change signifi
 - every contrast in §3.3–§3.4 compares variants with identical adapters;
 - the placement effect is about a tenth of the adaptation effect.
 
-**Scale under adaptation (1 seed; seeds 1–2 running).** Midnight ViT-g/14 was trained in the final configuration with the same MLP LoRA (12.8 M trainable parameters with the head). Gradient checkpointing keeps batch 64 within 24 GB, at 2.4 h per model against about 0.4 h for Phikon-v2. Against the Phikon-v2 MLP family:
-- **Joint AMF F1** rises by 0.070 [+0.033, +0.115]. Atypical precision and recall both improve: 0.56 / 0.61 against 0.52 / 0.51.
-- **Subtype ranking** improves: AUROC +0.022 [+0.009, +0.037], balanced accuracy +0.023 [−0.002, +0.050].
-- **Detection F1** is unchanged. At matched recall, Midnight accepts 18 more false positives [3, 35]: 158 against 140.
+**Scale under adaptation (3 seeds).** Midnight ViT-g/14 was trained in the final configuration with the same MLP LoRA (12.8 M trainable parameters with the head). Gradient checkpointing keeps batch 64 within 24 GB, at 2.2–2.4 h per model against about 0.4 h for Phikon-v2. Against the Phikon-v2 MLP family:
+- **Joint AMF F1** rises by 0.052 [+0.026, +0.084]. Atypical precision and recall both improve: 0.58 / 0.55 against 0.52 / 0.51.
+- **Subtype classification** improves: balanced accuracy +0.030 [+0.009, +0.052], AUROC +0.023 [+0.011, +0.038].
+- **Detection** does not change: F1 −0.001 [−0.008, +0.007]. Midnight has 7 more false positives at matched recall [−6, +21], which is not significant.
 
-Frozen, the larger encoder did not help atypia at all. Adapted, it helps the atypia arm, but not mitosis verification. Three cautions apply:
-- **One seed.** The bootstrap CI covers specimen sampling, not training variation. The gap is ten times the Phikon-v2 seed SD for joint AMF F1 (0.007), but only the replication can confirm it.
-- **Validation showed a smaller gain.** The validation composite (verification AP + subtype AUROC) is above every Phikon-v2 MLP seed: 1.857 against 1.839–1.846. It does not separate Midnight from the attention + MLP runs (1.856–1.862), whereas test joint AMF F1 does (0.582 against 0.506–0.533).
+Frozen, the larger encoder did not help atypia at all. Adapted, it helps the atypia arm, but not mitosis verification. Three checks support the result:
+- **Seeds.** All three Midnight seeds (joint AMF F1 0.541–0.582) score above all six Phikon-v2 runs (0.503–0.533). Seed 0 was the best of the three, which is why the estimate fell from +0.070 to +0.052 when seeds 1–2 were added.
+- **Adapter placement.** Midnight with MLP adapters also beats Phikon-v2 with attention + MLP adapters on joint AMF F1: +0.043 [+0.015, +0.075]. The gain is therefore not an artefact of the MLP-only placement.
+- **Not threshold luck.** The threshold-free measures agree. Joint AMF AP is 0.584, against 0.506 (MLP) and 0.533 (attention + MLP). Oracle subtype PR-AUC is 0.752, against 0.676 and 0.702.
+
+Two caveats remain:
+- **Model selection could not see the gain.** The validation composite used for selection (verification AP + subtype AUROC) puts Midnight level with attention + MLP Phikon-v2: mean 1.861 against 1.860. On test, AUROC is also nearly level: 0.928 against 0.921, paired +0.007 [−0.003, +0.017]. The gain lies in the precision–recall regime, which AUROC barely reflects when atypical figures are only 15% of mitoses.
 - **Not a pure scale effect.** Midnight and Phikon-v2 also differ in pretraining data and patch size (14 versus 16 px). This compares two encoders; it is not a scaling law.
 
 ![Scale vs adaptation](reports/generated/mitoguard_gpu/figures/scale_vs_adaptation.png)
@@ -300,7 +307,7 @@ The exported predictions are in `final_test_predictions.csv` (one row per test p
     - joint AMF F1 +0.009 [−0.005, +0.027]
 
     This small gain leaves every between-variant contrast untouched.
-- **Midnight follow-up scope.** The adapted Midnight run was planned as one exploratory seed because each model takes 2.4 h. Seeds 1–2 were added after seed 0 finished, because a single seed cannot carry a claim about scale. The configuration is fixed, nothing is selected on test, and all seeds will be reported.
+- **Midnight follow-up scope.** The adapted Midnight run was planned as one exploratory seed, because each model takes over 2 h. Seeds 1–2 were added after seed 0 finished, because a single seed cannot carry a claim about scale. The configuration was fixed beforehand, nothing was selected on test, and all three seeds are reported. The contrast against attention + MLP Phikon-v2 was added after the replication, as a check on the placement confound. Like the other follow-up contrasts it is unadjusted.
 - **The detector uses all development ROIs.** Train, validation and calibration ROIs enter the 5-fold detector CV. Every development ROI's proposals and scores come from a model that never saw it, so stage-2 training and threshold selection see realistic out-of-sample scores. This removes the laptop run's caveat about in-sample detector scores. Test ROIs were never used for training or selection.
 - **Context branch.** The context branch uses the frozen encoder's 96 µm embedding. Only the local branch is adapted, as the methodology's "lightweight context branch" specifies.
 - **LOTO scope.** LOTO covers the adapted subtype pathway; the detector was not retrained per held-out tumour.
@@ -321,12 +328,16 @@ The exported predictions are in `final_test_predictions.csv` (one row per test p
 
 ## 6. Recommended next steps (in priority order)
 
-1. **Lock adaptation as the method's core.** The A10/LoRA axis is the only one with large, reproducible effects. Use adapters on attention + MLP in future runs (§3.5), and keep the cascade or the final model as the reference system. If the Midnight replication holds, adapt the larger encoder for the atypia arm: at 2.4 h per model it is affordable at this data size.
+1. **Lock adaptation as the method's core.** The A10/LoRA axis is the only one with large, reproducible effects. Use adapters on attention + MLP in future runs (§3.5), and keep the cascade or the final model as the reference system. The Midnight replication held, so adapt the larger encoder for the atypia arm, preferably with attention + MLP adapters. At about 2.3 h per model it is affordable at this data size.
 2. **Fix subtype calibration** with Platt scaling or prior correction before reporting review-workload numbers for p_A.
 3. **Target the failure domains:**
    - human neuroendocrine detection (F1 0.39; recall 0.31)
    - canine lymphoma atypia (held-out BA 0.64; joint AMF F1 0.40)
-4. **Add an adverse-region term to the validation objective,** so that selection can see the context shortcut. Make context dropout ≥ 0.5 the default.
+4. **Extend the validation objective** in two ways:
+   - add an adverse-region term, so that selection can see the context shortcut;
+   - add atypical PR-AUC or joint AMF AP, which separate encoders where AUROC saturates (§3.5).
+
+   Make context dropout ≥ 0.5 the default.
 5. **Validate externally:** AMi-Br (after removing its MIDOG 2021 overlap) and the official MIDOG 2025 Docker path, before any external comparison.
 6. **Paper framing (§14):** specimen-disjoint, provenance-audited benchmark. The headline findings are:
    - adaptation versus scale for atypia
@@ -357,13 +368,14 @@ The script runs, in order:
 | Encoder probes (6 encoders, 26,286 crops each) | under 1 h |
 | LoRA family (21 adapted models) | about 9 h, of which 8.1 h is training |
 | LOTO (21 adapted models) | 2.1 h |
-| Frozen-feature suites (Midnight, Phikon-v2) | about 1 h, CPU |
+| Frozen-feature suites (Midnight, Phikon-v2) | about 40 min, CPU, alongside LoRA training |
 | Follow-up: Phikon-v2 attention + MLP LoRA (3 models) | 1.4 h training |
-| Follow-up: Midnight ViT-g MLP LoRA (per model, gradient checkpointing, 9.5 GiB peak) | 2.4 h training + 4 min evaluation |
+| Follow-up: Midnight ViT-g MLP LoRA (3 models; gradient checkpointing, 9.5 GiB peak) | 7.0 h training (2.2–2.4 h per model), plus about 4 min evaluation each |
+| **Total** | **about 24 h of GPU time**, spread over 5 working days between 27 Nov and 9 Dec. The gaps were host reboots, one shutdown, and one overnight stop after the first Midnight launch failed (§5). |
 
 **Outputs:**
 - `reports/generated/mitoguard_gpu/` contains:
-  - per-run JSON results (`experiments/lora_phikon_v2/runs/`; follow-ups in `experiments/lora_phikon_v2_all/` and `experiments/lora_midnight/`, each with its paired contrast `contrast_vs_lora_phikon_v2.json`)
+  - per-run JSON results (`experiments/lora_phikon_v2/runs/`; follow-ups in `experiments/lora_phikon_v2_all/` and `experiments/lora_midnight/`, each with its paired contrasts `contrast_vs_*.json`)
   - aggregates and statistics (`ablation_results.json`), `final.json` and `loto.json`
   - `results_tables.md` and figures
   - `final_test_predictions.csv` and the viewer JSON

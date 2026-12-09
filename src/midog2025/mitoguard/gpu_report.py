@@ -282,22 +282,27 @@ def scaling_section(lines: list[str]) -> None:
               "Same detector proposals (except the laptop row, which uses the laptop detector), split, evaluator "
               "and threshold rules; only the encoder and whether (and where) it is adapted change. Follow-up runs "
               f"train only the final configuration (`{final}`).", "",
-              "| Encoder | Variant | Seeds | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |",
-              "|---|---|---:|---|---|---|---|---:|"]
+              "Joint AMF AP and oracle subtype PR-AUC are threshold-free.", "",
+              "| Encoder | Variant | Seeds | Det F1 | Joint AMF F1 | Joint AMF AP | Oracle subtype BA | Oracle subtype AUROC | "
+              "Oracle subtype PR-AUC | Verification AUROC (oracle) |",
+              "|---|---|---:|---|---|---|---|---|---|---:|"]
     for label, variant, v in rows:
         lines.append(f"| {label} | {VARIANT_LABEL.get(variant, variant)} | {n_seeds(v)} | {ms(v['test']['det_f1'])} | "
-                     f"{ms(v['test']['amf_f1'])} | {ms(v['oracle_subtype_test']['balanced_accuracy'])} | "
-                     f"{ms(v['oracle_subtype_test']['auroc'])} | {mean(v['oracle_verification_test']['auroc']):.3f} |")
+                     f"{ms(v['test']['amf_f1'])} | {ms(v.get('test_joint_amf_ap'))} | "
+                     f"{ms(v['oracle_subtype_test']['balanced_accuracy'])} | {ms(v['oracle_subtype_test']['auroc'])} | "
+                     f"{ms(v['oracle_subtype_test'].get('pr_auc'))} | {mean(v['oracle_verification_test']['auroc']):.3f} |")
     lines.append("")
     contrasts = [("Phikon-v2: LoRA on attention + MLP vs MLP only",
                   exp / f"lora_{LORA_BACKBONE}_all" / f"contrast_vs_lora_{LORA_BACKBONE}.json"),
                  ("MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16",
-                  exp / "lora_midnight" / f"contrast_vs_lora_{LORA_BACKBONE}.json")]
+                  exp / "lora_midnight" / f"contrast_vs_lora_{LORA_BACKBONE}.json"),
+                 ("Midnight ViT-g/14 (MLP LoRA) vs Phikon-v2 ViT-L/16 (attention + MLP LoRA)",
+                  exp / "lora_midnight" / f"contrast_vs_lora_{LORA_BACKBONE}_all.json")]
     found = [(label, load(path)) for label, path in contrasts if load(path)]
     if found:
         def cell(d: dict, digits: int = 3) -> str:
             p = d["p_one_sided"]
-            p_txt = "< 0.0005" if p == 0 else f"{p:.3f}"
+            p_txt = "< 0.0005" if p == 0 else (f"{p:.4f}".rstrip("0") if p < 0.01 else f"{p:.3f}")
             return (f"{d['estimate']:+.{digits}f} [{d['ci95'][0]:+.{digits}f}, {d['ci95'][1]:+.{digits}f}], "
                     f"p {p_txt}")
 

@@ -89,18 +89,20 @@ Final model (validation rule): `ctx_gate_drop50` (context dropout 0.5); validati
 
 Same detector proposals (except the laptop row, which uses the laptop detector), split, evaluator and threshold rules; only the encoder and whether (and where) it is adapted change. Follow-up runs train only the final configuration (`ctx_gate_drop50`).
 
-| Encoder | Variant | Seeds | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |
-|---|---|---:|---|---|---|---|---:|
-| Laptop: DINOv3 ViT-S/16, frozen | A1 cascade | 3 | 0.628 ± 0.008 | 0.228 ± 0.017 | 0.627 ± 0.011 | 0.680 ± 0.005 | 0.832 |
-| Laptop: DINOv3 ViT-S/16, frozen | A6 gate + drop 0.5 | 3 | 0.629 ± 0.003 | 0.229 ± 0.020 | 0.640 ± 0.014 | 0.673 ± 0.008 | 0.835 |
-| Midnight ViT-g/14 (pathology), frozen | A1 cascade | 3 | 0.836 ± 0.004 | 0.300 ± 0.012 | 0.623 ± 0.021 | 0.678 ± 0.010 | 0.954 |
-| Midnight ViT-g/14 (pathology), frozen | A6 gate + drop 0.5 | 3 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.620 ± 0.009 | 0.674 ± 0.002 | 0.948 |
-| Phikon-v2 ViT-L/16 (pathology), frozen | A1 cascade | 3 | 0.830 ± 0.002 | 0.301 ± 0.038 | 0.656 ± 0.020 | 0.725 ± 0.014 | 0.950 |
-| Phikon-v2 ViT-L/16 (pathology), frozen | A6 gate + drop 0.5 | 3 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.649 ± 0.007 | 0.728 ± 0.017 | 0.946 |
-| Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A1 cascade | 3 | 0.840 ± 0.003 | 0.505 ± 0.006 | 0.824 ± 0.013 | 0.903 ± 0.003 | 0.953 |
-| Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A6 gate + drop 0.5 | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.823 ± 0.011 | 0.904 ± 0.005 | 0.949 |
-| Phikon-v2 ViT-L/16, LoRA on attention + MLP | A6 gate + drop 0.5 | 3 | 0.829 ± 0.003 | 0.521 ± 0.014 | 0.834 ± 0.007 | 0.921 ± 0.001 | 0.951 |
-| Midnight ViT-g/14, LoRA on MLP | A6 gate + drop 0.5 | 1 | 0.826 | 0.582 | 0.846 | 0.927 | 0.951 |
+Joint AMF AP and oracle subtype PR-AUC are threshold-free.
+
+| Encoder | Variant | Seeds | Det F1 | Joint AMF F1 | Joint AMF AP | Oracle subtype BA | Oracle subtype AUROC | Oracle subtype PR-AUC | Verification AUROC (oracle) |
+|---|---|---:|---|---|---|---|---|---|---:|
+| Laptop: DINOv3 ViT-S/16, frozen | A1 cascade | 3 | 0.628 ± 0.008 | 0.228 ± 0.017 | 0.141 ± 0.003 | 0.627 ± 0.011 | 0.680 ± 0.005 | 0.280 ± 0.001 | 0.832 |
+| Laptop: DINOv3 ViT-S/16, frozen | A6 gate + drop 0.5 | 3 | 0.629 ± 0.003 | 0.229 ± 0.020 | 0.141 ± 0.005 | 0.640 ± 0.014 | 0.673 ± 0.008 | 0.272 ± 0.006 | 0.835 |
+| Midnight ViT-g/14 (pathology), frozen | A1 cascade | 3 | 0.836 ± 0.004 | 0.300 ± 0.012 | 0.225 ± 0.005 | 0.623 ± 0.021 | 0.678 ± 0.010 | 0.269 ± 0.008 | 0.954 |
+| Midnight ViT-g/14 (pathology), frozen | A6 gate + drop 0.5 | 3 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.227 ± 0.008 | 0.620 ± 0.009 | 0.674 ± 0.002 | 0.275 ± 0.015 | 0.948 |
+| Phikon-v2 ViT-L/16 (pathology), frozen | A1 cascade | 3 | 0.830 ± 0.002 | 0.301 ± 0.038 | 0.274 ± 0.012 | 0.656 ± 0.020 | 0.725 ± 0.014 | 0.373 ± 0.030 | 0.950 |
+| Phikon-v2 ViT-L/16 (pathology), frozen | A6 gate + drop 0.5 | 3 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.281 ± 0.009 | 0.649 ± 0.007 | 0.728 ± 0.017 | 0.381 ± 0.013 | 0.946 |
+| Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A1 cascade | 3 | 0.840 ± 0.003 | 0.505 ± 0.006 | 0.479 ± 0.024 | 0.824 ± 0.013 | 0.903 ± 0.003 | 0.652 ± 0.011 | 0.953 |
+| Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A6 gate + drop 0.5 | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.506 ± 0.009 | 0.823 ± 0.011 | 0.904 ± 0.005 | 0.676 ± 0.006 | 0.949 |
+| Phikon-v2 ViT-L/16, LoRA on attention + MLP | A6 gate + drop 0.5 | 3 | 0.829 ± 0.003 | 0.521 ± 0.014 | 0.533 ± 0.005 | 0.834 ± 0.007 | 0.921 ± 0.001 | 0.702 ± 0.009 | 0.951 |
+| Midnight ViT-g/14, LoRA on MLP | A6 gate + drop 0.5 | 3 | 0.827 ± 0.003 | 0.564 ± 0.021 | 0.584 ± 0.019 | 0.854 ± 0.009 | 0.928 ± 0.002 | 0.752 ± 0.003 | 0.950 |
 
 ### Paired contrasts of the final configuration (`ctx_gate_drop50`)
 
@@ -109,7 +111,8 @@ Specimen-level paired bootstrap over the 76 test ROIs (2,000 resamples; seeds av
 | Contrast | Seeds | Δ Joint AMF F1 | Δ Det F1 | Δ Oracle subtype BA | Δ Oracle subtype AUROC | FPs removed @ matched recall |
 |---|---|---|---|---|---|---|
 | Phikon-v2: LoRA on attention + MLP vs MLP only | 3 vs 3 | +0.009 [-0.005, +0.027], p 0.119 | +0.001 [-0.003, +0.007], p 0.290 | +0.011 [+0.000, +0.024], p 0.021 | +0.016 [+0.010, +0.025], p < 0.0005 | +3.3 [-8.7, +14.3], p 0.320 |
-| MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 1 vs 3 | +0.070 [+0.033, +0.115], p < 0.0005 | -0.001 [-0.010, +0.008], p 0.607 | +0.023 [-0.002, +0.050], p 0.039 | +0.022 [+0.009, +0.037], p < 0.0005 | -18.3 [-35.0, -2.7], p 0.989 |
+| MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 3 vs 3 | +0.052 [+0.026, +0.084], p 0.0005 | -0.001 [-0.008, +0.007], p 0.573 | +0.030 [+0.009, +0.052], p 0.005 | +0.023 [+0.011, +0.038], p < 0.0005 | -7.0 [-21.3, +6.3], p 0.841 |
+| Midnight ViT-g/14 (MLP LoRA) vs Phikon-v2 ViT-L/16 (attention + MLP LoRA) | 3 vs 3 | +0.043 [+0.015, +0.075], p 0.003 | -0.002 [-0.009, +0.005], p 0.732 | +0.019 [-0.001, +0.039], p 0.026 | +0.007 [-0.003, +0.017], p 0.100 | -10.3 [-26.3, +5.7], p 0.897 |
 
 ## Leave-one-tumour-out subtype generalisation (oracle crops)
 
