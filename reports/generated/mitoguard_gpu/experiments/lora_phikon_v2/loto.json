@@ -1,0 +1,212 @@
+{
+  "canine cutaneous mast cell tumor__seed0": {
+    "balanced_accuracy": 0.7257928475033739,
+    "sensitivity": 0.8974358974358975,
+    "specificity": 0.5541497975708503,
+    "auroc": 0.8528654394039009,
+    "pr_auc": 0.5589404307215147,
+    "n": 2327,
+    "n_atypical": 351,
+    "epochs_best_val": 0.8524630016127502
+  },
+  "canine lung cancer__seed0": {
+    "balanced_accuracy": 0.7967663209273947,
+    "sensitivity": 0.6727272727272727,
+    "specificity": 0.9208053691275168,
+    "auroc": 0.8816961561928004,
+    "pr_auc": 0.6068908387979148,
+    "n": 855,
+    "n_atypical": 110,
+    "epochs_best_val": 0.8861714432592211
+  },
+  "canine lymphosarcoma__seed0": {
+    "balanced_accuracy": 0.646022915269975,
+    "sensitivity": 0.3911671924290221,
+    "specificity": 0.900878638110928,
+    "auroc": 0.7606776531077146,
+    "pr_auc": 0.22887573642701695,
+    "n": 3959,
+    "n_atypical": 317,
+    "epochs_best_val": 0.8730011687518261
+  },
+  "canine soft tissue sarcoma__seed0": {
+    "balanced_accuracy": 0.786732164984953,
+    "sensitivity": 0.8095238095238095,
+    "specificity": 0.7639405204460966,
+    "auroc": 0.864002478314746,
+    "pr_auc": 0.6121565182657497,
+    "n": 1286,
+    "n_atypical": 210,
+    "epochs_best_val": 0.8808468876272313
+  },
+  "human breast cancer__seed0": {
+    "balanced_accuracy": 0.7648242329927754,
+    "sensitivity": 0.8242574257425742,
+    "specificity": 0.7053910402429765,
+    "auroc": 0.8471793079080117,
+    "pr_auc": 0.6414688222989887,
+    "n": 1721,
+    "n_atypical": 404,
+    "epochs_best_val": 0.8865764427573306
+  },
+  "human melanoma__seed0": {
+    "balanced_accuracy": 0.789680490661562,
+    "sensitivity": 0.8523985239852399,
+    "specificity": 0.726962457337884,
+    "auroc": 0.8839338564034105,
+    "pr_auc": 0.7024576303722543,
+    "n": 1150,
+    "n_atypical": 271,
+    "epochs_best_val": 0.8872462374927644
+  },
+  "human neuroendocrine tumor__seed0": {
+    "balanced_accuracy": 0.835081758335103,
+    "sensitivity": 0.8470588235294118,
+    "specificity": 0.8231046931407943,
+    "auroc": 0.8962200042471863,
+    "pr_auc": 0.6304737598246458,
+    "n": 639,
+    "n_atypical": 85,
+    "epochs_best_val": 0.8862249894785698
+  },
+  "canine cutaneous mast cell tumor__seed1": {
+    "balanced_accuracy": 0.7731856350277403,
+    "sensitivity": 0.8490028490028491,
+    "specificity": 0.6973684210526315,
+    "auroc": 0.8537708917263573,
+    "pr_auc": 0.5672270130477814,
+    "n": 2327,
+    "n_atypical": 351,
+    "epochs_best_val": 0.851416492742624
+  },
+  "canine cutaneous mast cell tumor__seed2": {
+    "balanced_accuracy": 0.736101739391213,
+    "sensitivity": 0.8917378917378918,
+    "specificity": 0.5804655870445344,
+    "auroc": 0.8519311510202198,
+    "pr_auc": 0.556732220866739,
+    "n": 2327,
+    "n_atypical": 351,
+    "epochs_best_val": 0.8505686130348166
+  },
+  "canine lung cancer__seed1": {
+    "balanced_accuracy": 0.7755338621110432,
+    "sensitivity": 0.6181818181818182,
+    "specificity": 0.9328859060402684,
+    "auroc": 0.8858694325808419,
+    "pr_auc": 0.6314371325724742,
+    "n": 855,
+    "n_atypical": 110,
+    "epochs_best_val": 0.8912500535492439
+  },
+  "canine lung cancer__seed2": {
+    "balanced_accuracy": 0.770103721781574,
+    "sensitivity": 0.5818181818181818,
+    "specificity": 0.9583892617449664,
+    "auroc": 0.8872605247101892,
+    "pr_auc": 0.6211317657182596,
+    "n": 855,
+    "n_atypical": 110,
+    "epochs_best_val": 0.8885190421111253
+  },
+  "canine lymphosarcoma__seed1": {
+    "balanced_accuracy": 0.6481341932622731,
+    "sensitivity": 0.42586750788643535,
+    "specificity": 0.8704008786381109,
+    "auroc": 0.7641605039003425,
+    "pr_auc": 0.23708215072848504,
+    "n": 3959,
+    "n_atypical": 317,
+    "epochs_best_val": 0.8805582118097061
+  },
+  "canine lymphosarcoma__seed2": {
+    "balanced_accuracy": 0.6125031831575883,
+    "sensitivity": 0.29337539432176657,
+    "specificity": 0.9316309719934102,
+    "auroc": 0.7647598903088226,
+    "pr_auc": 0.2330920149618998,
+    "n": 3959,
+    "n_atypical": 317,
+    "epochs_best_val": 0.8756740244906633
+  },
+  "canine soft tissue sarcoma__seed1": {
+    "balanced_accuracy": 0.7777305717826164,
+    "sensitivity": 0.7952380952380952,
+    "specificity": 0.7602230483271375,
+    "auroc": 0.8677199504337052,
+    "pr_auc": 0.641212347537494,
+    "n": 1286,
+    "n_atypical": 210,
+    "epochs_best_val": 0.8800444990026086
+  },
+  "canine soft tissue sarcoma__seed2": {
+    "balanced_accuracy": 0.7834306956983537,
+    "sensitivity": 0.7285714285714285,
+    "specificity": 0.8382899628252788,
+    "auroc": 0.8727385377942999,
+    "pr_auc": 0.6387858364265887,
+    "n": 1286,
+    "n_atypical": 210,
+    "epochs_best_val": 0.8845807119840419
+  },
+  "human breast cancer__seed1": {
+    "balanced_accuracy": 0.7666773795830608,
+    "sensitivity": 0.7945544554455446,
+    "specificity": 0.738800303720577,
+    "auroc": 0.8505905260229895,
+    "pr_auc": 0.6568481146712389,
+    "n": 1721,
+    "n_atypical": 404,
+    "epochs_best_val": 0.8852863508829838
+  },
+  "human breast cancer__seed2": {
+    "balanced_accuracy": 0.7571325469676808,
+    "sensitivity": 0.8217821782178217,
+    "specificity": 0.6924829157175398,
+    "auroc": 0.8448337430553987,
+    "pr_auc": 0.6407426195100172,
+    "n": 1721,
+    "n_atypical": 404,
+    "epochs_best_val": 0.8836221598723661
+  },
+  "human melanoma__seed1": {
+    "balanced_accuracy": 0.7956605333971428,
+    "sensitivity": 0.8450184501845018,
+    "specificity": 0.7463026166097838,
+    "auroc": 0.8926153084056438,
+    "pr_auc": 0.729891204738105,
+    "n": 1150,
+    "n_atypical": 271,
+    "epochs_best_val": 0.8913291780368809
+  },
+  "human melanoma__seed2": {
+    "balanced_accuracy": 0.7935384473298658,
+    "sensitivity": 0.8339483394833949,
+    "specificity": 0.7531285551763367,
+    "auroc": 0.8788081054871981,
+    "pr_auc": 0.6986500030253785,
+    "n": 1150,
+    "n_atypical": 271,
+    "epochs_best_val": 0.8803853468948979
+  },
+  "human neuroendocrine tumor__seed1": {
+    "balanced_accuracy": 0.8145997026969632,
+    "sensitivity": 0.7176470588235294,
+    "specificity": 0.9115523465703971,
+    "auroc": 0.9068804417073689,
+    "pr_auc": 0.6587730813597877,
+    "n": 639,
+    "n_atypical": 85,
+    "epochs_best_val": 0.8892634212151367
+  },
+  "human neuroendocrine tumor__seed2": {
+    "balanced_accuracy": 0.8083457209598641,
+    "sensitivity": 0.7647058823529411,
+    "specificity": 0.851985559566787,
+    "auroc": 0.8864939477596093,
+    "pr_auc": 0.6351172734075166,
+    "n": 639,
+    "n_atypical": 85,
+    "epochs_best_val": 0.8801264931581205
+  }
+}

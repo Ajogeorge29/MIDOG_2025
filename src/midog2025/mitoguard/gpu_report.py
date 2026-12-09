@@ -70,6 +70,10 @@ def mean(d):
     return d["mean"] if isinstance(d, dict) else d
 
 
+def n_seeds(v: dict) -> int:
+    return int(v.get("seeds") or len(v.get("per_seed_test") or [None]))
+
+
 def _bars(ax, labels, series: list[tuple[str, list, str]], fmt="{:.2f}", label_last=True):
     n = len(series)
     width = 0.8 / n
@@ -256,42 +260,44 @@ def lora_section(lines: list[str]) -> dict | None:
 
 # --------------------------------------------------------------------------- scale vs adaptation
 def scaling_section(lines: list[str]) -> None:
-    """Same pipeline and test set; only the encoder and whether it is adapted change."""
+    """Same pipeline and test set; only the encoder, and whether/where it is adapted, change."""
 
+    exp = OUT_ROOT / "experiments"
     systems = [("Laptop: DINOv3 ViT-S/16, frozen", LAPTOP / "experiments" / "ablation_results.json"),
                ("Midnight ViT-g/14 (pathology), frozen", OUT_ROOT / "frozen_midnight" / "experiments" / "ablation_results.json"),
                ("Phikon-v2 ViT-L/16 (pathology), frozen", OUT_ROOT / "frozen_phikon_v2" / "experiments" / "ablation_results.json"),
-               ("Phikon-v2 ViT-L/16, LoRA end to end", LORA / "ablation_results.json"),
-               ("Midnight ViT-g/14, LoRA (exploratory, 1 seed)", OUT_ROOT / "experiments" / "lora_midnight" / "ablation_results.json")]
+               ("Phikon-v2 ViT-L/16, LoRA on MLP (primary)", LORA / "ablation_results.json"),
+               ("Phikon-v2 ViT-L/16, LoRA on attention + MLP", exp / f"lora_{LORA_BACKBONE}_all" / "ablation_results.json"),
+               ("Midnight ViT-g/14, LoRA on MLP", exp / "lora_midnight" / "ablation_results.json")]
+    final = "ctx_gate_drop50"  # validation-selected final configuration of the primary LoRA family
     rows = []
     for label, path in systems:
         r = load(path)
-        if not r:
-            continue
-        for variant in ("cascade_local", (r.get("_final_model") or {}).get("name")):
-            if variant and variant in r:
+        for variant in ("cascade_local", final):
+            if r and variant in r:
                 rows.append((label, variant, r[variant]))
     if not rows:
         return
     lines += ["## Encoder scale versus encoder adaptation", "",
-              "Same detector proposals (except the laptop row), split, evaluator and threshold rules. "
-              "`final` is the validation-selected context-gated model of each run.", "",
-              "| Encoder | Variant | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |",
-              "|---|---|---|---|---|---|---:|"]
+              "Same detector proposals (except the laptop row, which uses the laptop detector), split, evaluator "
+              "and threshold rules; only the encoder and whether (and where) it is adapted change. Follow-up runs "
+              f"train only the final configuration (`{final}`).", "",
+              "| Encoder | Variant | Seeds | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |",
+              "|---|---|---:|---|---|---|---|---:|"]
     for label, variant, v in rows:
-        lines.append(f"| {label} | {VARIANT_LABEL.get(variant, variant)} | {ms(v['test']['det_f1'])} | {ms(v['test']['amf_f1'])} | "
-                     f"{ms(v['oracle_subtype_test']['balanced_accuracy'])} | {ms(v['oracle_subtype_test']['auroc'])} | "
-                     f"{mean(v['oracle_verification_test']['auroc']):.3f} |")
+        lines.append(f"| {label} | {VARIANT_LABEL.get(variant, variant)} | {n_seeds(v)} | {ms(v['test']['det_f1'])} | "
+                     f"{ms(v['test']['amf_f1'])} | {ms(v['oracle_subtype_test']['balanced_accuracy'])} | "
+                     f"{ms(v['oracle_subtype_test']['auroc'])} | {mean(v['oracle_verification_test']['auroc']):.3f} |")
     lines.append("")
-    casc = [(label, v) for label, variant, v in rows if variant == "cascade_local"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
-    names = [label.replace("Laptop: ", "").replace(" (pathology)", "").replace(" end to end", "")
-             .replace(" (exploratory, 1 seed)", " (1 seed)").replace(", ", " ") for label, _ in casc]
+    sel = [(label, v) for label, variant, v in rows if variant == final]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 0.55 * len(sel) + 1.6))
+    names = [label.replace("Laptop: ", "").replace(" (pathology)", "").replace(" (primary)", "")
+             .replace(", ", " ") + ("" if n_seeds(v) > 1 else " (1 seed)") for label, v in sel]
     for ax, (key, getter, title) in zip(axes, (
             ("amf", lambda v: mean(v["test"]["amf_f1"]), "Joint atypical-mitosis F1 (test)"),
             ("ba", lambda v: mean(v["oracle_subtype_test"]["balanced_accuracy"]), "Oracle subtype balanced accuracy (test)")), strict=True):
-        vals = [getter(v) for _, v in casc]
-        colors = [ORANGE if "LoRA" in label else BLUE for label, _ in casc]
+        vals = [getter(v) for _, v in sel]
+        colors = [ORANGE if "LoRA" in label else BLUE for label, _ in sel]
         y = np.arange(len(vals))
         ax.barh(y, vals, color=colors, height=0.6)
         for yy, val in zip(y, vals, strict=True):
@@ -304,7 +310,7 @@ def scaling_section(lines: list[str]) -> None:
 
     axes[1].legend(handles=[Patch(color=BLUE, label="Frozen encoder"), Patch(color=ORANGE, label="LoRA-adapted encoder")],
                    loc="upper left", bbox_to_anchor=(1.0, 1.0))
-    fig.suptitle("A1 cascade on identical proposals: what changes when the encoder is scaled vs adapted",
+    fig.suptitle("Final model (context gate, dropout 0.5): what changes when the encoder is scaled vs adapted",
                  fontsize=10, x=0.02, ha="left")
     fig.savefig(FIG / "scale_vs_adaptation.png")
     plt.close(fig)
@@ -341,10 +347,10 @@ def loto_section(lines: list[str], lora: dict | None) -> None:
     series = []
     if lap:
         series.append(("Laptop: frozen ViT-S", [mean(lap_folds[t]["balanced_accuracy"]) if t in lap_folds else None for t in tumors], BLUE))
-    series.append(("GPU: LoRA large encoder", ba, ORANGE))
+    series.append(("GPU: LoRA-adapted Phikon-v2", ba, ORANGE))
     _bars(ax, [TUMOR_SHORT.get(t, t) for t in tumors], series)
-    ax.axhline(0.5, color=INK2, lw=1, ls=":")
-    ax.set_ylim(0.4, 1.0)
+    ax.axhline(0.5, color=INK2, lw=1, ls=":", label="Chance (0.5)")
+    ax.set_ylim(0, 1.0)
     ax.set_ylabel("Balanced accuracy on held-out tumour")
     ax.set_title("Leave-one-tumour-out atypical-vs-normal classification")
     ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))
@@ -419,8 +425,7 @@ def gallery(n: int = 6) -> None:
                 ax.set_title(f"pM {o['verification_probability']:.2f} pA {o['atypical_probability'] / max(o['verification_probability'], 1e-6):.2f}",
                              fontsize=7, color=INK2, loc="center")
         axes[r, 0].text(-12, 80, title, fontsize=8, ha="right", va="center", color=INK)
-    fig.suptitle("Final model on test ROIs (48 µm fields of view)", fontsize=10, x=0.02, ha="left")
-    fig.savefig(FIG / "prediction_gallery.png")
+    fig.savefig(FIG / "prediction_gallery.png", bbox_inches="tight")
     plt.close(fig)
 
 

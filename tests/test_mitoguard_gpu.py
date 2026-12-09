@@ -46,9 +46,26 @@ def test_lora_injection_preserves_function_at_init() -> None:
     x = torch.randn(2, 3, 224, 224)
     with torch.no_grad():
         before = model(x)
-    params = add_lora(model, rank=4, alpha=8.0)
+    params = add_lora(model, rank=4, alpha=8.0, scope="all")
     with torch.no_grad():
         after = model(x)
     assert torch.allclose(before, after, atol=1e-5)  # B = 0 at initialisation
     trainable = [p for p in model.parameters() if p.requires_grad]
     assert len(trainable) == len(params) == 4 * 2 * len(model.blocks)  # qkv, proj, fc1, fc2
+    mlp_only = timm.create_model("vit_tiny_patch16_224", pretrained=False, num_classes=0)
+    assert len(add_lora(mlp_only, rank=4, alpha=8.0, scope="mlp")) == 2 * 2 * len(mlp_only.blocks)
+
+
+@pytest.mark.parametrize("swiglu", [False, True])
+def test_lora_scopes_match_transformers_dinov2_names(swiglu: bool) -> None:
+    pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
+    from midog2025.mitoguard.gpu_lora import add_lora
+
+    cfg = transformers.Dinov2Config(hidden_size=32, num_hidden_layers=2, num_attention_heads=2,
+                                    intermediate_size=64, image_size=28, patch_size=14,
+                                    use_swiglu_ffn=swiglu)
+    mlp_per_block = 3 if swiglu else 2
+    for scope, per_block in (("mlp", mlp_per_block), ("all", mlp_per_block + 4)):
+        model = transformers.Dinov2Model(cfg)
+        assert len(add_lora(model, rank=2, alpha=4.0, scope=scope)) == 2 * per_block * 2

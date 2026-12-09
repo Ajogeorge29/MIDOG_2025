@@ -42,40 +42,40 @@ Mean ± SD over seeds on the 76 test ROIs. Thresholds from validation; FP @ matc
 
 | Variant | Seeds | Det F1 | Joint AMF F1 | AMF P | AMF R | Oracle subtype BA | Oracle AUROC | Verification AUROC (oracle) | FP @ matched recall | Laptop AMF F1 |
 |---|---:|---|---|---:|---:|---|---|---:|---:|---:|
-| A1 cascade | 2 | 0.842 ± 0.001 | 0.509 ± 0.000 | 0.499 | 0.520 | 0.829 ± 0.013 | 0.904 ± 0.003 | 0.954 | 126 | 0.228 ± 0.017 |
-| A2 joint hierarchy | 2 | 0.832 ± 0.003 | 0.504 ± 0.017 | 0.546 | 0.469 | 0.813 ± 0.030 | 0.902 ± 0.007 | 0.952 | 162 | 0.219 ± 0.024 |
-| A3 flat 3-class | 2 | 0.836 ± 0.004 | 0.513 ± 0.008 | 0.488 | 0.540 | 0.803 ± 0.009 | 0.888 ± 0.012 | 0.952 | 158 | 0.210 ± 0.030 |
-| A5 residual gate | 2 | 0.823 ± 0.000 | 0.519 ± 0.025 | 0.507 | 0.533 | 0.827 ± 0.004 | 0.902 ± 0.002 | 0.947 | 146 | 0.239 ± 0.015 |
-| A6 gate + drop 0.25 | 2 | 0.823 ± 0.001 | 0.506 ± 0.019 | 0.520 | 0.493 | 0.823 ± 0.006 | 0.901 ± 0.003 | 0.948 | 140 | 0.221 ± 0.007 |
-| A6 gate + drop 0.5 | 2 | 0.829 ± 0.001 | 0.510 ± 0.009 | 0.523 | 0.498 | 0.819 ± 0.010 | 0.903 ± 0.007 | 0.949 | 144 | 0.229 ± 0.020 |
-| A12 joint, wide head | 2 | 0.832 ± 0.005 | 0.504 ± 0.001 | 0.529 | 0.482 | 0.818 ± 0.021 | 0.898 ± 0.005 | 0.952 | 164 | 0.228 ± 0.014 |
+| A1 cascade | 3 | 0.840 ± 0.003 | 0.505 ± 0.006 | 0.516 | 0.499 | 0.824 ± 0.013 | 0.903 ± 0.003 | 0.953 | 129 | 0.228 ± 0.017 |
+| A2 joint hierarchy | 3 | 0.832 ± 0.002 | 0.506 ± 0.013 | 0.530 | 0.487 | 0.816 ± 0.021 | 0.902 ± 0.005 | 0.953 | 163 | 0.219 ± 0.024 |
+| A3 flat 3-class | 3 | 0.833 ± 0.006 | 0.509 ± 0.009 | 0.482 | 0.538 | 0.805 ± 0.007 | 0.888 ± 0.009 | 0.952 | 158 | 0.210 ± 0.030 |
+| A5 residual gate | 3 | 0.822 ± 0.003 | 0.509 ± 0.024 | 0.491 | 0.531 | 0.827 ± 0.003 | 0.904 ± 0.003 | 0.948 | 148 | 0.239 ± 0.015 |
+| A6 gate + drop 0.25 | 3 | 0.823 ± 0.001 | 0.507 ± 0.014 | 0.513 | 0.503 | 0.824 ± 0.005 | 0.902 ± 0.003 | 0.949 | 141 | 0.221 ± 0.007 |
+| A6 gate + drop 0.5 | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.519 | 0.506 | 0.823 ± 0.011 | 0.904 ± 0.005 | 0.949 | 140 | 0.229 ± 0.020 |
+| A12 joint, wide head | 3 | 0.830 ± 0.006 | 0.505 ± 0.001 | 0.523 | 0.488 | 0.820 ± 0.015 | 0.900 ± 0.005 | 0.952 | 164 | 0.228 ± 0.014 |
 
 ### Primary hypotheses (specimen-level paired bootstrap, 2,000 resamples, Holm)
 
 | Contrast | Estimate | 95% CI | one-sided p | Holm p |
 |---|---:|---|---:|---:|
-| A2_joint_vs_cascade | -0.0050 | [-0.0328, +0.0208] | 0.675 | 1.000 |
-| A3_hier_vs_flat | -0.0090 | [-0.0465, +0.0259] | 0.713 | 1.000 |
-| A5_gate_vs_local | +16.5000 | [-3.5000, +36.5000] | 0.059 | 0.238 |
-| A6_dropout_vs_gate | +0.0061 | [-0.0013, +0.0133] | 0.046 | 0.232 |
-| A12_matched_capacity | -0.0046 | [-0.0345, +0.0190] | 0.661 | 1.000 |
-| final_vs_cascade_amfF1 (secondary) | +0.0011 | [-0.0212, +0.0258] | 0.469 | – |
-| final_vs_cascade_detF1 (secondary) | -0.0123 | [-0.0222, -0.0036] | 0.996 | – |
-| drop50_vs_gate_FP_at_matched_recall (secondary) | +1.5000 | [-12.0000, +16.0000] | 0.417 | – |
+| A2_joint_vs_cascade | +0.0003 | [-0.0227, +0.0221] | 0.511 | 1.000 |
+| A3_hier_vs_flat | -0.0031 | [-0.0352, +0.0258] | 0.605 | 1.000 |
+| A5_gate_vs_local | +15.0000 | [-3.3333, +34.3333] | 0.065 | 0.258 |
+| A6_dropout_vs_gate | +0.0059 | [+0.0005, +0.0115] | 0.017 | 0.083 |
+| A12_matched_capacity | -0.0008 | [-0.0256, +0.0189] | 0.557 | 1.000 |
+| final_vs_cascade_amfF1 (secondary) | +0.0066 | [-0.0160, +0.0285] | 0.277 | – |
+| final_vs_cascade_detF1 (secondary) | -0.0122 | [-0.0217, -0.0040] | 0.998 | – |
+| drop50_vs_gate_FP_at_matched_recall (secondary) | +8.3333 | [-3.3333, +20.6667] | 0.088 | – |
 
-Final model (validation rule): `ctx_gate_drop50` (context dropout 0.5); validation composites {"0.0": 1.8397725278294348, "0.25": 1.840597099199836, "0.5": 1.8420472282478753}.
+Final model (validation rule): `ctx_gate_drop50` (context dropout 0.5); validation composites {"0.0": 1.84088134837925, "0.25": 1.8401875494922144, "0.5": 1.843247366243553}.
 
 ### Final model by tumour (test)
 
 | Tumour | Det F1 | Joint AMF F1 | Oracle subtype BA | GT mitoses | GT AMF |
 |---|---|---|---|---:|---:|
-| canine cutaneous mast cell tumor | 0.849 ± 0.005 | 0.530 ± 0.059 | 0.793 ± 0.051 | 88 | 25 |
-| canine lung cancer | 0.740 ± 0.000 | 0.381 ± 0.051 | 0.810 ± 0.038 | 223 | 18 |
-| canine lymphosarcoma | 0.874 ± 0.005 | 0.383 ± 0.115 | 0.744 ± 0.063 | 391 | 33 |
-| canine soft tissue sarcoma | 0.812 ± 0.006 | 0.340 ± 0.024 | 0.787 ± 0.040 | 183 | 16 |
-| human breast cancer | 0.824 ± 0.007 | 0.520 ± 0.012 | 0.822 ± 0.015 | 338 | 72 |
-| human melanoma | 0.885 ± 0.001 | 0.615 ± 0.001 | 0.821 ± 0.005 | 268 | 59 |
-| human neuroendocrine tumor | 0.388 ± 0.039 | 0.500 | 0.735 ± 0.096 | 36 | 3 |
+| canine cutaneous mast cell tumor | 0.847 ± 0.004 | 0.524 ± 0.043 | 0.806 ± 0.043 | 88 | 25 |
+| canine lung cancer | 0.740 ± 0.001 | 0.397 ± 0.045 | 0.838 ± 0.054 | 223 | 18 |
+| canine lymphosarcoma | 0.870 ± 0.008 | 0.401 ± 0.087 | 0.749 ± 0.046 | 391 | 33 |
+| canine soft tissue sarcoma | 0.816 ± 0.007 | 0.379 ± 0.070 | 0.773 ± 0.037 | 183 | 16 |
+| human breast cancer | 0.823 ± 0.005 | 0.519 ± 0.009 | 0.825 ± 0.012 | 338 | 72 |
+| human melanoma | 0.884 ± 0.003 | 0.613 ± 0.003 | 0.819 ± 0.004 | 268 | 59 |
+| human neuroendocrine tumor | 0.385 ± 0.028 | 0.333 ± 0.289 | 0.763 ± 0.083 | 36 | 3 |
 
 ### Context-swap diagnostic (seed 0, test annotations)
 
@@ -87,16 +87,50 @@ Final model (validation rule): `ctx_gate_drop50` (context dropout 0.5); validati
 
 ## Encoder scale versus encoder adaptation
 
-Same detector proposals (except the laptop row), split, evaluator and threshold rules. `final` is the validation-selected context-gated model of each run.
+Same detector proposals (except the laptop row, which uses the laptop detector), split, evaluator and threshold rules; only the encoder and whether (and where) it is adapted change. Follow-up runs train only the final configuration (`ctx_gate_drop50`).
 
-| Encoder | Variant | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |
-|---|---|---|---|---|---|---:|
-| Laptop: DINOv3 ViT-S/16, frozen | A1 cascade | 0.628 ± 0.008 | 0.228 ± 0.017 | 0.627 ± 0.011 | 0.680 ± 0.005 | 0.832 |
-| Laptop: DINOv3 ViT-S/16, frozen | A5 residual gate | 0.624 ± 0.004 | 0.239 ± 0.015 | 0.641 ± 0.004 | 0.682 ± 0.006 | 0.834 |
-| Midnight ViT-g/14 (pathology), frozen | A1 cascade | 0.836 ± 0.004 | 0.300 ± 0.012 | 0.623 ± 0.021 | 0.678 ± 0.010 | 0.954 |
-| Midnight ViT-g/14 (pathology), frozen | A6 gate + drop 0.5 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.620 ± 0.009 | 0.674 ± 0.002 | 0.948 |
-| Phikon-v2 ViT-L/16 (pathology), frozen | A1 cascade | 0.830 ± 0.002 | 0.301 ± 0.038 | 0.656 ± 0.020 | 0.725 ± 0.014 | 0.950 |
-| Phikon-v2 ViT-L/16 (pathology), frozen | A6 gate + drop 0.5 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.649 ± 0.007 | 0.728 ± 0.017 | 0.946 |
-| Phikon-v2 ViT-L/16, LoRA end to end | A1 cascade | 0.842 ± 0.001 | 0.509 ± 0.000 | 0.829 ± 0.013 | 0.904 ± 0.003 | 0.954 |
-| Phikon-v2 ViT-L/16, LoRA end to end | A6 gate + drop 0.5 | 0.829 ± 0.001 | 0.510 ± 0.009 | 0.819 ± 0.010 | 0.903 ± 0.007 | 0.949 |
+| Encoder | Variant | Seeds | Det F1 | Joint AMF F1 | Oracle subtype BA | Oracle subtype AUROC | Verification AUROC (oracle) |
+|---|---|---:|---|---|---|---|---:|
+| Laptop: DINOv3 ViT-S/16, frozen | A1 cascade | 3 | 0.628 ± 0.008 | 0.228 ± 0.017 | 0.627 ± 0.011 | 0.680 ± 0.005 | 0.832 |
+| Laptop: DINOv3 ViT-S/16, frozen | A6 gate + drop 0.5 | 3 | 0.629 ± 0.003 | 0.229 ± 0.020 | 0.640 ± 0.014 | 0.673 ± 0.008 | 0.835 |
+| Midnight ViT-g/14 (pathology), frozen | A1 cascade | 3 | 0.836 ± 0.004 | 0.300 ± 0.012 | 0.623 ± 0.021 | 0.678 ± 0.010 | 0.954 |
+| Midnight ViT-g/14 (pathology), frozen | A6 gate + drop 0.5 | 3 | 0.822 ± 0.016 | 0.287 ± 0.015 | 0.620 ± 0.009 | 0.674 ± 0.002 | 0.948 |
+| Phikon-v2 ViT-L/16 (pathology), frozen | A1 cascade | 3 | 0.830 ± 0.002 | 0.301 ± 0.038 | 0.656 ± 0.020 | 0.725 ± 0.014 | 0.950 |
+| Phikon-v2 ViT-L/16 (pathology), frozen | A6 gate + drop 0.5 | 3 | 0.819 ± 0.005 | 0.299 ± 0.020 | 0.649 ± 0.007 | 0.728 ± 0.017 | 0.946 |
+| Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A1 cascade | 3 | 0.840 ± 0.003 | 0.505 ± 0.006 | 0.824 ± 0.013 | 0.903 ± 0.003 | 0.953 |
+| Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A6 gate + drop 0.5 | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.823 ± 0.011 | 0.904 ± 0.005 | 0.949 |
+
+## Leave-one-tumour-out subtype generalisation (oracle crops)
+
+| Held-out tumour | Seeds | GPU LoRA BA | GPU LoRA AUROC | Laptop frozen BA | In-domain BA (final model, test) |
+|---|---:|---:|---:|---:|---:|
+| canine cutaneous mast cell tumor | 3 | 0.745 | 0.853 | 0.593 ± 0.003 | 0.806 ± 0.043 |
+| canine lung cancer | 3 | 0.781 | 0.885 | 0.575 ± 0.006 | 0.838 ± 0.054 |
+| canine lymphosarcoma | 3 | 0.636 | 0.763 | 0.570 ± 0.004 | 0.749 ± 0.046 |
+| canine soft tissue sarcoma | 3 | 0.783 | 0.868 | 0.594 ± 0.015 | 0.773 ± 0.037 |
+| human breast cancer | 3 | 0.763 | 0.848 | 0.624 ± 0.007 | 0.825 ± 0.012 |
+| human melanoma | 3 | 0.793 | 0.885 | 0.618 ± 0.014 | 0.819 ± 0.004 |
+| human neuroendocrine tumor | 3 | 0.819 | 0.897 | 0.608 ± 0.016 | 0.763 ± 0.083 |
+| **Mean** | | **0.760** | **0.857** | 0.597 | |
+
+## Calibration and selective review (final model, seed 0)
+
+| Test | Verification ECE | Verification Brier | Subtype ECE | Subtype Brier |
+|---|---:|---:|---:|---:|
+| uncalibrated | 0.028 | 0.121 | 0.072 | 0.093 |
+| temperature scaled | 0.029 | 0.121 | 0.087 | 0.092 |
+
+Temperatures (calibration partition): T_M = 1.01, T_A = 1.26.
+
+| Uncertainty band δ | Auto-decided | 3-class error (auto) | Referrals / mm² | AMF recall among auto |
+|---:|---:|---:|---:|---:|
+| 0.0 | 100.0% | 21.1% | 0.0 | 0.416 |
+| 0.025 | 96.5% | 20.1% | 0.6 | 0.394 |
+| 0.05 | 93.0% | 19.0% | 1.2 | 0.367 |
+| 0.1 | 85.1% | 16.8% | 2.5 | 0.283 |
+| 0.15 | 77.4% | 15.2% | 3.8 | 0.173 |
+| 0.2 | 68.6% | 12.5% | 5.3 | 0.062 |
+| 0.3 | 53.1% | 9.9% | 7.9 | 0.000 |
+
+**Seed ensemble of the final configuration (3 seeds, exploratory):** detection F1 0.830, joint AMF F1 0.501, oracle subtype BA 0.848, AUROC 0.911.
 

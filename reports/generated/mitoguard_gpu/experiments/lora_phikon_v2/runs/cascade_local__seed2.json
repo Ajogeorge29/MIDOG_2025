@@ -1,0 +1,333 @@
+{
+  "thresholds": {
+    "tau_m": 0.375,
+    "tau_m_matched_recall": 0.525,
+    "tau_a": 0.9
+  },
+  "test": {
+    "det_f1": 0.8364001338240215,
+    "det_precision": 0.8549931600547196,
+    "det_recall": 0.8185985592665357,
+    "amf_f1": 0.49878934624697335,
+    "amf_precision": 0.5508021390374331,
+    "amf_recall": 0.4557522123893805,
+    "nmf_f1": 0.782608695652174,
+    "fp_total": 212.0,
+    "fp_mimic": 148.0,
+    "fp_other": 64.0,
+    "fp_per_mm2": 1.3897412440256764,
+    "mimic_dense_recall": 0.8040201005025126,
+    "matched_subtype_balanced_accuracy": 0.7559990490415476,
+    "gt_mitoses": 1527.0,
+    "gt_amf": 226.0,
+    "area_mm2": 152.54638294096938
+  },
+  "test_matched_recall": {
+    "det_f1": 0.8100178890876565,
+    "det_precision": 0.8927444794952681,
+    "det_recall": 0.7413228552717748,
+    "amf_f1": 0.47300771208226217,
+    "amf_precision": 0.5644171779141104,
+    "amf_recall": 0.40707964601769914,
+    "nmf_f1": 0.7622610141313384,
+    "fp_total": 136.0,
+    "fp_mimic": 99.0,
+    "fp_other": 37.0,
+    "fp_per_mm2": 0.8915321188089245,
+    "mimic_dense_recall": 0.7185929648241206,
+    "matched_subtype_balanced_accuracy": 0.7605311976833627,
+    "gt_mitoses": 1527.0,
+    "gt_amf": 226.0,
+    "area_mm2": 152.54638294096938
+  },
+  "test_by_tumor": {
+    "canine cutaneous mast cell tumor": {
+      "det_f1": 0.835978835978836,
+      "det_precision": 0.7821782178217822,
+      "det_recall": 0.8977272727272727,
+      "amf_f1": 0.4210526315789474,
+      "amf_precision": 0.6153846153846154,
+      "amf_recall": 0.32,
+      "nmf_f1": 0.7549668874172185,
+      "fp_total": 22.0,
+      "fp_mimic": 16.0,
+      "fp_other": 6.0,
+      "fp_per_mm2": 1.3750076527774504,
+      "mimic_dense_recall": 0.75,
+      "matched_subtype_balanced_accuracy": 0.6818555008210181,
+      "gt_mitoses": 88.0,
+      "gt_amf": 25.0,
+      "area_mm2": 15.99991094999438
+    },
+    "canine lung cancer": {
+      "det_f1": 0.7804878048780487,
+      "det_precision": 0.8556149732620321,
+      "det_recall": 0.7174887892376681,
+      "amf_f1": 0.45161290322580644,
+      "amf_precision": 0.5384615384615384,
+      "amf_recall": 0.3888888888888889,
+      "nmf_f1": 0.7757255936675462,
+      "fp_total": 27.0,
+      "fp_mimic": 13.0,
+      "fp_other": 14.0,
+      "fp_per_mm2": 1.9227937973648621,
+      "mimic_dense_recall": 0.5652173913043478,
+      "matched_subtype_balanced_accuracy": 0.8114704087858451,
+      "gt_mitoses": 223.0,
+      "gt_amf": 18.0,
+      "area_mm2": 14.042067348564773
+    },
+    "canine lymphosarcoma": {
+      "det_f1": 0.8664987405541561,
+      "det_precision": 0.8535980148883374,
+      "det_recall": 0.8797953964194374,
+      "amf_f1": 0.36734693877551017,
+      "amf_precision": 0.5625,
+      "amf_recall": 0.2727272727272727,
+      "nmf_f1": 0.8322147651006713,
+      "fp_total": 59.0,
+      "fp_mimic": 42.0,
+      "fp_other": 17.0,
+      "fp_per_mm2": 3.676452955146704,
+      "mimic_dense_recall": 0.9078947368421053,
+      "matched_subtype_balanced_accuracy": 0.6472359058565955,
+      "gt_mitoses": 391.0,
+      "gt_amf": 33.0,
+      "area_mm2": 16.048076969788312
+    },
+    "canine soft tissue sarcoma": {
+      "det_f1": 0.8596491228070176,
+      "det_precision": 0.9245283018867925,
+      "det_recall": 0.8032786885245902,
+      "amf_f1": 0.42857142857142855,
+      "amf_precision": 0.5,
+      "amf_recall": 0.375,
+      "nmf_f1": 0.8025477707006368,
+      "fp_total": 12.0,
+      "fp_mimic": 9.0,
+      "fp_other": 3.0,
+      "fp_per_mm2": 0.39880167649048975,
+      "mimic_dense_recall": 0.7647058823529411,
+      "matched_subtype_balanced_accuracy": 0.6772727272727272,
+      "gt_mitoses": 183.0,
+      "gt_amf": 16.0,
+      "area_mm2": 30.090144318353097
+    },
+    "human breast cancer": {
+      "det_f1": 0.8220338983050846,
+      "det_precision": 0.7864864864864864,
+      "det_recall": 0.8609467455621301,
+      "amf_f1": 0.5342465753424657,
+      "amf_precision": 0.527027027027027,
+      "amf_recall": 0.5416666666666666,
+      "nmf_f1": 0.7473309608540925,
+      "fp_total": 79.0,
+      "fp_mimic": 61.0,
+      "fp_other": 18.0,
+      "fp_per_mm2": 1.70692858515843,
+      "mimic_dense_recall": 0.85,
+      "matched_subtype_balanced_accuracy": 0.7908232118758435,
+      "gt_mitoses": 338.0,
+      "gt_amf": 72.0,
+      "area_mm2": 46.28195970639718
+    },
+    "human melanoma": {
+      "det_f1": 0.8830645161290321,
+      "det_precision": 0.9605263157894737,
+      "det_recall": 0.8171641791044776,
+      "amf_f1": 0.5689655172413793,
+      "amf_precision": 0.5789473684210527,
+      "amf_recall": 0.559322033898305,
+      "nmf_f1": 0.7894736842105262,
+      "fp_total": 9.0,
+      "fp_mimic": 4.0,
+      "fp_other": 5.0,
+      "fp_per_mm2": 0.6411007233479773,
+      "mimic_dense_recall": 0.84,
+      "matched_subtype_balanced_accuracy": 0.7922216637346067,
+      "gt_mitoses": 268.0,
+      "gt_amf": 59.0,
+      "area_mm2": 14.038355709536411
+    },
+    "human neuroendocrine tumor": {
+      "det_f1": 0.4,
+      "det_precision": 0.7142857142857143,
+      "det_recall": 0.2777777777777778,
+      "amf_f1": 0.4,
+      "amf_precision": 0.5,
+      "amf_recall": 0.3333333333333333,
+      "nmf_f1": 0.3555555555555555,
+      "fp_total": 4.0,
+      "fp_mimic": 3.0,
+      "fp_other": 1.0,
+      "fp_per_mm2": 0.24928536214881797,
+      "mimic_dense_recall": 0.16666666666666666,
+      "matched_subtype_balanced_accuracy": 0.75,
+      "gt_mitoses": 36.0,
+      "gt_amf": 3.0,
+      "area_mm2": 16.04586793833521
+    }
+  },
+  "oracle_subtype_test": {
+    "balanced_accuracy": 0.8131712841721481,
+    "sensitivity": 0.7477876106194691,
+    "specificity": 0.8785549577248271,
+    "auroc": 0.9018352118520131,
+    "pr_auc": 0.6411546041474628,
+    "n": 1527,
+    "n_atypical": 226,
+    "threshold": 0.6352866142988205
+  },
+  "oracle_subtype_by_tumor": {
+    "canine cutaneous mast cell tumor": {
+      "balanced_accuracy": 0.7923809523809524,
+      "sensitivity": 0.68,
+      "specificity": 0.9047619047619048,
+      "auroc": 0.8825396825396825,
+      "pr_auc": 0.8002463819617611,
+      "n": 88,
+      "n_atypical": 25
+    },
+    "canine lung cancer": {
+      "balanced_accuracy": 0.8211382113821137,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 0.975609756097561,
+      "auroc": 0.95420054200542,
+      "pr_auc": 0.7552959023811163,
+      "n": 223,
+      "n_atypical": 18
+    },
+    "canine lymphosarcoma": {
+      "balanced_accuracy": 0.744582698493313,
+      "sensitivity": 0.5757575757575758,
+      "specificity": 0.9134078212290503,
+      "auroc": 0.8483155578127646,
+      "pr_auc": 0.4968838059174549,
+      "n": 391,
+      "n_atypical": 33
+    },
+    "canine soft tissue sarcoma": {
+      "balanced_accuracy": 0.7526197604790419,
+      "sensitivity": 0.625,
+      "specificity": 0.8802395209580839,
+      "auroc": 0.8566616766467066,
+      "pr_auc": 0.4256548019505336,
+      "n": 183,
+      "n_atypical": 16
+    },
+    "human breast cancer": {
+      "balanced_accuracy": 0.816468253968254,
+      "sensitivity": 0.8472222222222222,
+      "specificity": 0.7857142857142857,
+      "auroc": 0.8883145363408521,
+      "pr_auc": 0.6815874561621302,
+      "n": 338,
+      "n_atypical": 72
+    },
+    "human melanoma": {
+      "balanced_accuracy": 0.8050036493390642,
+      "sensitivity": 0.7966101694915254,
+      "specificity": 0.8133971291866029,
+      "auroc": 0.9081988484307841,
+      "pr_auc": 0.7245917808778143,
+      "n": 268,
+      "n_atypical": 59
+    },
+    "human neuroendocrine tumor": {
+      "balanced_accuracy": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "auroc": 1.0,
+      "pr_auc": 1.0,
+      "n": 36,
+      "n_atypical": 3
+    }
+  },
+  "oracle_verification_test": {
+    "auroc": 0.9504236849727392,
+    "ap": 0.936855699643813
+  },
+  "test_verification_ap_proposals": 0.933084764070465,
+  "test_joint_amf_ap": 0.45153634885250105,
+  "val_composite": 1.8530576967919608,
+  "train_info": {
+    "verifier": {
+      "val_history": [
+        {
+          "epoch": 1,
+          "loss": 0.33826644976933795,
+          "val": 0.9390935764215905
+        },
+        {
+          "epoch": 2,
+          "loss": 0.30830255862739353,
+          "val": 0.9352510424607928
+        },
+        {
+          "epoch": 3,
+          "loss": 0.2822068774534596,
+          "val": 0.933487374398327
+        },
+        {
+          "epoch": 4,
+          "loss": 0.24686261042952537,
+          "val": 0.9281630083626131
+        },
+        {
+          "epoch": 5,
+          "loss": 0.2174459502266513,
+          "val": 0.9250538043486227
+        },
+        {
+          "epoch": 6,
+          "loss": 0.20158553252617517,
+          "val": 0.9232821506669135
+        }
+      ],
+      "best_val": 0.9390935764215905,
+      "pos_weight_a": 6.211689472198486,
+      "train_rows": 28838,
+      "train_minutes": 20.75423096756664,
+      "trainable_params": 4568259
+    },
+    "subtyper": {
+      "val_history": [
+        {
+          "epoch": 1,
+          "loss": 0.5859670648147967,
+          "val": 0.8607233796296296
+        },
+        {
+          "epoch": 2,
+          "loss": 0.40584020925010655,
+          "val": 0.9037133487654322
+        },
+        {
+          "epoch": 3,
+          "loss": 0.32426737144784634,
+          "val": 0.9102256944444445
+        },
+        {
+          "epoch": 4,
+          "loss": 0.2645552508760748,
+          "val": 0.9134297839506174
+        },
+        {
+          "epoch": 5,
+          "loss": 0.22685000908817265,
+          "val": 0.9139641203703703
+        },
+        {
+          "epoch": 6,
+          "loss": 0.2060593347101753,
+          "val": 0.9126408179012345
+        }
+      ],
+      "best_val": 0.9139641203703703,
+      "pos_weight_a": 6.211689472198486,
+      "train_rows": 14683,
+      "train_minutes": 10.551472809650022,
+      "trainable_params": 4568259
+    }
+  }
+}

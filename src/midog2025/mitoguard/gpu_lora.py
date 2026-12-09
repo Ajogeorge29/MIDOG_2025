@@ -2,8 +2,9 @@
 
 The laptop run trained every variant on cached *frozen* ViT-S embeddings and adapted the
 encoder only once (one seed, 748 steps). Here every primary variant is trained end to end:
-the local branch is a LoRA-adapted large encoder (rank 16 on attention and MLP projections)
-read out as [CLS ; mean patch token]; the context branch is the frozen encoder's context
+the local branch is a LoRA-adapted large encoder read out as [CLS ; mean patch token]. LoRA
+(rank 16) is placed on the MLP projections of every block (``--lora-scope mlp``, the setting of
+the reported Phikon-v2 family) or on attention and MLP projections (``--lora-scope all``); the context branch is the frozen encoder's context
 embedding (the methodology's "lightweight context branch"); the heads, losses, score-aware
 verification, threshold rules, evaluator and statistics are the laptop run's own code
 (``heads.py``, ``experiments.py``, ``evaluate.py``), so numbers are directly comparable.
@@ -61,9 +62,9 @@ LOGIT_DIR = WORK_ROOT / "lora" / "logits"
 TAG = "lora"
 
 
-def configure(backbone: str) -> None:
+def configure(backbone: str, scope: str = "mlp") -> None:
     global BASE, RUN_DIR, RAW_DIR, LOGIT_DIR, TAG
-    TAG = f"lora_{backbone}"
+    TAG = f"lora_{backbone}" + ("" if scope == "mlp" else f"_{scope}")
     BASE = OUT_ROOT / "experiments" / TAG
     RUN_DIR = BASE / "runs"
     RAW_DIR = WORK_ROOT / TAG / "raw"
@@ -72,11 +73,15 @@ def configure(backbone: str) -> None:
         d.mkdir(parents=True, exist_ok=True)
 PRIMARY = ("cascade_local", "joint_hier_local", "flat3_local", "ctx_gate", "ctx_gate_drop25",
            "ctx_gate_drop50", "joint_wide_local")
-LORA_TARGETS = (
-    "attn.qkv", "attn.proj", "mlp.fc1", "mlp.fc2", "mlp.fc1_g", "mlp.fc1_x",  # timm ViT / SwiGLU
-    "attention.attention.query", "attention.attention.key", "attention.attention.value",
-    "attention.output.dense", "mlp.weights_in", "mlp.weights_out",  # transformers Dinov2
-)
+# Module-name suffixes per block component, covering timm ViTs and both the older and the
+# current (>= 5.x) transformers Dinov2 naming (query/key/value -> q_proj/k_proj/v_proj/o_proj,
+# SwiGLU weights_in/weights_out -> gate_proj/up_proj/down_proj).
+MLP_TARGETS = ("mlp.fc1", "mlp.fc2", "mlp.fc1_g", "mlp.fc1_x", "mlp.weights_in", "mlp.weights_out",
+               "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj")
+ATTN_TARGETS = ("attn.qkv", "attn.proj", "attention.attention.query", "attention.attention.key",
+                "attention.attention.value", "attention.output.dense", "attention.q_proj",
+                "attention.k_proj", "attention.v_proj", "attention.o_proj")
+LORA_SCOPES = {"mlp": MLP_TARGETS, "all": MLP_TARGETS + ATTN_TARGETS}
 
 
 class LoRALinear(nn.Module):
@@ -91,14 +96,15 @@ class LoRALinear(nn.Module):
         return self.base(x) + (x @ self.a.T @ self.b.T) * self.scale
 
 
-def add_lora(model: nn.Module, rank: int, alpha: float) -> list[nn.Parameter]:
+def add_lora(model: nn.Module, rank: int, alpha: float, scope: str = "mlp") -> list[nn.Parameter]:
+    targets = LORA_SCOPES[scope]
     for p in model.parameters():
         p.requires_grad_(False)
     params: list[nn.Parameter] = []
     for name, module in list(model.named_modules()):
         for child_name, child in list(module.named_children()):
             full = f"{name}.{child_name}" if name else child_name
-            if isinstance(child, nn.Linear) and any(full.endswith(t) for t in LORA_TARGETS):
+            if isinstance(child, nn.Linear) and any(full.endswith(t) for t in targets):
                 lora = LoRALinear(child, rank, alpha)
                 setattr(module, child_name, lora)
                 params += [lora.a, lora.b]
@@ -143,10 +149,18 @@ class Crops(Dataset):
 class Adapted(nn.Module):
     """LoRA encoder + MitoGuard head; ``encode`` returns [CLS ; mean patch] embeddings."""
 
-    def __init__(self, backbone: str, cfg: HeadConfig, rank: int, alpha: float) -> None:
+    def __init__(self, backbone: str, cfg: HeadConfig, rank: int, alpha: float,
+                 scope: str = "mlp", grad_checkpoint: bool = False) -> None:
         super().__init__()
         self.encoder, self.mean, self.std = load_encoder(backbone)
-        self.lora = add_lora(self.encoder, rank, alpha)
+        self.lora = add_lora(self.encoder, rank, alpha, scope)
+        self.lora_modules = len(self.lora) // 2
+        if grad_checkpoint:  # same maths, block activations recomputed: fits ViT-g at batch 64
+            inner = getattr(self.encoder, "model", self.encoder)
+            if hasattr(inner, "gradient_checkpointing_enable"):
+                inner.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            else:
+                inner.set_grad_checkpointing(True)
         dim = getattr(self.encoder, "embed_dim", None) or self.encoder.num_features
         cfg = copy.deepcopy(cfg)
         cfg.in_dim = 2 * int(dim)
@@ -204,7 +218,8 @@ def validation_score(model: Adapted, bank: Bank, kind: str, val_rows: dict, args
 def train_model(bank: Bank, cfg: HeadConfig, kind: str, train_idx: np.ndarray, seed: int,
                 val_rows: dict, args, label: str) -> tuple[Adapted, dict]:
     seed_everything(seed)
-    model = Adapted(args.backbone, cfg, args.rank, args.alpha).cuda()
+    model = Adapted(args.backbone, cfg, args.rank, args.alpha, args.lora_scope,
+                    args.grad_checkpoint).cuda()
     lora_params, head_params = model.trainable()
     opt = torch.optim.AdamW([{"params": lora_params, "lr": args.lr_lora, "weight_decay": 0.01},
                              {"params": head_params, "lr": args.lr_head, "weight_decay": 0.05}])
@@ -258,7 +273,8 @@ def train_model(bank: Bank, cfg: HeadConfig, kind: str, train_idx: np.ndarray, s
     model.load(best_state)
     info = {"val_history": history, "best_val": best, "pos_weight_a": pos_weight_a,
             "train_rows": int(len(train_idx)), "train_minutes": (time.perf_counter() - started) / 60,
-            "trainable_params": int(sum(p.numel() for p in lora_params + head_params))}
+            "trainable_params": int(sum(p.numel() for p in lora_params + head_params)),
+            "lora_modules": model.lora_modules}
     return model, info
 
 
@@ -432,6 +448,10 @@ def main(argv=None) -> int:
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument("--rank", type=int, default=16)
     parser.add_argument("--alpha", type=float, default=32.0)
+    parser.add_argument("--lora-scope", default="mlp", choices=sorted(LORA_SCOPES),
+                        help="block components that receive LoRA adapters")
+    parser.add_argument("--grad-checkpoint", action="store_true",
+                        help="recompute block activations (memory for very large encoders)")
     parser.add_argument("--lr-lora", type=float, default=1.5e-4)
     parser.add_argument("--lr-head", type=float, default=5e-4)
     parser.add_argument("--stage", default="variants", choices=["variants", "finalise", "loto"])
@@ -439,7 +459,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
-    configure(args.backbone)
+    configure(args.backbone, args.lora_scope)
     seeds = [int(s) for s in args.seeds.split(",")]
     bank = Bank(args.backbone)
     if args.limit_train:
@@ -486,7 +506,8 @@ def finalise(bank: Bank, ev: Evaluator, results: dict, seeds, args) -> None:
     final_name = results["_final_model"]["name"]
     spec = variant_specs()[final_name]
     seed = seeds[0]
-    model = Adapted(args.backbone, spec["cfg"], args.rank, args.alpha).cuda()
+    model = Adapted(args.backbone, spec["cfg"], args.rank, args.alpha, args.lora_scope,
+                    args.grad_checkpoint).cuda()
     model.load(torch.load(MODEL_ROOT / f"{TAG}_{final_name}_seed{seed}.pt"))
     rows = needed_rows(bank, ev)
     pos = {int(r): i for i, r in enumerate(rows)}

@@ -42,9 +42,19 @@ FLOOR="$("$PY" -c "import json,os; print(json.load(open(os.environ['MITOGUARD_OU
 "$PY" -m midog2025.mitoguard.features --subset proposal --backbone "$BACKBONE" --views local,context --workers 12 --batch 128
 
 # Gates C-F: LoRA end-to-end variants (3 seeds), statistics, final model, LOTO.
-"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --stage variants
-"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --stage finalise
-"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --stage loto
+# Primary family: LoRA on the MLP projections of every block (--lora-scope mlp, the default).
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --lora-scope mlp --stage variants
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --lora-scope mlp --stage finalise
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --lora-scope mlp --stage loto
+
+# Follow-ups of the validation-selected final configuration:
+# adapter placement (attention + MLP, 3 seeds) and encoder scale under adaptation (Midnight ViT-g, 1 seed;
+# gradient checkpointing keeps batch 64 within 24 GB).
+FINAL="$("$PY" -c "import json,os; print(json.load(open(os.environ['MITOGUARD_OUT'] + '/experiments/lora_$BACKBONE/ablation_results.json'))['_final_model']['name'])")"
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone "$BACKBONE" --lora-scope all --variants "$FINAL" --seeds 0,1,2 --stage variants
+"$PY" -m midog2025.mitoguard.features --subset annotation --backbone midnight --views context --workers 12 --batch 64
+"$PY" -m midog2025.mitoguard.features --subset proposal --backbone midnight --views local,context --workers 12 --batch 64
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone midnight --lora-scope mlp --grad-checkpoint --variants "$FINAL" --seeds 0 --stage variants
 
 # Frozen large-encoder suite with the laptop run's own experiment code (cheap heads).
 "$PY" -m midog2025.mitoguard.experiments --backbone "$BACKBONE" --stage core
