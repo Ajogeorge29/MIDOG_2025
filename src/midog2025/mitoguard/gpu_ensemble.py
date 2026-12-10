@@ -35,6 +35,8 @@ FAMILIES = {
     "phikon_all_tta": "lora_phikon_v2_all_tta",
     "dinov3h_all_tta": "lora_dinov3_vith16plus_all_tta",
     "midnight_all_tta": "lora_midnight_all_tta",
+    "dinov3h_all_soft": "lora_dinov3_vith16plus_all_soft",
+    "dinov3h_all_soft_tta": "lora_dinov3_vith16plus_all_soft_tta",
 }
 # Round 1, declared 9 Dec before any ensemble was scored. Every ensemble is reported.
 ENSEMBLES = {
@@ -58,6 +60,15 @@ ENSEMBLES_ROUND2 = {
     "three_encoders_mlp_midnight_x9": ["dinov3h_all", "midnight_mlp", "phikon_all"],
     "all_adapted_x15": ["phikon_mlp", "phikon_all", "midnight_mlp", "midnight_all", "dinov3h_all"],
     "three_encoders_tta_x9": ["dinov3h_all_tta", "midnight_all_tta", "phikon_all_tta"],
+}
+# Round 3, declared 10 Dec 21:30 after the soft-label (vote-fraction) DINOv3-H+ seeds 0-1 were scored
+# singly and before any soft-label TTA or soft-label ensemble was scored (disclosed in the report).
+# Every ensemble is reported.
+ENSEMBLES_ROUND3 = {
+    "dinov3h_soft_x3": ["dinov3h_all_soft"],
+    "dinov3h_soft_tta_x3": ["dinov3h_all_soft_tta"],
+    "dinov3h_hard+soft_tta_x6": ["dinov3h_all_tta", "dinov3h_all_soft_tta"],
+    "three_encoders_soft_tta_x9": ["dinov3h_all_soft_tta", "midnight_all_tta", "phikon_all_tta"],
 }
 SELECTION = ("validation objective = verification AP (validation proposals) + subtype AUROC "
              "(validation oracle mitoses) + joint AMF AP (validation proposals); the third term is the "
@@ -185,7 +196,7 @@ def main(argv=None) -> int:
     bank = Bank(args.backbone)
     ev = Evaluator(bank)
     results = {}
-    for name, families in {**ENSEMBLES, **ENSEMBLES_ROUND2}.items():
+    for name, families in {**ENSEMBLES, **ENSEMBLES_ROUND2, **ENSEMBLES_ROUND3}.items():
         if not all(len(member_files(f)) == 3 for f in families):
             print(f"skip {name}: members missing", flush=True)
             continue

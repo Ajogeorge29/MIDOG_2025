@@ -66,9 +66,11 @@ def main(argv=None) -> int:
     parser.add_argument("--alpha", type=float, default=32.0)
     parser.add_argument("--batch", type=int, default=128)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--soft-labels", action="store_true",
+                        help="use the models trained on expert vote fractions (namespace suffix _soft)")
     args = parser.parse_args(argv)
     torch.backends.cuda.matmul.allow_tf32 = True
-    L.configure(args.backbone, args.lora_scope)
+    L.configure(args.backbone, args.lora_scope, soft=args.soft_labels)
     src_tag = L.TAG
     tag = f"{src_tag}_tta"
     run_dir = OUT_ROOT / "experiments" / tag / "runs"
