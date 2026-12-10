@@ -31,8 +31,12 @@ FAMILIES = {
     "phikon_all": "lora_phikon_v2_all",
     "midnight_mlp": "lora_midnight",
     "midnight_all": "lora_midnight_all",
+    "dinov3h_all": "lora_dinov3_vith16plus_all",
+    "phikon_all_tta": "lora_phikon_v2_all_tta",
+    "dinov3h_all_tta": "lora_dinov3_vith16plus_all_tta",
+    "midnight_all_tta": "lora_midnight_all_tta",
 }
-# Declared before any ensemble was scored; every one is reported.
+# Round 1, declared 9 Dec before any ensemble was scored. Every ensemble is reported.
 ENSEMBLES = {
     "midnight_mlp_x3": ["midnight_mlp"],
     "midnight_all_x3": ["midnight_all"],
@@ -40,6 +44,20 @@ ENSEMBLES = {
     "midnight_mlp+phikon_all_x6": ["midnight_mlp", "phikon_all"],
     "adapted_final_all": ["phikon_mlp", "phikon_all", "midnight_mlp", "midnight_all"],
     "best_per_encoder_x6": ["midnight_all", "phikon_all"],
+}
+# Round 2, declared 10 Dec after the DINOv3-H+ single models were scored (disclosed in the report).
+# Every ensemble is reported.
+ENSEMBLES_ROUND2 = {
+    "dinov3h_x3": ["dinov3h_all"],
+    "dinov3h_tta_x3": ["dinov3h_all_tta"],
+    "phikon_all_tta_x3": ["phikon_all_tta"],
+    "dinov3h+midnight_mlp_x6": ["dinov3h_all", "midnight_mlp"],
+    "dinov3h+midnight_all_x6": ["dinov3h_all", "midnight_all"],
+    "dinov3h+phikon_all_x6": ["dinov3h_all", "phikon_all"],
+    "three_encoders_x9": ["dinov3h_all", "midnight_all", "phikon_all"],
+    "three_encoders_mlp_midnight_x9": ["dinov3h_all", "midnight_mlp", "phikon_all"],
+    "all_adapted_x15": ["phikon_mlp", "phikon_all", "midnight_mlp", "midnight_all", "dinov3h_all"],
+    "three_encoders_tta_x9": ["dinov3h_all_tta", "midnight_all_tta", "phikon_all_tta"],
 }
 SELECTION = ("validation objective = verification AP (validation proposals) + subtype AUROC "
              "(validation oracle mitoses) + joint AMF AP (validation proposals); the third term is the "
@@ -106,9 +124,10 @@ def run_ensemble(bank: Bank, ev: Evaluator, name: str, families: list) -> tuple[
     return res, raw
 
 
-def paired_vs_family(ev: Evaluator, raw: dict, la_ens: np.ndarray, rows: np.ndarray, family: str) -> dict:
-    """Ensemble (one model) minus the seed-averaged single-model family, specimen-level bootstrap."""
-    theirs = [pd.read_pickle(f) for f in raw_files(family)]
+def paired_vs_family(ev: Evaluator, raw: dict, la_ens: np.ndarray, rows: np.ndarray, family: str | None) -> dict:
+    """Ensemble (one model) minus the seed-averaged single-model family, specimen-level bootstrap;
+    with ``family=None``, the ensemble's own 95% CIs for the headline metrics."""
+    theirs = [pd.read_pickle(f) for f in raw_files(family)] if family else []
     y = np.asarray(raw["oracle_y"])
     if any(not np.array_equal(y, np.asarray(r["oracle_y"])) for r in theirs):
         raise RuntimeError("oracle test objects differ")
@@ -116,7 +135,7 @@ def paired_vs_family(ev: Evaluator, raw: dict, la_ens: np.ndarray, rows: np.ndar
     sel_rows = [lookup[int(r)] for r in ev.oracle_sub["test"]]
     la_mine = la_ens[sel_rows]
     la_theirs = []
-    for f in member_files(family):
+    for f in (member_files(family) if family else []):
         z = np.load(f)
         pos = {int(r): i for i, r in enumerate(z["rows"])}
         la_theirs.append(z["logit_a"][[pos[int(r)] for r in ev.oracle_sub["test"]]])
@@ -137,6 +156,10 @@ def paired_vs_family(ev: Evaluator, raw: dict, la_ens: np.ndarray, rows: np.ndar
         return float(np.mean([roc_auc_score(y[sel], la[sel]) for la in logit_list]))
 
     mine = [raw]
+    if family is None:  # absolute specimen-level CIs for this ensemble alone
+        stats = {"detection_f1": lambda i: det_f1_stat(mine, i), "joint_amf_f1": lambda i: amf_f1_stat(mine, i),
+                 "oracle_subtype_ba": lambda i: ba(mine, i), "oracle_subtype_auroc": lambda i: auroc([la_mine], i)}
+        return {k: bootstrap_diff(fn, n_img)["ci95"] for k, fn in stats.items()}
     tests = {
         "joint_amf_f1": lambda i: amf_f1_stat(mine, i) - amf_f1_stat(theirs, i),
         "detection_f1": lambda i: det_f1_stat(mine, i) - det_f1_stat(theirs, i),
@@ -153,8 +176,8 @@ def paired_vs_family(ev: Evaluator, raw: dict, la_ens: np.ndarray, rows: np.ndar
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backbone", default="phikon_v2", help="Bank feature set (only the context view is read)")
-    parser.add_argument("--reference", default="midnight_mlp",
-                        help="single-model family the ensembles are compared with")
+    parser.add_argument("--reference", default="midnight_mlp,dinov3h_all",
+                        help="single-model families the ensembles are compared with (comma list)")
     args = parser.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
     for sub in ("raw", "logits"):
@@ -162,13 +185,16 @@ def main(argv=None) -> int:
     bank = Bank(args.backbone)
     ev = Evaluator(bank)
     results = {}
-    for name, families in ENSEMBLES.items():
-        if not all(member_files(f) for f in families):
+    for name, families in {**ENSEMBLES, **ENSEMBLES_ROUND2}.items():
+        if not all(len(member_files(f)) == 3 for f in families):
             print(f"skip {name}: members missing", flush=True)
             continue
         res, raw = run_ensemble(bank, ev, name, families)
         z = np.load(CACHE / "logits" / f"{name}.npz")
-        res["paired_vs_" + args.reference] = paired_vs_family(ev, raw, z["logit_a"], z["rows"], args.reference)
+        for ref in args.reference.split(","):
+            if len(member_files(ref)) == 3:
+                res["paired_vs_" + ref] = paired_vs_family(ev, raw, z["logit_a"], z["rows"], ref)
+        res["ci95_specimen_bootstrap"] = paired_vs_family(ev, raw, z["logit_a"], z["rows"], None)
         results[name] = res
         t, o = res["test"], res["oracle_subtype_test"]
         print(f"== {name}: val obj {res['validation']['objective']:.4f} | test detF1 {t['det_f1']:.4f} "

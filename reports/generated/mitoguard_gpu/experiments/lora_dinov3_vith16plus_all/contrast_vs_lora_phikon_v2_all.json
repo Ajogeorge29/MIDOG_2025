@@ -1,0 +1,60 @@
+{
+  "joint_amf_f1": {
+    "estimate": 0.0914145660358755,
+    "ci95": [
+      0.055875988071435345,
+      0.13005036772845965
+    ],
+    "p_one_sided": 0.0
+  },
+  "detection_f1": {
+    "estimate": 0.007138608167226224,
+    "ci95": [
+      -0.0009184770135296644,
+      0.0156463775388537
+    ],
+    "p_one_sided": 0.042
+  },
+  "fp_at_matched_recall_reduction": {
+    "estimate": 3.333333333333343,
+    "ci95": [
+      -14.341666666666676,
+      23.333333333333343
+    ],
+    "p_one_sided": 0.3675
+  },
+  "oracle_subtype_ba": {
+    "estimate": 0.047880119445219194,
+    "ci95": [
+      0.028982116903690073,
+      0.07241743584730008
+    ],
+    "p_one_sided": 0.0
+  },
+  "oracle_subtype_auroc": {
+    "estimate": 0.032399629057747625,
+    "ci95": [
+      0.020529922303482183,
+      0.04426884471668656
+    ],
+    "p_one_sided": 0.0
+  },
+  "_meta": {
+    "name": "ctx_gate_drop50",
+    "namespace": "lora_dinov3_vith16plus_all",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "against": "lora_phikon_v2_all",
+    "against_seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_images": 76,
+    "n_oracle_objects": 1527,
+    "note": "sensitivity analysis; unadjusted; one-sided p for estimate > 0"
+  }
+}
