@@ -31,6 +31,7 @@ from .common import (
     LOCAL_FOV_UM,
     MODEL_ROOT,
     OUT_ROOT,
+    REPO_ROOT,
     WORK_ROOT,
     physical_crop,
     seed_everything,
@@ -62,9 +63,9 @@ LOGIT_DIR = WORK_ROOT / "lora" / "logits"
 TAG = "lora"
 
 
-def configure(backbone: str, scope: str = "mlp") -> None:
+def configure(backbone: str, scope: str = "mlp", soft: bool = False) -> None:
     global BASE, RUN_DIR, RAW_DIR, LOGIT_DIR, TAG
-    TAG = f"lora_{backbone}" + ("" if scope == "mlp" else f"_{scope}")
+    TAG = f"lora_{backbone}" + ("" if scope == "mlp" else f"_{scope}") + ("_soft" if soft else "")
     BASE = OUT_ROOT / "experiments" / TAG
     RUN_DIR = BASE / "runs"
     RAW_DIR = WORK_ROOT / TAG / "raw"
@@ -82,6 +83,25 @@ ATTN_TARGETS = ("attn.qkv", "attn.proj", "attention.attention.query", "attention
                 "attention.attention.value", "attention.output.dense", "attention.q_proj",
                 "attention.k_proj", "attention.v_proj", "attention.o_proj")
 LORA_SCOPES = {"mlp": MLP_TARGETS, "all": MLP_TARGETS + ATTN_TARGETS}
+
+
+def vote_fractions(cand: pd.DataFrame, objects: pd.DataFrame, track2: pd.DataFrame) -> np.ndarray:
+    """Fraction of experts voting atypical for each candidate's (matched) ground-truth mitosis.
+
+    Annotation rows use their own ``object_id``; proposals use ``gt_object_id``. Rows without a
+    subtype label get 0 (they are masked out of the subtype loss anyway). Evaluation keeps the
+    published majority labels; these fractions are training targets only (``--soft-labels``)."""
+
+    votes = track2.set_index("image_id")[["expert1", "expert2", "expert3"]].apply(
+        lambda c: c.map({"AMF": 1.0, "NMF": 0.0})).mean(axis=1)
+    per_object = objects.set_index("object_id")["t2_image_id"].map(votes)
+    oid = np.where(cand["source"].to_numpy() == "annotation", cand["object_id"].to_numpy(),
+                   cand["gt_object_id"].to_numpy())
+    frac = pd.Series(oid).map(per_object).to_numpy(dtype=float)
+    has_label = (cand["subtype_label"].to_numpy() >= 0) & (cand["is_mitosis"].to_numpy() == 1)
+    if np.isnan(frac[has_label]).any():
+        raise RuntimeError("labelled mitoses without expert votes")
+    return np.where(has_label, np.nan_to_num(frac), 0.0).astype(np.float32)
 
 
 class LoRALinear(nn.Module):
@@ -253,8 +273,9 @@ def train_model(bank: Bank, cfg: HeadConfig, kind: str, train_idx: np.ndarray, s
             if cfg.context_dropout > 0:
                 keep = (torch.rand(len(b), device="cuda") >= cfg.context_dropout).float()
             out = model.head(z.float(), bank.context[b].cuda(), keep, score=bank.score[b].cuda())
+            y_a = bank.y_a_soft[b] if getattr(args, "soft_labels", False) else bank.y_a[b]
             data = {"y_m": bank.y_m[b].cuda(), "m_v": torch.ones(len(b), device="cuda"),
-                    "y_a": bank.y_a[b].cuda(), "m_a": bank.m_a[b].cuda(), "group": bank.group[b].cuda()}
+                    "y_a": y_a.cuda(), "m_a": bank.m_a[b].cuda(), "group": bank.group[b].cuda()}
             if kind == "subtype":
                 data["m_v"] = torch.zeros(len(b), device="cuda")
             loss, _ = objective(out, data, cfg, pos_weight_a)
@@ -509,12 +530,18 @@ def main(argv=None) -> int:
                         help="compare stage: reference namespace (default: this backbone's MLP-scope family)")
     parser.add_argument("--against-seeds", default="0,1,2")
     parser.add_argument("--limit-train", type=int, default=0, help="smoke test: cap training rows")
+    parser.add_argument("--soft-labels", action="store_true",
+                        help="train the subtype head on the experts' vote fraction (evaluation keeps majority labels)")
     args = parser.parse_args(argv)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
-    configure(args.backbone, args.lora_scope)
+    configure(args.backbone, args.lora_scope, args.soft_labels)
     seeds = [int(s) for s in args.seeds.split(",")]
     bank = Bank(args.backbone)
+    if args.soft_labels:
+        bank.y_a_soft = torch.from_numpy(vote_fractions(
+            bank.cand, pd.read_pickle(WORK_ROOT / "registry_objects.pkl"),
+            pd.read_csv(REPO_ROOT / "data" / "raw" / "track2" / "MIDOG25_Atypical_Classification_Train_Set.csv")))
     if args.limit_train:
         original = bank.train_rows
 

@@ -268,7 +268,10 @@ def scaling_section(lines: list[str]) -> None:
                ("Phikon-v2 ViT-L/16 (pathology), frozen", OUT_ROOT / "frozen_phikon_v2" / "experiments" / "ablation_results.json"),
                ("Phikon-v2 ViT-L/16, LoRA on MLP (primary)", LORA / "ablation_results.json"),
                ("Phikon-v2 ViT-L/16, LoRA on attention + MLP", exp / f"lora_{LORA_BACKBONE}_all" / "ablation_results.json"),
-               ("Midnight ViT-g/14, LoRA on MLP", exp / "lora_midnight" / "ablation_results.json")]
+               ("Midnight ViT-g/14, LoRA on MLP", exp / "lora_midnight" / "ablation_results.json"),
+               ("Midnight ViT-g/14, LoRA on attention + MLP", exp / "lora_midnight_all" / "ablation_results.json"),
+               ("DINOv3 ViT-H+/16 (natural images), LoRA on attention + MLP",
+                exp / "lora_dinov3_vith16plus_all" / "ablation_results.json")]
     final = "ctx_gate_drop50"  # validation-selected final configuration of the primary LoRA family
     rows = []
     for label, path in systems:
@@ -297,7 +300,17 @@ def scaling_section(lines: list[str]) -> None:
                  ("MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16",
                   exp / "lora_midnight" / f"contrast_vs_lora_{LORA_BACKBONE}.json"),
                  ("Midnight ViT-g/14 (MLP LoRA) vs Phikon-v2 ViT-L/16 (attention + MLP LoRA)",
-                  exp / "lora_midnight" / f"contrast_vs_lora_{LORA_BACKBONE}_all.json")]
+                  exp / "lora_midnight" / f"contrast_vs_lora_{LORA_BACKBONE}_all.json"),
+                 ("Midnight ViT-g/14: LoRA on attention + MLP vs MLP only",
+                  exp / "lora_midnight_all" / "contrast_vs_lora_midnight.json"),
+                 ("Attention + MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16",
+                  exp / "lora_midnight_all" / f"contrast_vs_lora_{LORA_BACKBONE}_all.json"),
+                 ("Attention + MLP LoRA: DINOv3 ViT-H+/16 vs Phikon-v2 ViT-L/16",
+                  exp / "lora_dinov3_vith16plus_all" / f"contrast_vs_lora_{LORA_BACKBONE}_all.json"),
+                 ("DINOv3 ViT-H+/16 (attention + MLP LoRA) vs Midnight ViT-g/14 (MLP LoRA)",
+                  exp / "lora_dinov3_vith16plus_all" / "contrast_vs_lora_midnight.json"),
+                 ("DINOv3 ViT-H+/16 vs Midnight ViT-g/14 (both attention + MLP LoRA)",
+                  exp / "lora_dinov3_vith16plus_all" / "contrast_vs_lora_midnight_all.json")]
     found = [(label, load(path)) for label, path in contrasts if load(path)]
     if found:
         def cell(d: dict, digits: int = 3) -> str:
@@ -343,6 +356,91 @@ def scaling_section(lines: list[str]) -> None:
                  fontsize=10, x=0.02, ha="left")
     fig.savefig(FIG / "scale_vs_adaptation.png")
     plt.close(fig)
+
+
+# --------------------------------------------------------------------------- best model
+ENSEMBLE_LABEL = {
+    "midnight_mlp_x3": "Midnight MLP-LoRA ×3", "midnight_all_x3": "Midnight att+MLP-LoRA ×3",
+    "midnight_x6": "Midnight MLP + att+MLP ×6", "midnight_mlp+phikon_all_x6": "Midnight MLP ×3 + Phikon-v2 att+MLP ×3",
+    "adapted_final_all": "Phikon-v2 ×6 + Midnight ×6", "best_per_encoder_x6": "Midnight att+MLP ×3 + Phikon-v2 att+MLP ×3",
+    "dinov3h_x3": "DINOv3-H+ ×3", "dinov3h_tta_x3": "DINOv3-H+ ×3, TTA", "phikon_all_tta_x3": "Phikon-v2 att+MLP ×3, TTA",
+    "dinov3h+midnight_mlp_x6": "DINOv3-H+ ×3 + Midnight MLP ×3", "dinov3h+midnight_all_x6": "DINOv3-H+ ×3 + Midnight att+MLP ×3",
+    "dinov3h+phikon_all_x6": "DINOv3-H+ ×3 + Phikon-v2 att+MLP ×3",
+    "three_encoders_x9": "DINOv3-H+ + Midnight att+MLP + Phikon-v2 att+MLP ×9",
+    "three_encoders_mlp_midnight_x9": "DINOv3-H+ + Midnight MLP + Phikon-v2 att+MLP ×9",
+    "all_adapted_x15": "All adapted final-configuration models ×15",
+    "three_encoders_tta_x9": "DINOv3-H+ + Midnight att+MLP + Phikon-v2 att+MLP ×9, TTA",
+}
+
+
+def best_model_section(lines: list[str]) -> None:
+    """Declared logit ensembles (validation-selected) and agreement with the individual experts."""
+
+    exp = OUT_ROOT / "experiments"
+    ens = load(exp / "ensembles" / "ensemble_results.json")
+    if ens:
+        sel = ens["_selection"]["selected"]
+        lines += ["## Best-model campaign: declared ensembles", "",
+                  "Mean of member logits, scored by the unchanged evaluator (validation-only threshold rules). "
+                  f"Selection rule: {ens['_selection']['rule']}. Every declared ensemble is listed; the selected "
+                  "one is in bold. Round-2 ensembles were declared after the DINOv3-H+ single models were scored.", "",
+                  "| Ensemble | Validation objective | Det F1 | Joint AMF F1 | Joint AMF AP | Oracle subtype BA | "
+                  "Oracle subtype AUROC | Oracle subtype PR-AUC | Verification AUROC (oracle) |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        order = sorted((k for k in ens if not k.startswith("_")), key=lambda k: -ens[k]["validation"]["objective"])
+        for k in order:
+            v = ens[k]
+            name = ENSEMBLE_LABEL.get(k, k)
+            name = f"**{name}**" if k == sel else name
+            t, o = v["test"], v["oracle_subtype_test"]
+            lines.append(f"| {name} | {v['validation']['objective']:.4f} | {t['det_f1']:.3f} | {t['amf_f1']:.3f} | "
+                         f"{v['test_joint_amf_ap']:.3f} | {o['balanced_accuracy']:.3f} | {o['auroc']:.3f} | "
+                         f"{o['pr_auc']:.3f} | {v['oracle_verification_test']['auroc']:.3f} |")
+        ci = ens[sel]["ci95_specimen_bootstrap"]
+        lines += ["", "Selected ensemble, specimen-level 95% CIs (2,000 resamples): "
+                  + "; ".join(f"{k.replace('_', ' ')} [{a:.3f}, {b:.3f}]" for k, (a, b) in ci.items()) + ".", ""]
+        for ref in ("midnight_mlp", "dinov3h_all"):
+            c = ens[sel].get(f"paired_vs_{ref}")
+            if c:
+                lines.append(f"Selected ensemble minus the seed-averaged `{ref}` single models: "
+                             + "; ".join(f"{k.replace('_', ' ')} {d['estimate']:+.3f} [{d['ci95'][0]:+.3f}, {d['ci95'][1]:+.3f}]"
+                                         for k, d in c.items() if k != "_meta") + ".")
+        lines.append("")
+    hc = load(exp / "human_ceiling.json")
+    if hc:
+        e = hc["expert1_vs_expert2"]["ref_expert1"]
+        lines += ["## Atypia: model versus the individual experts (test mitoses)", "",
+                  f"{hc['n']} test mitoses ({hc['n_atypical']} atypical by majority). Expert 1 and expert 2 label every "
+                  f"figure; expert 3 labels {hc['expert3_labelled']}. All raters agree on "
+                  f"{hc['unanimous_fraction']:.1%}.", "",
+                  "| Rater or model | κ vs expert 1 | κ vs expert 2 | κ vs majority | BA vs majority | AUROC vs majority | "
+                  "AUROC, unanimous figures | BA, unanimous figures |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|",
+                  f"| Expert 1 | – | {e['kappa']:.3f} | {hc['experts_vs_majority']['expert1']['kappa']:.3f} | "
+                  f"{hc['experts_vs_majority']['expert1']['balanced_accuracy']:.3f} | – | – | – |",
+                  f"| Expert 2 | {e['kappa']:.3f} | – | {hc['experts_vs_majority']['expert2']['kappa']:.3f} | "
+                  f"{hc['experts_vs_majority']['expert2']['balanced_accuracy']:.3f} | – | – | – |"]
+        for k, v in hc["models"].items():
+            lines.append(f"| `{k}` | {v['vs_expert1']['kappa']:.3f} | {v['vs_expert2']['kappa']:.3f} | "
+                         f"{v['vs_majority']['kappa']:.3f} | {v['vs_majority']['balanced_accuracy']:.3f} | "
+                         f"{v['auroc_vs_majority']:.3f} | {v['auroc_unanimous_only']:.3f} | {v['ba_unanimous_only']:.3f} |")
+        lines += ["", "Experts' agreement with the majority is optimistic: their own vote is part of it.", ""]
+        best = list(hc["models"])[-1]
+        v = hc["models"][best]
+        fig, ax = plt.subplots(figsize=(7.5, 2.6))
+        labels = ["Expert 1 vs expert 2", "Model vs expert 1", "Model vs expert 2"]
+        vals = [e["kappa"], v["vs_expert1"]["kappa"], v["vs_expert2"]["kappa"]]
+        y = np.arange(3)
+        ax.barh(y, vals, color=[BLUE, ORANGE, ORANGE], height=0.55)
+        for yy, val in zip(y, vals, strict=True):
+            ax.text(val + 0.01, yy, f"κ = {val:.2f}", va="center", fontsize=9, color=INK)
+        ax.set_yticks(y, labels)
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1)
+        ax.set_title(f"Atypical vs normal on {hc['n']} test mitoses: the selected model agrees with each pathologist "
+                     "as well as they agree with each other", fontsize=9, loc="left")
+        fig.savefig(FIG / "model_vs_experts_kappa.png")
+        plt.close(fig)
 
 
 # --------------------------------------------------------------------------- LOTO
@@ -468,6 +566,7 @@ def main() -> int:
     probe_section(lines)
     lora = lora_section(lines)
     scaling_section(lines)
+    best_model_section(lines)
     loto_section(lines, lora)
     calibration_section(lines)
     gallery()

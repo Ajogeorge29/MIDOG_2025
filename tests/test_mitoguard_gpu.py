@@ -93,3 +93,17 @@ def test_fixed_predictor_returns_logits_in_request_order() -> None:
     assert lm.tolist() == [3.0, 1.0] and la.tolist() == [-3.0, -1.0]
     with pytest.raises(RuntimeError):
         pred(None, np.array([3]), context_override=np.zeros(1))
+
+
+def test_vote_fractions_follow_matched_ground_truth() -> None:
+    pytest.importorskip("torch")
+    from midog2025.mitoguard.gpu_lora import vote_fractions
+
+    track2 = pd.DataFrame({"image_id": ["1.png", "2.png"], "expert1": ["AMF", "NMF"],
+                           "expert2": ["NMF", "NMF"], "expert3": ["AMF", None]})
+    objects = pd.DataFrame({"object_id": [10, 11, 12], "t2_image_id": ["1.png", "2.png", None]})
+    cand = pd.DataFrame({"source": ["annotation", "annotation", "annotation", "proposal", "proposal"],
+                         "object_id": [10, 11, 12, -1, -1], "gt_object_id": [-1, -1, -1, 10, -1],
+                         "subtype_label": [1, 0, -1, 1, -1], "is_mitosis": [1, 1, 0, 1, 0]})
+    frac = vote_fractions(cand, objects, track2)
+    assert np.allclose(frac, [2 / 3, 0.0, 0.0, 2 / 3, 0.0])
