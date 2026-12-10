@@ -271,7 +271,9 @@ def scaling_section(lines: list[str]) -> None:
                ("Midnight ViT-g/14, LoRA on MLP", exp / "lora_midnight" / "ablation_results.json"),
                ("Midnight ViT-g/14, LoRA on attention + MLP", exp / "lora_midnight_all" / "ablation_results.json"),
                ("DINOv3 ViT-H+/16 (natural images), LoRA on attention + MLP",
-                exp / "lora_dinov3_vith16plus_all" / "ablation_results.json")]
+                exp / "lora_dinov3_vith16plus_all" / "ablation_results.json"),
+               ("DINOv3 ViT-H+/16, LoRA on attention + MLP, trained on expert vote fractions",
+                exp / "lora_dinov3_vith16plus_all_soft" / "ablation_results.json")]
     final = "ctx_gate_drop50"  # validation-selected final configuration of the primary LoRA family
     rows = []
     for label, path in systems:
@@ -310,7 +312,9 @@ def scaling_section(lines: list[str]) -> None:
                  ("DINOv3 ViT-H+/16 (attention + MLP LoRA) vs Midnight ViT-g/14 (MLP LoRA)",
                   exp / "lora_dinov3_vith16plus_all" / "contrast_vs_lora_midnight.json"),
                  ("DINOv3 ViT-H+/16 vs Midnight ViT-g/14 (both attention + MLP LoRA)",
-                  exp / "lora_dinov3_vith16plus_all" / "contrast_vs_lora_midnight_all.json")]
+                  exp / "lora_dinov3_vith16plus_all" / "contrast_vs_lora_midnight_all.json"),
+                 ("DINOv3 ViT-H+/16: trained on expert vote fractions vs majority labels",
+                  exp / "lora_dinov3_vith16plus_all_soft" / "contrast_vs_lora_dinov3_vith16plus_all.json")]
     found = [(label, load(path)) for label, path in contrasts if load(path)]
     if found:
         def cell(d: dict, digits: int = 3) -> str:
@@ -370,6 +374,9 @@ ENSEMBLE_LABEL = {
     "three_encoders_mlp_midnight_x9": "DINOv3-H+ + Midnight MLP + Phikon-v2 att+MLP ×9",
     "all_adapted_x15": "All adapted final-configuration models ×15",
     "three_encoders_tta_x9": "DINOv3-H+ + Midnight att+MLP + Phikon-v2 att+MLP ×9, TTA",
+    "dinov3h_soft_x3": "DINOv3-H+ vote-trained ×3", "dinov3h_soft_tta_x3": "DINOv3-H+ vote-trained ×3, TTA",
+    "dinov3h_hard+soft_tta_x6": "DINOv3-H+ majority- + vote-trained ×6, TTA",
+    "three_encoders_soft_tta_x9": "DINOv3-H+ vote-trained + Midnight att+MLP + Phikon-v2 att+MLP ×9, TTA",
 }
 
 
@@ -383,7 +390,8 @@ def best_model_section(lines: list[str]) -> None:
         lines += ["## Best-model campaign: declared ensembles", "",
                   "Mean of member logits, scored by the unchanged evaluator (validation-only threshold rules). "
                   f"Selection rule: {ens['_selection']['rule']}. Every declared ensemble is listed; the selected "
-                  "one is in bold. Round-2 ensembles were declared after the DINOv3-H+ single models were scored.", "",
+                  "one is in bold. Round-2 ensembles were declared after the DINOv3-H+ single models were scored; "
+                  "round-3 ensembles (vote-trained members) after two vote-trained single models were scored.", "",
                   "| Ensemble | Validation objective | Det F1 | Joint AMF F1 | Joint AMF AP | Oracle subtype BA | "
                   "Oracle subtype AUROC | Oracle subtype PR-AUC | Verification AUROC (oracle) |",
                   "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]

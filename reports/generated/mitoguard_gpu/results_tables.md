@@ -103,7 +103,9 @@ Joint AMF AP and oracle subtype PR-AUC are threshold-free.
 | Phikon-v2 ViT-L/16, LoRA on MLP (primary) | A6 gate + drop 0.5 | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.506 ± 0.009 | 0.823 ± 0.011 | 0.904 ± 0.005 | 0.676 ± 0.006 | 0.949 |
 | Phikon-v2 ViT-L/16, LoRA on attention + MLP | A6 gate + drop 0.5 | 3 | 0.829 ± 0.003 | 0.521 ± 0.014 | 0.533 ± 0.005 | 0.834 ± 0.007 | 0.921 ± 0.001 | 0.702 ± 0.009 | 0.951 |
 | Midnight ViT-g/14, LoRA on MLP | A6 gate + drop 0.5 | 3 | 0.827 ± 0.003 | 0.564 ± 0.021 | 0.584 ± 0.019 | 0.854 ± 0.009 | 0.928 ± 0.002 | 0.752 ± 0.003 | 0.950 |
+| Midnight ViT-g/14, LoRA on attention + MLP | A6 gate + drop 0.5 | 3 | 0.829 ± 0.003 | 0.561 ± 0.006 | 0.585 ± 0.034 | 0.856 ± 0.020 | 0.932 ± 0.001 | 0.754 ± 0.010 | 0.952 |
 | DINOv3 ViT-H+/16 (natural images), LoRA on attention + MLP | A6 gate + drop 0.5 | 3 | 0.836 ± 0.005 | 0.612 ± 0.011 | 0.650 ± 0.021 | 0.882 ± 0.012 | 0.953 ± 0.005 | 0.815 ± 0.009 | 0.959 |
+| DINOv3 ViT-H+/16, LoRA on attention + MLP, trained on expert vote fractions | A6 gate + drop 0.5 | 3 | 0.840 ± 0.002 | 0.622 ± 0.023 | 0.674 ± 0.010 | 0.889 ± 0.005 | 0.958 ± 0.003 | 0.827 ± 0.009 | 0.961 |
 
 ### Paired contrasts of the final configuration (`ctx_gate_drop50`)
 
@@ -114,27 +116,44 @@ Specimen-level paired bootstrap over the 76 test ROIs (2,000 resamples; seeds av
 | Phikon-v2: LoRA on attention + MLP vs MLP only | 3 vs 3 | +0.009 [-0.005, +0.027], p 0.119 | +0.001 [-0.003, +0.007], p 0.290 | +0.011 [+0.000, +0.024], p 0.021 | +0.016 [+0.010, +0.025], p < 0.0005 | +3.3 [-8.7, +14.3], p 0.320 |
 | MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 3 vs 3 | +0.052 [+0.026, +0.084], p 0.0005 | -0.001 [-0.008, +0.007], p 0.573 | +0.030 [+0.009, +0.052], p 0.005 | +0.023 [+0.011, +0.038], p < 0.0005 | -7.0 [-21.3, +6.3], p 0.841 |
 | Midnight ViT-g/14 (MLP LoRA) vs Phikon-v2 ViT-L/16 (attention + MLP LoRA) | 3 vs 3 | +0.043 [+0.015, +0.075], p 0.003 | -0.002 [-0.009, +0.005], p 0.732 | +0.019 [-0.001, +0.039], p 0.026 | +0.007 [-0.003, +0.017], p 0.100 | -10.3 [-26.3, +5.7], p 0.897 |
+| Midnight ViT-g/14: LoRA on attention + MLP vs MLP only | 3 vs 3 | -0.003 [-0.021, +0.014], p 0.624 | +0.002 [-0.003, +0.007], p 0.234 | +0.002 [-0.009, +0.014], p 0.337 | +0.004 [-0.004, +0.011], p 0.142 | +4.0 [-7.3, +16.0], p 0.258 |
+| Attention + MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 3 vs 3 | +0.041 [+0.009, +0.072], p 0.006 | -0.000 [-0.006, +0.006], p 0.512 | +0.021 [+0.005, +0.038], p 0.0045 | +0.011 [-0.000, +0.021], p 0.028 | -6.3 [-25.0, +12.7], p 0.741 |
 | Attention + MLP LoRA: DINOv3 ViT-H+/16 vs Phikon-v2 ViT-L/16 | 3 vs 3 | +0.091 [+0.056, +0.130], p < 0.0005 | +0.007 [-0.001, +0.016], p 0.042 | +0.048 [+0.029, +0.072], p < 0.0005 | +0.032 [+0.021, +0.044], p < 0.0005 | +3.3 [-14.3, +23.3], p 0.367 |
 | DINOv3 ViT-H+/16 (attention + MLP LoRA) vs Midnight ViT-g/14 (MLP LoRA) | 3 vs 3 | +0.048 [+0.019, +0.080], p 0.0025 | +0.009 [-0.000, +0.020], p 0.026 | +0.029 [+0.008, +0.052], p 0.0025 | +0.025 [+0.013, +0.039], p < 0.0005 | +13.7 [-4.7, +32.7], p 0.072 |
+| DINOv3 ViT-H+/16 vs Midnight ViT-g/14 (both attention + MLP LoRA) | 3 vs 3 | +0.051 [+0.019, +0.085], p 0.0015 | +0.007 [-0.002, +0.017], p 0.060 | +0.026 [+0.006, +0.050], p 0.006 | +0.022 [+0.009, +0.036], p < 0.0005 | +9.7 [-8.7, +29.0], p 0.154 |
+| DINOv3 ViT-H+/16: trained on expert vote fractions vs majority labels | 3 vs 3 | +0.010 [-0.015, +0.035], p 0.207 | +0.003 [-0.003, +0.010], p 0.131 | +0.007 [-0.007, +0.018], p 0.174 | +0.004 [+0.000, +0.009], p 0.014 | -7.7 [-17.0, +2.3], p 0.939 |
 
 ## Best-model campaign: declared ensembles
 
-Mean of member logits, scored by the unchanged evaluator (validation-only threshold rules). Selection rule: validation objective = verification AP (validation proposals) + subtype AUROC (validation oracle mitoses) + joint AMF AP (validation proposals); the third term is the precision-recall term recommended in report section 6, because the first two saturate. Every declared ensemble is listed; the selected one is in bold. Round-2 ensembles were declared after the DINOv3-H+ single models were scored.
+Mean of member logits, scored by the unchanged evaluator (validation-only threshold rules). Selection rule: validation objective = verification AP (validation proposals) + subtype AUROC (validation oracle mitoses) + joint AMF AP (validation proposals); the third term is the precision-recall term recommended in report section 6, because the first two saturate. Every declared ensemble is listed; the selected one is in bold. Round-2 ensembles were declared after the DINOv3-H+ single models were scored; round-3 ensembles (vote-trained members) after two vote-trained single models were scored.
 
 | Ensemble | Validation objective | Det F1 | Joint AMF F1 | Joint AMF AP | Oracle subtype BA | Oracle subtype AUROC | Oracle subtype PR-AUC | Verification AUROC (oracle) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **DINOv3-H+ ×3 + Midnight MLP ×3** | 2.6422 | 0.840 | 0.609 | 0.680 | 0.895 | 0.961 | 0.838 | 0.958 |
+| **DINOv3-H+ vote-trained ×3** | 2.6685 | 0.844 | 0.635 | 0.693 | 0.895 | 0.962 | 0.841 | 0.963 |
+| DINOv3-H+ vote-trained ×3, TTA | 2.6671 | 0.846 | 0.627 | 0.701 | 0.903 | 0.966 | 0.854 | 0.963 |
+| DINOv3-H+ majority- + vote-trained ×6, TTA | 2.6663 | 0.841 | 0.631 | 0.707 | 0.905 | 0.968 | 0.862 | 0.963 |
+| DINOv3-H+ ×3, TTA | 2.6423 | 0.844 | 0.637 | 0.690 | 0.890 | 0.966 | 0.851 | 0.961 |
+| DINOv3-H+ ×3 + Midnight MLP ×3 | 2.6422 | 0.840 | 0.609 | 0.680 | 0.895 | 0.961 | 0.838 | 0.958 |
+| DINOv3-H+ vote-trained + Midnight att+MLP + Phikon-v2 att+MLP ×9, TTA | 2.6393 | 0.843 | 0.593 | 0.672 | 0.896 | 0.960 | 0.831 | 0.960 |
+| DINOv3-H+ + Midnight att+MLP + Phikon-v2 att+MLP ×9, TTA | 2.6346 | 0.839 | 0.623 | 0.669 | 0.903 | 0.962 | 0.830 | 0.958 |
 | DINOv3-H+ ×3 | 2.6311 | 0.845 | 0.624 | 0.680 | 0.887 | 0.962 | 0.836 | 0.960 |
+| DINOv3-H+ ×3 + Midnight att+MLP ×3 | 2.6311 | 0.840 | 0.584 | 0.680 | 0.888 | 0.963 | 0.840 | 0.959 |
 | DINOv3-H+ + Midnight MLP + Phikon-v2 att+MLP ×9 | 2.6304 | 0.839 | 0.604 | 0.662 | 0.896 | 0.958 | 0.823 | 0.957 |
 | DINOv3-H+ ×3 + Phikon-v2 att+MLP ×3 | 2.6275 | 0.839 | 0.617 | 0.663 | 0.884 | 0.959 | 0.824 | 0.959 |
+| DINOv3-H+ + Midnight att+MLP + Phikon-v2 att+MLP ×9 | 2.6231 | 0.842 | 0.624 | 0.669 | 0.895 | 0.959 | 0.826 | 0.958 |
+| All adapted final-configuration models ×15 | 2.6135 | 0.838 | 0.605 | 0.650 | 0.878 | 0.954 | 0.810 | 0.956 |
 | Midnight MLP ×3 + Phikon-v2 att+MLP ×3 | 2.5748 | 0.833 | 0.573 | 0.608 | 0.875 | 0.941 | 0.769 | 0.953 |
+| Midnight MLP + att+MLP ×6 | 2.5741 | 0.831 | 0.608 | 0.624 | 0.873 | 0.943 | 0.785 | 0.953 |
+| Phikon-v2 ×6 + Midnight ×6 | 2.5736 | 0.834 | 0.569 | 0.616 | 0.872 | 0.942 | 0.775 | 0.953 |
+| Midnight att+MLP ×3 + Phikon-v2 att+MLP ×3 | 2.5698 | 0.836 | 0.588 | 0.622 | 0.879 | 0.946 | 0.782 | 0.954 |
 | Midnight MLP-LoRA ×3 | 2.5697 | 0.829 | 0.597 | 0.612 | 0.866 | 0.938 | 0.774 | 0.952 |
+| Midnight att+MLP-LoRA ×3 | 2.5582 | 0.835 | 0.588 | 0.624 | 0.871 | 0.944 | 0.783 | 0.954 |
 | Phikon-v2 att+MLP ×3, TTA | 2.5287 | 0.832 | 0.519 | 0.554 | 0.847 | 0.931 | 0.719 | 0.952 |
 
-Selected ensemble, specimen-level 95% CIs (2,000 resamples): detection f1 [0.811, 0.865]; joint amf f1 [0.548, 0.663]; oracle subtype ba [0.868, 0.918]; oracle subtype auroc [0.946, 0.973].
+Selected ensemble, specimen-level 95% CIs (2,000 resamples): detection f1 [0.818, 0.867]; joint amf f1 [0.578, 0.688]; oracle subtype ba [0.870, 0.918]; oracle subtype auroc [0.949, 0.972].
 
-Selected ensemble minus the seed-averaged `midnight_mlp` single models: joint amf f1 +0.045 [+0.016, +0.072]; detection f1 +0.013 [+0.008, +0.019]; fp at matched recall reduction +34.667 [+18.667, +52.333]; oracle subtype ba +0.042 [+0.026, +0.062]; oracle subtype auroc +0.033 [+0.025, +0.043].
-Selected ensemble minus the seed-averaged `dinov3h_all` single models: joint amf f1 -0.003 [-0.033, +0.023]; detection f1 +0.004 [-0.003, +0.011]; fp at matched recall reduction +21.000 [+11.000, +31.667]; oracle subtype ba +0.013 [-0.002, +0.026]; oracle subtype auroc +0.008 [+0.002, +0.013].
+Selected ensemble minus the seed-averaged `midnight_mlp` single models: joint amf f1 +0.072 [+0.029, +0.112]; detection f1 +0.017 [+0.006, +0.030]; fp at matched recall reduction +22.667 [+1.333, +48.333]; oracle subtype ba +0.042 [+0.022, +0.065]; oracle subtype auroc +0.034 [+0.021, +0.049].
+Selected ensemble minus the seed-averaged `dinov3h_all` single models: joint amf f1 +0.023 [-0.015, +0.058]; detection f1 +0.008 [-0.001, +0.017]; fp at matched recall reduction +9.000 [-1.333, +21.000]; oracle subtype ba +0.013 [+0.000, +0.024]; oracle subtype auroc +0.009 [+0.005, +0.013].
 
 ## Atypia: model versus the individual experts (test mitoses)
 
@@ -145,9 +164,8 @@ Selected ensemble minus the seed-averaged `dinov3h_all` single models: joint amf
 | Expert 1 | – | 0.545 | 0.789 | 0.865 | – | – | – |
 | Expert 2 | 0.545 | – | 0.731 | 0.920 | – | – | – |
 | `lora_midnight/ctx_gate_drop50__seed0` | 0.445 | 0.522 | 0.513 | 0.846 | 0.927 | 0.960 | 0.895 |
-| `ensembles/midnight_mlp_x3` | 0.503 | 0.567 | 0.585 | 0.866 | 0.938 | 0.970 | 0.907 |
 | `ensembles/dinov3h_x3` | 0.458 | 0.565 | 0.582 | 0.887 | 0.962 | 0.984 | 0.915 |
-| `ensembles/dinov3h+midnight_mlp_x6` | 0.543 | 0.609 | 0.664 | 0.895 | 0.961 | 0.985 | 0.931 |
+| `ensembles/dinov3h_soft_x3` | 0.527 | 0.603 | 0.644 | 0.895 | 0.962 | 0.985 | 0.926 |
 
 Experts' agreement with the majority is optimistic: their own vote is part of it.
 

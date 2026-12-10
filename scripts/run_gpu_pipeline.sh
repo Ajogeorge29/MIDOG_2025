@@ -61,6 +61,30 @@ FINAL="$("$PY" -c "import json,os; print(json.load(open(os.environ['MITOGUARD_OU
 "$PY" -m midog2025.mitoguard.gpu_lora --backbone midnight --lora-scope mlp --stage compare --variants "$FINAL" --seeds 0,1,2 --against "lora_$BACKBONE"
 "$PY" -m midog2025.mitoguard.gpu_lora --backbone midnight --lora-scope mlp --stage compare --variants "$FINAL" --seeds 0,1,2 --against "lora_${BACKBONE}_all"
 
+# Best-model campaign (report §3.10). Run at most two GPU jobs at a time (three exhausted 24 GB).
+# Midnight with attention + MLP adapters; DINOv3 ViT-H+/16 with attention + MLP adapters, trained on the majority
+# label and on the experts' vote fractions (--soft-labels); paired contrasts on CPU.
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone midnight --lora-scope all --grad-checkpoint --variants "$FINAL" --seeds 0,1,2 --stage variants
+"$PY" -m midog2025.mitoguard.features --subset annotation --backbone dinov3_vith16plus --views context --workers 8 --batch 64
+"$PY" -m midog2025.mitoguard.features --subset proposal --backbone dinov3_vith16plus --views local,context --workers 8 --batch 64
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone dinov3_vith16plus --lora-scope all --grad-checkpoint --variants "$FINAL" --seeds 0,1,2 --stage variants
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone dinov3_vith16plus --lora-scope all --soft-labels --grad-checkpoint --variants "$FINAL" --seeds 0,1,2 --stage variants
+for against in lora_midnight "lora_${BACKBONE}_all"; do
+  "$PY" -m midog2025.mitoguard.gpu_lora --backbone midnight --lora-scope all --stage compare --variants "$FINAL" --seeds 0,1,2 --against "$against"
+done
+for against in "lora_${BACKBONE}_all" lora_midnight lora_midnight_all; do
+  "$PY" -m midog2025.mitoguard.gpu_lora --backbone dinov3_vith16plus --lora-scope all --stage compare --variants "$FINAL" --seeds 0,1,2 --against "$against"
+done
+"$PY" -m midog2025.mitoguard.gpu_lora --backbone dinov3_vith16plus --lora-scope all --soft-labels --stage compare --variants "$FINAL" --seeds 0,1,2 --against lora_dinov3_vith16plus_all
+# 8-way dihedral test-time augmentation of the saved models, then the declared logit ensembles (validation-selected)
+# and agreement with the individual experts.
+"$PY" -m midog2025.mitoguard.gpu_tta --backbone "$BACKBONE" --lora-scope all
+"$PY" -m midog2025.mitoguard.gpu_tta --backbone midnight --lora-scope all
+"$PY" -m midog2025.mitoguard.gpu_tta --backbone dinov3_vith16plus --lora-scope all
+"$PY" -m midog2025.mitoguard.gpu_tta --backbone dinov3_vith16plus --lora-scope all --soft-labels
+"$PY" -m midog2025.mitoguard.gpu_ensemble
+"$PY" -m midog2025.mitoguard.human_ceiling --models "lora_midnight/${FINAL}__seed0,ensembles/dinov3h_x3,ensembles/dinov3h_soft_x3"
+
 # Frozen large-encoder suite with the laptop run's own experiment code (cheap heads).
 "$PY" -m midog2025.mitoguard.experiments --backbone "$BACKBONE" --stage core
 "$PY" -m midog2025.mitoguard.experiments --backbone "$BACKBONE" --stage followups

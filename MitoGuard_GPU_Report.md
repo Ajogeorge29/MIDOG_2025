@@ -2,7 +2,7 @@
 
 **Executes:** `MitoGuard_Final_Research_Methodology.md` v2.0, Gates A–F, with the preregistered primary ablations (A1–A6, A12) re-run on a large, adapted encoder. Follows up the laptop-scale run in `MitoGuard_Execution_Report.md`.
 
-**Run dates:** 27 November – 10 December 2026 · **Hardware:** 1 × NVIDIA RTX A5000 (24 GB), 16 CPU cores, 62 GB RAM
+**Run dates:** 27 November – 11 December 2026 · **Hardware:** 1 × NVIDIA RTX A5000 (24 GB), 16 CPU cores, 62 GB RAM
 
 **Data:** MIDOG++ (503 released ROIs) + MIDOG 2025 Atypical Training Set. Same frozen split as the laptop run (300 train / 77 validation / 50 calibration / 76 test ROIs).
 
@@ -12,19 +12,19 @@
 
 ## 1. Bottom line
 
-**Best model.** The validation-selected model is a six-model ensemble: adapted DINOv3-H+ (3 seeds) and adapted Midnight (3 seeds), with logits averaged. On the 76 held-out test ROIs:
+**Best model.** The validation-selected model is adapted DINOv3-H+ trained on the experts' vote fractions: three seeds, with logits averaged. On the 76 held-out test ROIs:
 
 | Metric (test) | Selected model | 95% CI | Before the best-model campaign |
 |---|---:|---|---:|
-| Atypical vs normal AUROC | **0.961** | 0.946–0.973 | 0.928 |
-| Atypical vs normal balanced accuracy | **0.895** | 0.868–0.918 | 0.854 |
-| Mitosis vs mimic AUROC | **0.958** | – | 0.950 |
-| Mitosis detection F1 | 0.840 | 0.811–0.865 | 0.835 |
-| Joint atypical-mitosis F1 (detect and classify) | 0.609 | 0.548–0.663 | 0.564 |
+| Atypical vs normal AUROC | **0.962** | 0.949–0.972 | 0.928 |
+| Atypical vs normal balanced accuracy | **0.895** | 0.870–0.918 | 0.854 |
+| Mitosis vs mimic AUROC | **0.963** | – | 0.950 |
+| Mitosis detection F1 | **0.844** | 0.818–0.867 | 0.835 |
+| Joint atypical-mitosis F1 (detect and classify) | **0.635** | 0.578–0.688 | 0.564 |
 
-- **Expert level on atypia.** On the test mitoses, the two pathologists who labelled every figure agree with each other at Cohen's κ 0.545. The model agrees with them at κ 0.54 and 0.61.
+- **Expert level on atypia.** On the test mitoses, the two pathologists who labelled every figure agree with each other at Cohen's κ 0.545. The model agrees with them at κ 0.53 and 0.60.
 - **Only the AUROC targets can reach 0.95 honestly.** Balanced accuracy and detection F1 are capped by how often pathologists disagree on the labels themselves (§3.10).
-- **Selection used validation only.** Every declared ensemble is reported, including those that score higher on test than the selected one.
+- **Selection used validation only.** Every declared ensemble is reported, including those that score higher on test than the selected one. The best of those (the same models plus the majority-trained ones, with test-time augmentation) reaches AUROC 0.968 and balanced accuracy 0.905. That is inside the selected model's confidence intervals and was not chosen.
 
 1. **The detector improved from F1 0.636 to 0.835 on test.** At the same 95%-recall proposal floor, it produces 2,554 test proposals instead of 19,597 (7.7× fewer).
 2. **Adapting the encoder is what makes atypia learnable; scaling a frozen encoder is not.** With LoRA-adapted Phikon-v2 (ViT-L, pathology-pretrained), results over three seeds are:
@@ -44,7 +44,8 @@
 7. **An adapted natural-image encoder is the best atypia encoder.** DINOv3 ViT-H+/16, pretrained on natural images and adapted with attention + MLP LoRA (3 seeds), scores higher than both pathology encoders:
    - subtype AUROC **0.953**, balanced accuracy **0.882**, joint AMF F1 **0.612**;
    - versus Phikon-v2 with the same adapters: joint AMF F1 +0.091 [+0.056, +0.130], AUROC +0.032 [+0.021, +0.044];
-   - versus Midnight (MLP adapters): joint AMF F1 +0.048 [+0.019, +0.080].
+   - versus Midnight (MLP adapters): joint AMF F1 +0.048 [+0.019, +0.080]; versus Midnight with the same attention + MLP adapters: +0.051 [+0.019, +0.085].
+   - Training it on the experts' vote fractions instead of the majority label adds AUROC +0.004 [+0.0004, +0.009] (3 seeds against 3).
 
    Frozen, it was also the best subtype probe (§3.2), and the MIDOG 2025 Track 2 winner used the same encoder. Pathology pretraining helps mitosis-versus-mimic discrimination when the encoder is frozen; it does not decide atypia once the encoder is adapted.
 8. **Verification probabilities are calibrated without post-hoc scaling** (ECE 0.028). Subtype probabilities are not, and temperature scaling does not fix them (ECE 0.072 → 0.087).
@@ -56,7 +57,7 @@ Under decision rule §14 the outcome is unchanged with the large adapted encoder
 **Disclosures.**
 - The adapters in the reported family sit on the MLP projections only, not on attention (§5). I re-ran the final configuration with adapters on attention as well (3 seeds). Subtype AUROC rose by 0.016 (95% CI 0.010–0.025), and no conclusion changed (§3.5).
 - The adapted-Midnight run was planned as one seed. Seeds 1–2 were added after seed 0 finished, because one seed cannot carry a claim about scale; all three are reported. The gain shrank from +0.070 (seed 0 alone) to +0.052 (3 seeds), but held (§3.5).
-- The best-model campaign (§3.10) was added after the results above, to find the strongest model the data support. Its ensembles were declared in two rounds. The second round was declared after the DINOv3-H+ single models had been scored on test. Selection is by a validation objective only, and every declared ensemble is reported.
+- The best-model campaign (§3.10) was added after the results above, to find the strongest model the data support. Its ensembles were declared in three rounds. The second round was declared after the DINOv3-H+ single models had been scored on test. The third, with vote-trained members, was declared after two of the three vote-trained models had been scored, and was committed to git before it was scored. Selection is by a validation objective only, and every declared ensemble is reported.
 
 ## 2. What changed relative to the laptop run
 
@@ -68,7 +69,7 @@ Under decision rule §14 the outcome is unchanged with the large adapted encoder
 | Seeds | 3 (heads only) | 3 (adapters and heads) → 21 adapted models |
 | Encoder comparison (A10) | 2 ViT-S encoders | 6 encoders from 21 M to 1.1 B parameters (linear probes), plus the full frozen-feature suite on Midnight and Phikon-v2 |
 | LOTO | Frozen DINOv3 heads | One adapted encoder per held-out tumour and seed (21 models) |
-| Follow-ups of the final configuration | – | Phikon-v2 with adapters on attention + MLP (3 seeds); Midnight ViT-g/14 with the primary MLP adapters (3 seeds) and with attention + MLP adapters; DINOv3 ViT-H+/16 with attention + MLP adapters (3 seeds) |
+| Follow-ups of the final configuration | – | Phikon-v2 with adapters on attention + MLP (3 seeds); Midnight ViT-g/14 with the primary MLP adapters and with attention + MLP adapters (3 seeds each); DINOv3 ViT-H+/16 with attention + MLP adapters, trained on majority labels and on expert vote fractions (3 seeds each) |
 | Best-model campaign | – | Declared logit ensembles selected on validation, 8-way dihedral test-time augmentation, training on the experts' vote fraction, and agreement with the individual experts (§3.10) |
 
 **Unchanged, so numbers are directly comparable:**
@@ -173,7 +174,9 @@ All rows use the validation-selected final configuration (context gate, dropout 
 | Phikon-v2 ViT-L/16, 0.3 B | **LoRA, MLP (primary family)** | 3 | 0.828 ± 0.003 | 0.512 ± 0.007 | 0.506 ± 0.009 | 0.823 ± 0.011 | 0.904 ± 0.005 |
 | Phikon-v2 ViT-L/16, 0.3 B | **LoRA, attention + MLP** | 3 | 0.829 ± 0.003 | 0.521 ± 0.014 | 0.533 ± 0.005 | 0.834 ± 0.007 | 0.921 ± 0.001 |
 | Midnight ViT-g/14, 1.1 B | **LoRA, MLP** | 3 | 0.827 ± 0.003 | 0.564 ± 0.021 | 0.584 ± 0.019 | 0.854 ± 0.009 | 0.928 ± 0.002 |
-| DINOv3 ViT-H+/16, 0.84 B (natural images) | **LoRA, attention + MLP** | 3 | 0.836 ± 0.005 | **0.612 ± 0.011** | **0.650 ± 0.021** | **0.882 ± 0.012** | **0.953 ± 0.005** |
+| Midnight ViT-g/14, 1.1 B | **LoRA, attention + MLP** | 3 | 0.829 ± 0.003 | 0.561 ± 0.006 | 0.585 ± 0.034 | 0.856 ± 0.020 | 0.932 ± 0.001 |
+| DINOv3 ViT-H+/16, 0.84 B (natural images) | **LoRA, attention + MLP** | 3 | 0.836 ± 0.005 | 0.612 ± 0.011 | 0.650 ± 0.021 | 0.882 ± 0.012 | 0.953 ± 0.005 |
+| DINOv3 ViT-H+/16, 0.84 B (natural images) | **LoRA, attention + MLP; trained on expert votes** | 3 | 0.840 ± 0.002 | **0.622 ± 0.023** | **0.674 ± 0.010** | **0.889 ± 0.005** | **0.958 ± 0.003** |
 
 Frozen rows are three head seeds on one fixed encoder; LoRA rows are seeds of the whole adapted model. Joint AMF AP is the threshold-free counterpart of joint AMF F1.
 
@@ -188,6 +191,10 @@ Paired contrasts use the specimen-level bootstrap of §3.3 (seeds averaged withi
 | Midnight ViT-g/14 (MLP LoRA) vs Phikon-v2 (attention + MLP LoRA) | 3 vs 3 | **+0.043 [+0.015, +0.075]** | −0.002 [−0.009, +0.005] | +0.019 [−0.001, +0.039] | +0.007 [−0.003, +0.017] | −10 [−26, +6] |
 | Attention + MLP LoRA: DINOv3 ViT-H+/16 vs Phikon-v2 ViT-L/16 | 3 vs 3 | **+0.091 [+0.056, +0.130]** | +0.007 [−0.001, +0.016] | **+0.048 [+0.029, +0.072]** | **+0.032 [+0.021, +0.044]** | +3 [−14, +23] |
 | DINOv3 ViT-H+/16 (attention + MLP LoRA) vs Midnight ViT-g/14 (MLP LoRA) | 3 vs 3 | **+0.048 [+0.019, +0.080]** | +0.009 [−0.000, +0.020] | **+0.029 [+0.008, +0.052]** | **+0.025 [+0.013, +0.039]** | +14 [−5, +33] |
+| Midnight ViT-g/14: attention + MLP vs MLP-only | 3 vs 3 | −0.003 [−0.021, +0.014] | +0.002 [−0.003, +0.007] | +0.002 [−0.009, +0.014] | +0.004 [−0.004, +0.011] | +4 [−7, +16] |
+| Attention + MLP LoRA: Midnight ViT-g/14 vs Phikon-v2 ViT-L/16 | 3 vs 3 | **+0.041 [+0.009, +0.072]** | −0.000 [−0.006, +0.006] | **+0.022 [+0.005, +0.038]** | +0.011 [−0.000, +0.021] | −6 [−25, +13] |
+| Attention + MLP LoRA: DINOv3 ViT-H+/16 vs Midnight ViT-g/14 | 3 vs 3 | **+0.051 [+0.019, +0.085]** | +0.007 [−0.002, +0.017] | **+0.026 [+0.006, +0.050]** | **+0.022 [+0.009, +0.036]** | +10 [−9, +29] |
+| DINOv3 ViT-H+/16: trained on expert votes vs majority labels | 3 vs 3 | +0.010 [−0.016, +0.035] | +0.003 [−0.003, +0.010] | +0.007 [−0.007, +0.018] | **+0.004 [+0.0004, +0.009]** | −8 [−17, +2] |
 
 Bold marks a 95% CI that excludes zero. A negative "FPs removed" means more false positives.
 
@@ -206,7 +213,7 @@ End-to-end joint AMF F1 (+0.009) and detection F1 (+0.001) do not change signifi
 
 Frozen, the larger encoder did not help atypia at all. Adapted, it helps the atypia arm, but not mitosis verification. Three checks support the result:
 - **Seeds.** All three Midnight seeds (joint AMF F1 0.541–0.582) score above all six Phikon-v2 runs (0.503–0.533). Seed 0 was the best of the three, which is why the estimate fell from +0.070 to +0.052 when seeds 1–2 were added.
-- **Adapter placement.** Midnight with MLP adapters also beats Phikon-v2 with attention + MLP adapters on joint AMF F1: +0.043 [+0.015, +0.075]. The gain is therefore not an artefact of the MLP-only placement.
+- **Adapter placement.** Midnight with MLP adapters also beats Phikon-v2 with attention + MLP adapters on joint AMF F1: +0.043 [+0.015, +0.075]. With attention + MLP adapters on both encoders (3 seeds each) the gain is the same: +0.041 [+0.009, +0.072]. It is therefore not an artefact of the MLP-only placement. For Midnight itself, adding attention adapters changes nothing measurable: AUROC +0.004 [−0.004, +0.011], joint AMF F1 −0.003 [−0.021, +0.014].
 - **Not threshold luck.** The threshold-free measures agree. Joint AMF AP is 0.584, against 0.506 (MLP) and 0.533 (attention + MLP). Oracle subtype PR-AUC is 0.752, against 0.676 and 0.702.
 
 Two caveats remain:
@@ -220,6 +227,14 @@ It is the strongest encoder on every atypia measure:
 - **Against Midnight (MLP adapters):** joint AMF F1 +0.048 [+0.019, +0.080], AUROC +0.025 [+0.013, +0.039].
 - **Selection could see it.** Its validation composite (1.890–1.901) is above every other family (Midnight 1.857–1.865), so validation-based selection would have picked it without looking at test.
 - **Detection improves slightly** (F1 0.836 against 0.827–0.829), and the context shortcut stays small: 1.1–2.2% of mitoses flip to "reject" under background context.
+- **Against Midnight with the same attention + MLP adapters:** joint AMF F1 +0.051 [+0.019, +0.085], AUROC +0.022 [+0.009, +0.036].
+
+**Training on the experts' votes (3 seeds).** Track 2 labels are a vote of two or three experts. The default subtype target is the majority label (0 or 1). The vote-trained models use the fraction of experts who called the figure atypical instead (0, ⅓, ⅔ or 1), so a disputed figure carries a soft target. Everything else is unchanged, including evaluation against the majority label. On DINOv3-H+ with attention + MLP adapters:
+- AUROC rises by a small but consistent amount: +0.004 [+0.0004, +0.009]. Balanced accuracy (+0.007), joint AMF F1 (+0.010) and detection F1 (+0.003) move in the same direction, but none of those changes is significant.
+- Validation saw the gain too: the validation composite is 1.904–1.905, above all three majority-trained seeds (1.890–1.901).
+- Seeds vary less (subtype balanced accuracy ± 0.005 against ± 0.012), and the context shortcut shrinks: 0.6% of mitoses flip to "reject" under background context (seed 0), against 2.2%.
+
+The step was added during the best-model campaign (§3.10), after the majority-trained DINOv3-H+ models had been scored.
 
 The scale story therefore needs a qualifier. Frozen, pathology pretraining and size help mitosis-versus-mimic discrimination (§3.2). Adapted, the best atypia encoder here is a general-purpose one; scale and pathology pretraining do not order the encoders.
 
@@ -325,7 +340,7 @@ The exported predictions are in `final_test_predictions.csv` (one row per test p
 ### 3.10 Best-model campaign: ensembles, test-time augmentation and agreement with pathologists
 
 This section asks how strong a model the data honestly support. Three rules kept test out of every choice:
-- **Declared ensembles.** Ensembles were declared before scoring, in two rounds (the second after the DINOv3-H+ single models were scored), and every one is reported.
+- **Declared ensembles.** Ensembles were declared before scoring, in three rounds, and every one is reported. Round 2 was declared after the DINOv3-H+ single models were scored. Round 3, with the vote-trained models, was declared after two of them were scored and committed to git before scoring.
 - **Same evaluator.** An ensemble averages its members' logits. The unchanged evaluator sets every threshold on validation.
 - **Validation objective.** Selection maximises verification AP + subtype AUROC + joint AMF AP on validation. The third term is the precision–recall term recommended in §6, because the first two saturate (§3.5).
 
@@ -333,30 +348,48 @@ This section asks how strong a model the data honestly support. Three rules kept
 
 | Ensemble (models) | Round | Validation objective | Subtype AUROC | Subtype BA | Subtype PR-AUC | Detection F1 | Joint AMF F1 | Mitosis-vs-mimic AUROC |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **DINOv3-H+ ×3 + Midnight MLP ×3** | 2 | **2.642** | **0.961** | **0.895** | 0.838 | 0.840 | 0.609 | 0.958 |
+| **DINOv3-H+ vote-trained ×3** | 3 | **2.669** | **0.962** | **0.895** | **0.841** | **0.844** | **0.635** | **0.963** |
+| DINOv3-H+ vote-trained ×3, TTA | 3 | 2.667 | 0.966 | 0.903 | 0.854 | 0.846 | 0.627 | 0.963 |
+| DINOv3-H+ majority- + vote-trained ×6, TTA | 3 | 2.666 | 0.968 | 0.905 | 0.862 | 0.841 | 0.631 | 0.963 |
+| DINOv3-H+ ×3, TTA | 2 | 2.642 | 0.966 | 0.890 | 0.851 | 0.844 | 0.637 | 0.961 |
+| DINOv3-H+ ×3 + Midnight MLP ×3 | 2 | 2.642 | 0.961 | 0.895 | 0.838 | 0.840 | 0.609 | 0.958 |
+| DINOv3-H+ vote-trained + Midnight att+MLP + Phikon-v2 att+MLP ×9, TTA | 3 | 2.639 | 0.960 | 0.896 | 0.831 | 0.843 | 0.593 | 0.960 |
+| DINOv3-H+ + Midnight att+MLP + Phikon-v2 att+MLP ×9, TTA | 2 | 2.635 | 0.962 | 0.903 | 0.830 | 0.839 | 0.623 | 0.958 |
 | DINOv3-H+ ×3 | 2 | 2.631 | 0.962 | 0.887 | 0.836 | 0.845 | 0.624 | 0.960 |
+| DINOv3-H+ ×3 + Midnight att+MLP ×3 | 2 | 2.631 | 0.963 | 0.888 | 0.840 | 0.840 | 0.584 | 0.959 |
 | DINOv3-H+ + Midnight MLP + Phikon-v2 att+MLP ×9 | 2 | 2.630 | 0.958 | 0.896 | 0.823 | 0.839 | 0.604 | 0.957 |
 | DINOv3-H+ ×3 + Phikon-v2 att+MLP ×3 | 2 | 2.627 | 0.959 | 0.884 | 0.824 | 0.839 | 0.617 | 0.959 |
+| DINOv3-H+ + Midnight att+MLP + Phikon-v2 att+MLP ×9 | 2 | 2.623 | 0.959 | 0.895 | 0.826 | 0.842 | 0.624 | 0.958 |
+| All adapted final-configuration models ×15 | 2 | 2.614 | 0.954 | 0.878 | 0.810 | 0.838 | 0.605 | 0.956 |
 | Midnight MLP ×3 + Phikon-v2 att+MLP ×3 | 1 | 2.575 | 0.941 | 0.875 | 0.769 | 0.833 | 0.573 | 0.953 |
+| Midnight MLP + att+MLP ×6 | 1 | 2.574 | 0.943 | 0.873 | 0.785 | 0.831 | 0.608 | 0.953 |
+| Phikon-v2 ×6 + Midnight ×6 | 1 | 2.574 | 0.942 | 0.872 | 0.775 | 0.834 | 0.569 | 0.953 |
+| Midnight att+MLP ×3 + Phikon-v2 att+MLP ×3 | 1 | 2.570 | 0.946 | 0.879 | 0.782 | 0.836 | 0.588 | 0.954 |
 | Midnight MLP-LoRA ×3 | 1 | 2.570 | 0.938 | 0.866 | 0.774 | 0.829 | 0.597 | 0.952 |
+| Midnight att+MLP-LoRA ×3 | 1 | 2.558 | 0.944 | 0.871 | 0.783 | 0.835 | 0.588 | 0.954 |
 | Phikon-v2 att+MLP ×3, TTA | 2 | 2.529 | 0.931 | 0.847 | 0.719 | 0.832 | 0.519 | 0.952 |
 
-The selected ensemble against the earlier best model (Midnight with MLP adapters, seed-averaged single models), by specimen-level paired bootstrap:
-- **Atypia:** subtype AUROC +0.033 [+0.025, +0.043]; balanced accuracy +0.042 [+0.026, +0.062].
-- **End to end:** joint AMF F1 +0.045 [+0.016, +0.072]; detection F1 +0.013 [+0.008, +0.019]; 35 fewer false positives at matched recall [19, 52].
+The selected model against the earlier best model (Midnight with MLP adapters, seed-averaged single models), by specimen-level paired bootstrap:
+- **Atypia:** subtype AUROC +0.034 [+0.021, +0.049]; balanced accuracy +0.042 [+0.022, +0.065].
+- **End to end:** joint AMF F1 +0.072 [+0.029, +0.112]; detection F1 +0.017 [+0.006, +0.030]; 23 fewer false positives at matched recall [1, 48].
 
-Against the DINOv3-H+ single models alone, the ensemble adds AUROC +0.008 [+0.002, +0.013] and removes 21 false positives [11, 32]. Balanced accuracy (+0.013 [−0.002, +0.026]) and joint AMF F1 (−0.003 [−0.033, +0.023]) do not change significantly.
+Against the majority-trained DINOv3-H+ single models, it adds AUROC +0.009 [+0.005, +0.014] and balanced accuracy +0.013 [+0.000, +0.024]. Joint AMF F1 (+0.023 [−0.015, +0.058]) and detection F1 (+0.008 [−0.001, +0.017]) do not change significantly.
 
-Two points for reading the table:
+Three points for reading the table:
 - **Seed ensembling** adds about 0.01 AUROC to every family.
-- **Selection did not pick the test-best row.** On test, the DINOv3-H+ seed ensemble has the highest AUROC (0.962) and joint AMF F1 (0.624). Validation preferred adding Midnight, which raises balanced accuracy and removes false positives. The two are within each other's confidence intervals; the report keeps the validation choice.
+- **Every ensemble containing DINOv3-H+ beats every ensemble without it** on the validation objective (2.614–2.669 against 2.529–2.575) and on test AUROC (0.954–0.968 against 0.931–0.946). Adding pathology encoders to a DINOv3-H+ ensemble raised the validation objective once (Midnight MLP, 2.642 against 2.631). It left the objective level once (Midnight attention + MLP) and lowered it in the other six combinations.
+- **Selection did not pick the test-best row.** On test, the vote-trained and majority-trained DINOv3-H+ models together with TTA have the highest AUROC (0.968) and balanced accuracy (0.905). The top three rows are within 0.003 of each other on the validation objective, so validation cannot separate them, and all three lie within each other's confidence intervals. The report keeps the validation choice.
 
-**Test-time augmentation (TTA).** Each crop is scored in its 8 rotations and flips, and the logits are averaged. For Phikon-v2 with attention + MLP adapters (3 seeds), mean per-model values changed as follows:
-- subtype AUROC 0.921 → 0.927
-- balanced accuracy 0.834 → 0.839
-- joint AMF F1 0.521 → 0.526
+**Test-time augmentation (TTA).** Each crop is scored in its 8 rotations and flips, and the logits are averaged. Mean per-model test values (3 seeds each) changed as follows:
 
-The gain is small, in line with the MIDOG 2025 report that TTA gave no relevant gain.
+| Family | Subtype AUROC | Subtype BA | Joint AMF F1 | Detection F1 |
+|---|---|---|---|---|
+| Phikon-v2, attention + MLP LoRA | 0.921 → 0.927 | 0.834 → 0.839 | 0.521 → 0.526 | 0.829 → 0.830 |
+| Midnight, attention + MLP LoRA | 0.932 → 0.941 | 0.856 → 0.879 | 0.561 → 0.572 | 0.829 → 0.828 |
+| DINOv3-H+, attention + MLP LoRA | 0.953 → 0.960 | 0.882 → 0.889 | 0.612 → 0.621 | 0.836 → 0.840 |
+| DINOv3-H+, vote-trained | 0.958 → 0.963 | 0.889 → 0.891 | 0.622 → 0.630 | 0.840 → 0.843 |
+
+TTA raises test AUROC by 0.005–0.009 in every family. Validation does not see the gain: with TTA, the vote-trained ensemble scores 2.667 against 2.669 without it, so selection keeps the cheaper single-view model. The MIDOG 2025 report likewise found no relevant gain from TTA. Without augmentation, the TTA code reproduces the cached logits to within 0.0006 for Phikon-v2 and DINOv3-H+, and to within 0.025 for Midnight (bf16 arithmetic of the 1.1 B model at a different batch size).
 
 **Agreement with the individual pathologists.** Track 2 labels are a vote. Experts 1 and 2 label every figure, and expert 3 labels 754 of the 1,527 test mitoses, including every disagreement. All raters agree on 84.8% of test mitoses.
 
@@ -365,15 +398,15 @@ The gain is small, in line with the MIDOG 2025 report that TTA gave no relevant 
 | Expert 1 | – | 0.545 | 0.865* | – | – | – |
 | Expert 2 | 0.545 | – | 0.920* | – | – | – |
 | Midnight, MLP LoRA (single model, seed 0) | 0.445 | 0.522 | 0.846 | 0.927 | 0.960 | 0.895 |
-| DINOv3-H+ ×3 | 0.458 | 0.565 | 0.887 | 0.962 | 0.984 | 0.915 |
-| **Selected ensemble** | **0.543** | **0.609** | **0.895** | **0.961** | **0.985** | **0.931** |
+| DINOv3-H+ ×3, majority-trained | 0.458 | 0.565 | 0.887 | 0.962 | 0.984 | 0.915 |
+| **Selected model: DINOv3-H+ ×3, vote-trained** | **0.527** | **0.603** | **0.895** | **0.962** | **0.985** | **0.926** |
 
 \* Optimistic: each expert's own vote is part of the majority.
 
 ![Model vs experts](reports/generated/mitoguard_gpu/figures/model_vs_experts_kappa.png)
 
 **What this means for a 95% target.**
-- **Ranking measures can reach 0.95, and do.** Atypical-vs-normal AUROC is 0.961 (CI 0.946–0.973), and 0.985 on the figures all raters agree on. Mitosis-vs-mimic AUROC is 0.958.
+- **Ranking measures can reach 0.95, and do.** Atypical-vs-normal AUROC is 0.962 (CI 0.949–0.972), and 0.985 on the figures all raters agree on. Mitosis-vs-mimic AUROC is 0.963.
 - **Balanced accuracy cannot honestly reach 0.95.** It would require agreeing with the majority more closely than either expert who forms it does (0.865 and 0.920, both inflated by their own vote). The remaining errors sit on the figures the experts dispute.
 - **Detection F1 is capped the same way.** The MIDOG 2025 organisers report Cohen's κ 0.48 between the two initial raters for detection and 0.68 for atypia on their test set (Aubreville et al., arXiv:2606.07368).
 - **A higher number would be a warning sign.** On this test set, a balanced accuracy or detection F1 of 0.95 could only come from tuning on test.
@@ -416,10 +449,11 @@ Our test has 76 hotspot ROIs from the 7 training tumour types. Our numbers are i
   - All of this was settled before any test evaluation of the family.
   - The final model was chosen by the preregistered validation composite.
 - **Best-model campaign (§3.10).**
-  - Ensembles were declared in two rounds. Round 2 was declared after the DINOv3-H+ single models had been scored on test. Every declared ensemble is reported, and the selected one is chosen by a validation objective.
+  - Ensembles were declared in three rounds. Round 2 was declared after the DINOv3-H+ single models had been scored on test. Round 3, the ensembles with vote-trained members, was declared after two of the three vote-trained single models had been scored on test, and before any vote-trained ensemble or TTA result existed. The round-3 declaration was committed to git before it was scored (commit e1ed8d1). Every declared ensemble is reported, and the selected one is chosen by a validation objective.
+  - Training on the experts' vote fractions was added during the campaign, after the majority-trained DINOv3-H+ models had been scored. Nothing else changed: same encoder, adapters, schedule, seeds and evaluation against the majority label. All three seeds are reported.
   - That objective adds joint AMF AP to the preregistered composite, as §6 recommended. It is used for the campaign only; the §3.3–§3.5 results keep the preregistered composite.
   - DINOv3-H+ used the same adapters, schedule, crops and head as the other follow-ups. Its context branch is its own frozen 96 µm embedding, extracted like those of the other encoders.
-- **Interruptions during the campaign.** On 9 December, three GPU jobs at once exhausted memory and stopped the Midnight attention + MLP run during seed 1. Seed 0 had finished and was kept; seeds 1–2 were rerun from scratch. A host reboot on 10 December came after the DINOv3-H+ models had finished. Jobs have since run at most two at a time.
+- **Interruptions during the campaign.** On 9 December, three GPU jobs at once exhausted memory and stopped the Midnight attention + MLP run during seed 1. Seed 0 had finished and was kept; seeds 1–2 were rerun from scratch and finished on 11 December. A host reboot on 10 December came after the DINOv3-H+ models had finished. Jobs have since run at most two at a time, and no model was trained across an interruption.
 - **Not executed:**
   - YOLO-family detector
   - external datasets (AMi-Br, MITOS WSI)
@@ -429,7 +463,7 @@ Our test has 76 hotspot ROIs from the 7 training tumour types. Our numbers are i
 
 ## 6. Recommended next steps (in priority order)
 
-1. **Lock adaptation as the method's core, with DINOv3-H+ as the encoder.** The A10/LoRA axis is the only one with large, reproducible effects. Adapted DINOv3-H+ (attention + MLP adapters) is the best encoder on every atypia measure, and costs about 1.5 h per model. Use the validation-selected ensemble (§3.10) as the reference system and the cascade as the detection reference.
+1. **Lock adaptation as the method's core, with DINOv3-H+ as the encoder.** The A10/LoRA axis is the only one with large, reproducible effects. Adapted DINOv3-H+ (attention + MLP adapters) is the best encoder on every atypia measure, and costs about 1.5 h per model. Train it on the experts' vote fractions, which costs nothing extra. Use the validation-selected model (§3.10) as the reference system and the cascade as the detection reference.
 2. **Validate externally before any external claim.** The best-model numbers are in-distribution. The next result that matters is the same model on data it has never seen: AMi-Br (after removing its MIDOG 2021 overlap), the MIDOG 2025 Docker path and held-out tumour types (LOTO with DINOv3-H+).
 3. **Fix subtype calibration** with Platt scaling or prior correction before reporting review-workload numbers for p_A.
 4. **Target the failure domains:**
@@ -461,6 +495,7 @@ The script runs, in order:
 - LOTO
 - frozen-feature suites
 - follow-ups
+- best-model campaign: DINOv3-H+ and Midnight attention + MLP LoRA, vote-fraction training (`--soft-labels`), TTA (`gpu_tta`), declared ensembles (`gpu_ensemble`) and expert agreement (`human_ceiling`)
 - report: `python -m midog2025.mitoguard.gpu_report`
 
 | Stage (A5000) | GPU time |
@@ -472,7 +507,8 @@ The script runs, in order:
 | Frozen-feature suites (Midnight, Phikon-v2) | about 40 min, CPU, alongside LoRA training |
 | Follow-up: Phikon-v2 attention + MLP LoRA (3 models) | 1.4 h training |
 | Follow-up: Midnight ViT-g MLP LoRA (3 models; gradient checkpointing, 9.5 GiB peak) | 7.0 h training (2.2–2.4 h per model), plus about 4 min evaluation each |
-| **Total** | **about 24 h of GPU time**, spread over 5 working days between 27 Nov and 9 Dec. The gaps were host reboots, one shutdown, and one overnight stop after the first Midnight launch failed (§5). |
+| Best-model campaign: DINOv3-H+ attention + MLP LoRA, majority- and vote-trained (6 models), with its context features; Midnight attention + MLP LoRA (3 models); 8-way TTA (12 models) | about 22 h of GPU wall-clock time (9 Dec 22:46 – 10 Dec 06:52 and 10 Dec 14:31 – 11 Dec 04:36), usually with two jobs sharing the GPU. TTA alone took 6.8 h. Ensembles and the expert-agreement analysis run on CPU in minutes. |
+| **Total** | **about 46 h of GPU time**: about 24 h for the study, spread over 5 working days between 27 Nov and 9 Dec, and about 22 h for the best-model campaign (9–11 Dec). The gaps were host reboots, one shutdown, and one overnight stop after the first Midnight launch failed (§5). |
 
 **Outputs:**
 - `reports/generated/mitoguard_gpu/` contains:
